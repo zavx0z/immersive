@@ -5,4 +5,4 @@
 @packageDocumentation
 */
 export {default} from "@zavx0z/immersive-jsx-compiler-bun"
-export type {CreateJsxPluginOptions, JsxPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
+export type {ImmersiveJsxCompilerBun} from "@zavx0z/immersive-jsx-compiler-bun"

@@ -6,7 +6,7 @@ import {mkdir, writeFile} from "node:fs/promises"
 import {realpathSync, statSync} from "node:fs"
 import {dirname, extname, resolve} from "node:path"
 import {discoverSourceFiles, commonCwd, sourceLoader} from "./src/files.ts"
-import type {JsxPlugin} from "./contract/output.ts"
+import type {ImmersiveJsxCompilerBun} from "./contract"
 import JsxCompilerSession from "@zavx0z/immersive-jsx-compiler-session"
 import {
   createCapabilityUsageManifest,
@@ -16,9 +16,7 @@ import type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-s
 type CompileResult = Awaited<ReturnType<ImmersiveJsxCompilerSession.Output["compileFile"]>>
 type CapabilityUsage = CompileResult["capabilityUsages"][number]
 
-import type {CreateJsxPluginOptions} from "./contract/input.ts"
-export type {CreateJsxPluginOptions} from "./contract/input.ts"
-export type {JsxPlugin} from "./contract/output.ts"
+export type {ImmersiveJsxCompilerBun} from "./contract"
 
 /**
 Подключает общий JSX compiler к штатным callbacks Bun.
@@ -27,8 +25,8 @@ export type {JsxPlugin} from "./contract/output.ts"
 Неперсистентная сессия закрывается в onEnd, в том числе при ошибке.
 */
 export default function createJsxBunPlugin(
-  options: CreateJsxPluginOptions,
-): JsxPlugin {
+  options: ImmersiveJsxCompilerBun.Input,
+): ImmersiveJsxCompilerBun.Output {
   const configuredCwd = resolve(options.cwd ?? process.cwd())
   if (options.sourceTransform !== undefined && typeof options.sourceTransform !== "function") throw new TypeError("sourceTransform requires a function")
   if (options.onCompiled !== undefined && typeof options.onCompiled !== "function") throw new TypeError("onCompiled requires a function")

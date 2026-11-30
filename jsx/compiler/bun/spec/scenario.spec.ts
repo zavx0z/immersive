@@ -1,11 +1,12 @@
 import {describe, expect, test} from "bun:test"
 import {resolve} from "node:path"
-import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
+import createJsxBunPlugin, {type ImmersiveJsxCompilerBun} from "@zavx0z/immersive-jsx-compiler-bun"
 
 describe.each([
   {name: "Сборка компонента", props: {cwd: resolve(import.meta.dir, "../../../.."), sourceRoots: [resolve(import.meta.dir, "fixture")]}},
 ])("$name", async ({props}) => {
-  const plugin = createJsxBunPlugin(props)
+  const input: ImmersiveJsxCompilerBun.Input = props
+  const plugin: ImmersiveJsxCompilerBun.Output = createJsxBunPlugin(input)
   const actual = await Bun.build({
     entrypoints: [resolve(import.meta.dir, "fixture/plain.tsx")],
     plugins: [plugin],
