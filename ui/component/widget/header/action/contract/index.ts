@@ -1,5 +1,4 @@
-import type {ImmersiveUiComponentWidgetHeader} from "@zavx0z/immersive-ui-component-widget-header"
-type WidgetAction = NonNullable<ImmersiveUiComponentWidgetHeader.Input["actions"]>[number]
+import type {WidgetAction} from "./action.ts"
 
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
 

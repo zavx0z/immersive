@@ -1,5 +1,4 @@
-import type {ImmersiveUiComponentWidgetHeader} from "@zavx0z/immersive-ui-component-widget-header"
-type WidgetAction = NonNullable<ImmersiveUiComponentWidgetHeader.Input["actions"]>[number]
+import type {ImmersiveUiComponentWidgetHeaderAction} from "@zavx0z/immersive-ui-component-widget-header-action"
 import type {ImmersiveUiComponentBadge} from "@zavx0z/immersive-ui-component-badge"
 
 /**
@@ -20,7 +19,7 @@ export type TreeItem = Readonly<{
   current?: boolean | undefined
   tone?: ImmersiveUiComponentBadge.Input["tone"] | undefined
   children?: readonly TreeItem[] | undefined
-  actions?: readonly WidgetAction[] | undefined
+  actions?: readonly ImmersiveUiComponentWidgetHeaderAction.Input["action"][] | undefined
 }>
 
 /**

@@ -1,9 +1,7 @@
 import type {ImmersiveUiComponentBadge} from "@zavx0z/immersive-ui-component-badge"
 import type {ImmersiveUiComponentButtonBasic} from "@zavx0z/immersive-ui-component-button-basic"
 
-/**
-Тип WidgetAction принадлежит контракту своего владельца.
-*/
+/** Команда виджета со стабильным ключом, оформлением кнопки и обработчиком нажатия. */
 export type WidgetAction = Readonly<{
   id: string
   label: string
