@@ -1,27 +1,16 @@
 import type {SpatialRay} from "../../../contract/spatial-ray.ts"
 import type {SpatialHit} from "../../../contract/spatial-hit.ts"
+import {normalizedRayDirection, rayIntersectsBounds} from "../../../src/ray-hit.ts"
 import type {createVolumeBatches} from "./geometry.ts"
 
 /** Кешированные треугольники выбирают поверхность сущности до размещения её HTML Display. */
 export function hitVolumeBatch(batch: ReturnType<typeof createVolumeBatches>[number], ray: SpatialRay, disabled: ReadonlySet<string>): SpatialHit | null {
-  const length = Math.hypot(ray.direction.x, ray.direction.y, ray.direction.z)
-  if (!Number.isFinite(length) || length === 0 || ![ray.origin.x, ray.origin.y, ray.origin.z].every(Number.isFinite)) return null
-  const d = {x: ray.direction.x / length, y: ray.direction.y / length, z: ray.direction.z / length}
+  const d = normalizedRayDirection(ray)
+  if (d === null) return null
   let best: SpatialHit | null = null
   for (const record of batch.records) {
     if (record.volume.interactive === false || disabled.has(record.volume.id)) continue
-    let near = 0, far = best?.distance ?? Infinity
-    for (const axis of ["x", "y", "z"] as const) {
-      if (d[axis] === 0) {
-        if (ray.origin[axis] < record.bounds.min[axis] || ray.origin[axis] > record.bounds.max[axis]) far = -1
-      } else {
-        const a = (record.bounds.min[axis] - ray.origin[axis]) / d[axis]
-        const b = (record.bounds.max[axis] - ray.origin[axis]) / d[axis]
-        near = Math.max(near, Math.min(a, b))
-        far = Math.min(far, Math.max(a, b))
-      }
-    }
-    if (near > far) continue
+    if (!rayIntersectsBounds(ray.origin, d, record.bounds, 0, best?.distance ?? Infinity)) continue
     const a = record.positions
     for (let offset = 0; offset < a.length; offset += 9) {
       const ax = a[offset]!, ay = a[offset + 1]!, az = a[offset + 2]!
