@@ -93,7 +93,7 @@ import {emitDomImports, pruneDomImports} from "./dom-imports.ts"
 import {emitCustomHook} from "./hook-codegen.ts"
 import getAuthoringDeclarations from "@zavx0z/immersive-jsx-compiler-authoring"
 import componentReturn from "@zavx0z/immersive-jsx-compiler-authoring-return"
-import type {JsxSourceRange} from "../contract/output.ts"
+import type {JsxSourceRange} from "../contract/compilation.ts"
 import {composeSourceRanges, sourceRangesForEdits, type SourceRangeEdit} from "./source-ranges.ts"
 
 type Edit = SourceRangeEdit

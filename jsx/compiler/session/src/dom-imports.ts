@@ -1,4 +1,4 @@
-import type {JsxSourceRange} from "../contract/output.ts"
+import type {JsxSourceRange} from "../contract/compilation.ts"
 
 /** Общий текст импорта содержит только нижние DOM-операции и данные авторства. */
 export function emitDomImports(prefix: string, publicRuntime: boolean, needsEnvironment = false): string {

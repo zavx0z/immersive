@@ -28,12 +28,10 @@ import {
   collectCapabilityUsages,
 } from "./src/capability-usage.ts"
 
-import type {JsxCompilerSessionOptions} from "./contract/input.ts"
-import type {JsxCompileResult, JsxSourceRange} from "./contract/output.ts"
-import type {JsxCompilerStats} from "./src/stats.ts"
-export type {JsxCompilerSessionOptions} from "./contract/input.ts"
+import type {ImmersiveJsxCompilerSession} from "./contract"
+import type {JsxCompilerStats, JsxCompileResult, JsxSourceRange} from "./contract/compilation.ts"
+export type {ImmersiveJsxCompilerSession} from "./contract"
 export type {CompiledDOMComponent, CompiledHookFactory, DOMIntrinsicTarget} from "./contract/compiled.ts"
-export type {JsxCompileResult, JsxSourceRange} from "./contract/output.ts"
 
 type DependencyFingerprint = Readonly<{
   authorization: string | null
@@ -46,7 +44,7 @@ type CachedTransform = Readonly<{
   result: JsxCompileResult
 }>
 
-export default class JsxCompilerSession {
+export default class JsxCompilerSession implements ImmersiveJsxCompilerSession.Output {
   private api: API
   private readonly cache = new Map<string, CachedTransform>()
   private readonly governedFiles: GovernedFiles
@@ -65,7 +63,7 @@ export default class JsxCompilerSession {
   readonly sourceRoots: readonly string[]
   readonly styleSourceRootIds: readonly string[] | null
 
-  constructor(options: JsxCompilerSessionOptions) {
+  constructor(options: ImmersiveJsxCompilerSession.Input) {
     this.cwd = resolve(options.cwd)
     this.sourceRoots = Object.freeze(options.sourceRoots.map(root => resolve(root)))
     if (this.sourceRoots.length === 0) {

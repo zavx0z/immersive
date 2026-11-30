@@ -1,4 +1,4 @@
-import type {JsxSourceRange} from "../contract/output.ts"
+import type {JsxSourceRange} from "../contract/compilation.ts"
 
 export type SourceRangeEdit = Readonly<{
   start: number

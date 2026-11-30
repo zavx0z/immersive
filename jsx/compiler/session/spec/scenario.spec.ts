@@ -1,14 +1,14 @@
 import {afterAll, describe, expect, test} from "bun:test"
 import {resolve} from "node:path"
-import JsxCompilerSession from "@zavx0z/immersive-jsx-compiler-session"
+import JsxCompilerSession, {type ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
 
 describe.each([
   {name: "Компонент без слотов", file: "plain.tsx"},
   {name: "Слоты без ограничений", file: "untyped.tsx"},
   {name: "Явный контракт вложенности", file: "typed.tsx"},
 ])("$name", async ({file}) => {
-  const props = {cwd: resolve(import.meta.dir, "../../../.."), sourceRoots: [resolve(import.meta.dir, "fixture")]}
-  const session = new JsxCompilerSession(props)
+  const props: ImmersiveJsxCompilerSession.Input = {cwd: resolve(import.meta.dir, "../../../.."), sourceRoots: [resolve(import.meta.dir, "fixture")]}
+  const session: ImmersiveJsxCompilerSession.Output = new JsxCompilerSession(props)
   afterAll(() => session.close())
   const actual = await session.compileFile(resolve(import.meta.dir, "fixture", file))
 

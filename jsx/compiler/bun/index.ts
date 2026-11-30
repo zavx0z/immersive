@@ -12,8 +12,9 @@ import {
   createCapabilityUsageManifest,
   serializeCapabilityUsageManifest,
 } from "./src/capability-manifest.ts"
-import type {JsxCompileResult} from "@zavx0z/immersive-jsx-compiler-session"
-type CapabilityUsage = JsxCompileResult["capabilityUsages"][number]
+import type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
+type CompileResult = Awaited<ReturnType<ImmersiveJsxCompilerSession.Output["compileFile"]>>
+type CapabilityUsage = CompileResult["capabilityUsages"][number]
 
 import type {CreateJsxPluginOptions} from "./contract/input.ts"
 export type {CreateJsxPluginOptions} from "./contract/input.ts"

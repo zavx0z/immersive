@@ -7,8 +7,9 @@ matrix resolution remain external platform-tooling responsibilities.
 @packageDocumentation
 */
 
-import type {JsxCompileResult} from "@zavx0z/immersive-jsx-compiler-session"
-type CapabilityUsage = JsxCompileResult["capabilityUsages"][number]
+import type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
+type CompileResult = Awaited<ReturnType<ImmersiveJsxCompilerSession.Output["compileFile"]>>
+type CapabilityUsage = CompileResult["capabilityUsages"][number]
 
 export const CAPABILITY_USAGE_SCHEMA_VERSION = 2 as const
 export const CAPABILITY_USAGE_GENERATOR_VERSION = "template-capability-usage-v2" as const

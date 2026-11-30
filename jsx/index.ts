@@ -8,7 +8,7 @@
 */
 export {JsxCompilerSession, createJsxBunPlugin, JsxCompileError} from "@zavx0z/immersive-jsx-compiler"
 export type {
-  JsxCompilerSessionOptions, JsxCompileResult, CreateJsxPluginOptions,
+  ImmersiveJsxCompilerSession, CreateJsxPluginOptions,
   JsxPlugin, JsxErrorInput, JsxErrorOutput,
 } from "@zavx0z/immersive-jsx-compiler"
 export {default as jsxEventNames} from "@zavx0z/immersive-jsx-event"

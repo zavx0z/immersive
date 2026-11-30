@@ -1,4 +1,4 @@
-import type {CapabilityUsage} from "../src/capability-usage.ts"
+import type {CapabilityUsage} from "./capability-usage.ts"
 
 /** Неизменённый участок входного текста; сгенерированные области не имеют исходной позиции. */
 export type JsxSourceRange = Readonly<{
@@ -21,4 +21,11 @@ export type JsxCompileResult = Readonly<{
   code: string
   /** Точные линейные участки code относительно текста, переданного compileFile. */
   sourceRanges: readonly JsxSourceRange[]
+}>
+
+/** Наблюдение кеша и TypeScript snapshots одной сессии. */
+export type JsxCompilerStats = Readonly<{
+  cacheHits: number
+  cacheMisses: number
+  snapshots: number
 }>

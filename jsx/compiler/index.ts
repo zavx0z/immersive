@@ -5,7 +5,7 @@
 @packageDocumentation
 */
 export {default as JsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
-export type {JsxCompilerSessionOptions, JsxCompileResult} from "@zavx0z/immersive-jsx-compiler-session"
+export type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
 export {default as createJsxBunPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
 export type {CreateJsxPluginOptions, JsxPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
 export {default as JsxCompileError} from "@zavx0z/immersive-jsx-compiler-error"

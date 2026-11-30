@@ -1,3 +1,4 @@
+import type {CapabilityUsageValue} from "../contract/capability-usage.ts"
 import {
   SyntaxKind,
   type Expression,
@@ -24,24 +25,17 @@ const propertyNames: ReadonlySet<string> = new Set([
   "value",
 ])
 
-export type HostUsageValue =
-  | Readonly<{kind: "dynamic"}>
-  | Readonly<{
-    kind: "static"
-    value: boolean | number | string
-  }>
-
 export type HostAttributeValue =
   | Readonly<{
     expression: string
     staticValue: string | true
     transport: "static"
-    usageValue: HostUsageValue
+    usageValue: CapabilityUsageValue
   }>
   | Readonly<{
     expression: string
     transport: "dynamic"
-    usageValue: HostUsageValue
+    usageValue: CapabilityUsageValue
   }>
 
 export type HostAttributeTransport =
@@ -135,7 +129,7 @@ export function hostEventBinding(name: string): HostEventBinding | null {
   return type === undefined ? null : Object.freeze({capture: true, type})
 }
 
-function expressionUsageValue(expression: Expression): HostUsageValue {
+function expressionUsageValue(expression: Expression): CapabilityUsageValue {
   if (isStringLiteral(expression) || isNoSubstitutionTemplateLiteral(expression)) {
     return staticUsageValue(expression.text)
   }
@@ -150,6 +144,6 @@ function expressionUsageValue(expression: Expression): HostUsageValue {
   return Object.freeze({kind: "dynamic"})
 }
 
-function staticUsageValue(value: boolean | number | string): HostUsageValue {
+function staticUsageValue(value: boolean | number | string): CapabilityUsageValue {
   return Object.freeze({kind: "static", value})
 }

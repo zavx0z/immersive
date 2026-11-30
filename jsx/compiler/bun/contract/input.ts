@@ -1,5 +1,4 @@
-import type JsxCompilerSession from "@zavx0z/immersive-jsx-compiler-session"
-import type {JsxCompileResult} from "@zavx0z/immersive-jsx-compiler-session"
+import type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
 
 /**
 Подключение JSX к штатному циклу сборки Bun.
@@ -20,7 +19,7 @@ export type CreateJsxPluginOptions = Readonly<{
   cwd?: string
   capabilityManifestPath?: string
   persistent?: boolean
-  session?: JsxCompilerSession
+  session?: ImmersiveJsxCompilerSession.Output
   sourceRoots: readonly string[]
   styleSourceRootIds?: readonly string[]
   customConditions?: readonly string[]
@@ -28,5 +27,5 @@ export type CreateJsxPluginOptions = Readonly<{
   /** Преобразование governed текста перед native JSX lowering; исходный файл не записывается. */
   sourceTransform?: (path: string, source: string) => string | Promise<string>
   /** Наблюдение результата и позиций относительно effective входного текста. */
-  onCompiled?: (path: string, source: string, result: JsxCompileResult) => void | Promise<void>
+  onCompiled?: (path: string, source: string, result: Awaited<ReturnType<ImmersiveJsxCompilerSession.Output["compileFile"]>>) => void | Promise<void>
 }>

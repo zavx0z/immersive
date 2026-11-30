@@ -2,7 +2,7 @@ import {expect, test} from "bun:test"
 import {mkdtemp, readFile, rm} from "node:fs/promises"
 import {join, resolve} from "node:path"
 import createPlugin from "../index.ts"
-import Session, {type JsxCompileResult} from "@zavx0z/immersive-jsx-compiler-session"
+import Session, {type ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
 
 test("native onLoad компилирует transformed authoring .ts и test JSX по прежним governed paths", async () => {
   const directory = await mkdtemp(join(import.meta.dir, ".source-text-"))
@@ -13,7 +13,7 @@ test("native onLoad компилирует transformed authoring .ts и test JSX
   await Bun.write(contextPath, 'import {createContext} from "@zavx0z/immersive-component"\nexport const Context = createContext("original")\n')
   await Bun.write(join(directory, "tsconfig.json"), JSON.stringify({extends: "../../../../../tsconfig.json", include: ["*.ts", "*.tsx"]}))
   const session = new Session({cwd: resolve(import.meta.dir, "../../../.."), sourceRoots: [directory]})
-  const compiled: {path: string; source: string; result: JsxCompileResult}[] = []
+  const compiled: {path: string; source: string; result: Awaited<ReturnType<ImmersiveJsxCompilerSession.Output["compileFile"]>>}[] = []
   const handlers: {options: Parameters<Bun.PluginBuilder["onLoad"]>[0]; callback: Parameters<Bun.PluginBuilder["onLoad"]>[1]}[] = []
   const plugin = createPlugin({
     session, persistent: true, sourceRoots: [directory],
