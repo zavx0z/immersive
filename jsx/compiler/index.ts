@@ -9,6 +9,6 @@ export type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-s
 export {default as createJsxBunPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
 export type {CreateJsxPluginOptions, JsxPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
 export {default as JsxCompileError} from "@zavx0z/immersive-jsx-compiler-error"
-export type {JsxErrorInput, JsxErrorOutput} from "@zavx0z/immersive-jsx-compiler-error"
+export type {ImmersiveJsxCompilerError} from "@zavx0z/immersive-jsx-compiler-error"
 
 export type {JSX} from "@zavx0z/immersive-jsx-compiler-session"

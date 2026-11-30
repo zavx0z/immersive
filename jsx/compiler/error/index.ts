@@ -2,15 +2,14 @@
 
 @packageDocumentation
 */
-import type {JsxErrorInput} from "./contract/input.ts"
-import type {JsxErrorOutput} from "./contract/output.ts"
-export type {JsxErrorInput} from "./contract/input.ts"
-export type {JsxErrorOutput} from "./contract/output.ts"
+import type {ImmersiveJsxCompilerError} from "./contract"
+export type {ImmersiveJsxCompilerError} from "./contract"
 
-export default class JsxCompileError extends Error implements JsxErrorOutput {
+/** Ошибка сохраняет причину и путь файла для диагностики компилятора и плагина сборки. */
+export default class JsxCompileError extends Error implements ImmersiveJsxCompilerError.Output {
   override readonly name = "JsxCompileError"
 
-  constructor(message: JsxErrorInput[0], readonly sourcePath: JsxErrorInput[1]) {
+  constructor(message: ImmersiveJsxCompilerError.Input[0], readonly sourcePath: ImmersiveJsxCompilerError.Input[1]) {
     super(`${sourcePath}: ${message}`)
   }
 }
