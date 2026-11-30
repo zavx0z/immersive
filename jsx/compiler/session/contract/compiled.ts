@@ -1,17 +1,11 @@
-import type {Document, Element, HTMLElement, DOMComponent, DOMComponentConstructor, DOMComponentContent, DOMGroup} from "@zavx0z/immersive-dom"
+import type {Document, Element, HTMLElement, HTMLElementTagNameMap, DOMComponent, DOMComponentConstructor, DOMComponentContent, DOMGroup} from "@zavx0z/immersive-dom"
 import type {nativeElementClasses} from "./native-elements.ts"
 
 declare const compiledHookFactoryBrand: unique symbol
 
-/** Публичное авторство и готовый самостоятельный DOM constructor описывают один экспорт. */
-type NativeConstructors = typeof import("@zavx0z/immersive-dom") & typeof import("@zavx0z/immersive-dom/space") & typeof import("@zavx0z/immersive-dom/viewpoint") & typeof import("@zavx0z/immersive-dom/display") & typeof import("@zavx0z/immersive-dom/hud")
-export type DOMIntrinsicTarget<Tag extends string> = Tag extends "slot" ? DOMGroup : Tag extends keyof typeof nativeElementClasses
-  ? (typeof nativeElementClasses)[Tag] extends keyof NativeConstructors
-    ? NativeConstructors[(typeof nativeElementClasses)[Tag]] extends abstract new(...arguments_: any[]) => any
-      ? InstanceType<NativeConstructors[(typeof nativeElementClasses)[Tag]]>
-      : DOMGroup
-    : DOMGroup
-  : Element
+/** Тип корня из DOM Document. Для остальных тегов Document выбирает фабрику при создании. */
+export type DOMIntrinsicTarget<Tag extends string> = Tag extends "slot" ? DOMGroup
+  : Tag extends keyof typeof nativeElementClasses ? HTMLElementTagNameMap[Tag] : Element
 
 type Constructor<Props, Target> = Target extends HTMLElement
   ? {new(document?: Document, props?: Readonly<Props>, content?: DOMComponentContent, context?: unknown): Target}
