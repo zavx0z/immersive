@@ -13,8 +13,15 @@ const basePackages = Object.freeze([
   ["component", "@zavx0z/immersive-component", "Авторские JSX hooks и композиция, компилируемые в конкретные DOM компоненты"],
   ["renderer", "@zavx0z/immersive-renderer", "Независимые пакеты рендеринга документов"],
   ["renderer/html", "@zavx0z/immersive-renderer-html", "CSS, размеры, раскладка, прокрутка, список рисования и проверка попаданий без GPU"],
-  ["markdown", "@zavx0z/immersive-markdown", "Разбор и отображение Markdown через готовые UI-компоненты"],
-  ["typedoc", "@zavx0z/immersive-typedoc", "Разбор TypeScript 7 и отображение документации типов"],
+  ["markdown/view", "@zavx0z/immersive-markdown-view", "Показывает Markdown и его вложения в одном документе через готовые компоненты"],
+  ["markdown/parser", "@zavx0z/immersive-markdown-parser", "Нормализует CommonMark и допустимую HTML-проекцию в неизменяемую модель документа"],
+  ["markdown/mermaid", "@zavx0z/immersive-markdown-mermaid", "Разбирает и показывает поддерживаемые flowchart Mermaid через общий граф нод"],
+  ["markdown/destination", "@zavx0z/immersive-markdown-destination", "Собирает ссылки и изображения из нормализованной модели Markdown"],
+  ["markdown/media", "@zavx0z/immersive-markdown-media", "Общий авторский контекст доставки и отображения вложений в документе Markdown"],
+  ["typedoc/view", "@zavx0z/immersive-typedoc-view", "Представление готового справочника TypeScript с навигацией внутри Document"],
+  ["typedoc/parser", "@zavx0z/immersive-typedoc-parser", "Разовый разбор экспортируемых контрактов TypeScript"],
+  ["typedoc/batch", "@zavx0z/immersive-typedoc-batch", "Чтение набора исходников TypeScript через один аттестованный снимок"],
+  ["typedoc/session", "@zavx0z/immersive-typedoc-session", "Один аттестованный снимок TypeScript и общий разбор его файлов"],
   ["webgpu", "@zavx0z/immersive-webgpu", "Шейдеры, буферы, текстуры, загрузка данных и рисование"],
   ["browser", "@zavx0z/immersive-browser", "Canvas, обработка изменения размеров и ввода, общий цикл кадров браузера"],
   ["space", "@zavx0z/immersive-space", "Объекты сцены, ресурсы, группы, сетки, линии, текст, свет, анимация, геометрия и материалы"],
@@ -106,7 +113,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "dom/html/syntax", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "markdown/*", "typedoc/*", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

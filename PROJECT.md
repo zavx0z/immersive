@@ -278,8 +278,15 @@ Nodes.
 | `component` | `@zavx0z/immersive-component` | Авторские контракты hooks, состояния, контекста и композиции |
 | `renderer` | `@zavx0z/immersive-renderer` | Семейство рендереров документов |
 | `renderer/html` | `@zavx0z/immersive-renderer-html` | CSS, размеры, раскладка, прокрутка, список рисования и определение попаданий без GPU |
-| `markdown` | `@zavx0z/immersive-markdown` | Разбор Markdown и компоненты документа |
-| `typedoc` | `@zavx0z/immersive-typedoc` | Разбор TypeScript 7 и представление документации типов |
+| `markdown/view` | `@zavx0z/immersive-markdown-view` | Компонент документа |
+| `markdown/parser` | `@zavx0z/immersive-markdown-parser` | Нормализованная модель Markdown |
+| `markdown/mermaid` | `@zavx0z/immersive-markdown-mermaid` | Представление диаграмм Mermaid |
+| `markdown/destination` | `@zavx0z/immersive-markdown-destination` | Адреса ссылок и вложений |
+| `markdown/media` | `@zavx0z/immersive-markdown-media` | Контекст отображения вложений |
+| `typedoc/view` | `@zavx0z/immersive-typedoc-view` | Представление готового справочника типов |
+| `typedoc/parser` | `@zavx0z/immersive-typedoc-parser` | Разбор одного исходника TypeScript |
+| `typedoc/batch` | `@zavx0z/immersive-typedoc-batch` | Упорядоченное чтение нескольких исходников |
+| `typedoc/session` | `@zavx0z/immersive-typedoc-session` | Аттестованный снимок и общий разбор TypeScript |
 | `webgpu` | `@zavx0z/immersive-webgpu` | Шейдеры, буферы, текстуры, загрузка данных и рисование |
 | `browser` | `@zavx0z/immersive-browser` | Canvas, изменение размера, ввод, RAF и общий цикл кадров |
 | `space` | `@zavx0z/immersive-space` | `Object`, `Asset`, `Group`, `Mesh`, `Line`, `Text`, `Light`, `Animation`, `Geometry`, `Material` |
@@ -367,9 +374,10 @@ ui/
 `Breadcrumbs` — `navigation`. Модели редактирования и терминального вывода
 сохраняют отдельные входы от их визуальных представлений.
 
-Самостоятельный Markdown принадлежит `@zavx0z/immersive-markdown`; общий parser
-использует markdown-it и parse5, а отображение кода — существующий CodeEditor.
-Потребители используют публичный компонент и отдельно компонуют свои действия.
+Компонент документа `@zavx0z/immersive-markdown-view` отображает модель
+`@zavx0z/immersive-markdown-parser`, использующего markdown-it и parse5.
+Для блоков кода компонент использует существующий CodeEditor. Потребители
+компонуют свои действия и при необходимости предоставляют контекст вложений.
 Поддерживаемый синтаксис и ограничения описаны в [Markdown](markdown/README.md).
 
 Числовые договоры Field находятся в пакетах `layout` соответствующих полей.
@@ -562,10 +570,10 @@ ParameterNode использует Pane и готовые параметры. Co
 произвольного TSX/CSS и не меняет владельцев этой будущей возможности.
 
 
-Markdown распознаёт fenced Mermaid flowchart и загружает официальный parser
-по требованию. Владелец композиции — `@zavx0z/immersive-markdown`; он использует DiagramNode,
-Link и Layout, не создавая отдельный Canvas/Document и не преобразуя диаграмму
-в SVG-картинку. Mermaid-поддержка не переносится в UI.
+Markdown View передаёт распознанный блок Mermaid владельцу
+`@zavx0z/immersive-markdown-mermaid`. Он загружает официальный parser по
+требованию и отображает диаграмму в существующем Document через DiagramNode,
+Link и Layout.
 
 
 ### Общий просмотр графа

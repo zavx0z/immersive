@@ -18,7 +18,7 @@
         "@zavx0z/immersive-jsx-development": "workspace:*",
         "@zavx0z/immersive-jsx-runtime": "workspace:*",
         "@zavx0z/immersive-jsx-slot-child": "workspace:*",
-        "@zavx0z/immersive-markdown": "workspace:*",
+        "@zavx0z/immersive-markdown-view": "workspace:*",
         "@zavx0z/immersive-nodes": "workspace:*",
         "@zavx0z/immersive-nodes-layout": "workspace:*",
         "@zavx0z/immersive-nodes-node": "workspace:*",
@@ -30,7 +30,10 @@
         "@zavx0z/immersive-space": "workspace:*",
         "@zavx0z/immersive-tech-svg-encode": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
-        "@zavx0z/immersive-typedoc": "workspace:*",
+        "@zavx0z/immersive-typedoc-batch": "workspace:*",
+        "@zavx0z/immersive-typedoc-parser": "workspace:*",
+        "@zavx0z/immersive-typedoc-session": "workspace:*",
+        "@zavx0z/immersive-typedoc-view": "workspace:*",
         "@zavx0z/immersive-ui-component": "workspace:*",
         "@zavx0z/immersive-ui-theme-icon": "workspace:*",
         "@zavx0z/immersive-ui-theme-icons": "workspace:*",
@@ -342,45 +345,77 @@
       "name": "@zavx0z/immersive-jsx-slot-plan",
       "version": "0.0.0",
     },
-    "markdown": {
-      "name": "@zavx0z/immersive-markdown",
+    "markdown/destination": {
+      "name": "@zavx0z/immersive-markdown-destination",
       "version": "0.0.0",
       "dependencies": {
+        "@zavx0z/immersive-markdown-parser": "workspace:*",
+      },
+    },
+    "markdown/media": {
+      "name": "@zavx0z/immersive-markdown-media",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-component": "workspace:*",
+        "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+      },
+      "devDependencies": {
+        "@zavx0z/immersive-headless": "workspace:*",
+      },
+    },
+    "markdown/mermaid": {
+      "name": "@zavx0z/immersive-markdown-mermaid",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-component": "workspace:*",
+        "@zavx0z/immersive-dom": "workspace:*",
+        "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+        "@zavx0z/immersive-nodes": "workspace:*",
+        "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
+        "@zavx0z/immersive-nodes-layout": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
-        "markdown-it": "^15.0.1",
+        "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
         "mermaid": "^11.17.2",
         "parse5": "^8.0.1",
       },
       "devDependencies": {
-        "@zavx0z/highlighter": "^0.1.0",
-        "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
-        "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
-        "@zavx0z/immersive-renderer-html": "workspace:*",
-        "@zavx0z/immersive-ui-component": "workspace:*",
-      },
-      "peerDependencies": {
-        "@zavx0z/immersive-component": "workspace:*",
-        "@zavx0z/immersive-dom": "workspace:*",
+        "@zavx0z/immersive-headless": "workspace:*",
         "@zavx0z/immersive-jsx": "workspace:*",
+        "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-markdown-view": "workspace:*",
+        "@zavx0z/immersive-renderer-html": "workspace:*",
+      },
+    },
+    "markdown/parser": {
+      "name": "@zavx0z/immersive-markdown-parser",
+      "version": "0.0.0",
+      "dependencies": {
+        "markdown-it": "^15.0.1",
+        "parse5": "^8.0.1",
+      },
+    },
+    "markdown/view": {
+      "name": "@zavx0z/immersive-markdown-view",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
-        "@zavx0z/immersive-nodes": "workspace:*",
-        "@zavx0z/immersive-nodes-layout": "workspace:*",
-        "@zavx0z/immersive-nodes-node": "workspace:*",
-        "@zavx0z/immersive-template": "workspace:*",
-        "@zavx0z/immersive-ui-component": "workspace:*",
+        "@zavx0z/immersive-markdown-media": "workspace:*",
+        "@zavx0z/immersive-markdown-mermaid": "workspace:*",
+        "@zavx0z/immersive-markdown-parser": "workspace:*",
         "@zavx0z/immersive-ui-component-button-basic": "workspace:*",
         "@zavx0z/immersive-ui-component-divider": "workspace:*",
         "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
       },
-      "optionalPeers": [
-        "@zavx0z/immersive-component",
-        "@zavx0z/immersive-dom",
-        "@zavx0z/immersive-nodes",
-        "@zavx0z/immersive-nodes-layout",
-        "@zavx0z/immersive-nodes-node",
-        "@zavx0z/immersive-template",
-        "@zavx0z/immersive-ui-component",
-      ],
+      "devDependencies": {
+        "@zavx0z/highlighter": "^0.1.0",
+        "@zavx0z/immersive-dom": "workspace:*",
+        "@zavx0z/immersive-headless": "workspace:*",
+        "@zavx0z/immersive-jsx": "workspace:*",
+        "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-renderer-html": "workspace:*",
+        "@zavx0z/immersive-ui-component": "workspace:*",
+      },
     },
     "nodes": {
       "name": "@zavx0z/immersive-nodes",
@@ -402,7 +437,7 @@
       "devDependencies": {
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
-        "@zavx0z/immersive-markdown": "workspace:*",
+        "@zavx0z/immersive-markdown-view": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
@@ -1242,33 +1277,49 @@
         "typescript",
       ],
     },
-    "typedoc": {
-      "name": "@zavx0z/immersive-typedoc",
+    "typedoc/batch": {
+      "name": "@zavx0z/immersive-typedoc-batch",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-typedoc-session": "workspace:*",
+      },
+    },
+    "typedoc/parser": {
+      "name": "@zavx0z/immersive-typedoc-parser",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-typedoc-session": "workspace:*",
+      },
+    },
+    "typedoc/session": {
+      "name": "@zavx0z/immersive-typedoc-session",
       "version": "0.0.0",
       "dependencies": {
         "typescript": "^7.0.2",
       },
+    },
+    "typedoc/view": {
+      "name": "@zavx0z/immersive-typedoc-view",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-component": "workspace:*",
+        "@zavx0z/immersive-markdown-view": "workspace:*",
+        "@zavx0z/immersive-typedoc-session": "workspace:*",
+        "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
+      },
       "devDependencies": {
         "@zavx0z/immersive-dom": "workspace:*",
+        "@zavx0z/immersive-headless": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
+        "@zavx0z/immersive-typedoc-parser": "workspace:*",
         "@zavx0z/immersive-ui-component": "workspace:*",
         "@zavx0z/immersive-ui-view-code-editor-palette": "workspace:*",
       },
       "peerDependencies": {
-        "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-jsx": "workspace:*",
-        "@zavx0z/immersive-markdown": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
-        "@zavx0z/immersive-ui-component": "workspace:*",
-        "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
       },
-      "optionalPeers": [
-        "@zavx0z/immersive-component",
-        "@zavx0z/immersive-markdown",
-        "@zavx0z/immersive-template",
-        "@zavx0z/immersive-ui-component",
-      ],
     },
     "ui/component": {
       "name": "@zavx0z/immersive-ui-component",
@@ -3326,7 +3377,15 @@
 
     "@zavx0z/immersive-jsx-slot-plan": ["@zavx0z/immersive-jsx-slot-plan@workspace:jsx/slot/plan"],
 
-    "@zavx0z/immersive-markdown": ["@zavx0z/immersive-markdown@workspace:markdown"],
+    "@zavx0z/immersive-markdown-destination": ["@zavx0z/immersive-markdown-destination@workspace:markdown/destination"],
+
+    "@zavx0z/immersive-markdown-media": ["@zavx0z/immersive-markdown-media@workspace:markdown/media"],
+
+    "@zavx0z/immersive-markdown-mermaid": ["@zavx0z/immersive-markdown-mermaid@workspace:markdown/mermaid"],
+
+    "@zavx0z/immersive-markdown-parser": ["@zavx0z/immersive-markdown-parser@workspace:markdown/parser"],
+
+    "@zavx0z/immersive-markdown-view": ["@zavx0z/immersive-markdown-view@workspace:markdown/view"],
 
     "@zavx0z/immersive-nodes": ["@zavx0z/immersive-nodes@workspace:nodes"],
 
@@ -3468,7 +3527,13 @@
 
     "@zavx0z/immersive-template": ["@zavx0z/immersive-template@workspace:template"],
 
-    "@zavx0z/immersive-typedoc": ["@zavx0z/immersive-typedoc@workspace:typedoc"],
+    "@zavx0z/immersive-typedoc-batch": ["@zavx0z/immersive-typedoc-batch@workspace:typedoc/batch"],
+
+    "@zavx0z/immersive-typedoc-parser": ["@zavx0z/immersive-typedoc-parser@workspace:typedoc/parser"],
+
+    "@zavx0z/immersive-typedoc-session": ["@zavx0z/immersive-typedoc-session@workspace:typedoc/session"],
+
+    "@zavx0z/immersive-typedoc-view": ["@zavx0z/immersive-typedoc-view@workspace:typedoc/view"],
 
     "@zavx0z/immersive-ui-component": ["@zavx0z/immersive-ui-component@workspace:ui/component"],
 

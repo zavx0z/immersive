@@ -132,11 +132,11 @@
       "browser": "./dist/template/index.js",
       "default": "./dist/template/index.js"
     },
-    "./markdown": {
-      "source": "./markdown/markdown/index.tsx",
-      "types": "./dist/markdown/markdown/index.d.ts",
-      "browser": "./dist/markdown/markdown/index.js",
-      "default": "./dist/markdown/markdown/index.js"
+    "./markdown/view": {
+      "source": "./markdown/view/index.tsx",
+      "types": "./dist/markdown/view/index.d.ts",
+      "browser": "./dist/markdown/view/index.js",
+      "default": "./dist/markdown/view/index.js"
     },
     "./markdown/parser": {
       "source": "./markdown/parser/index.ts",
@@ -144,17 +144,29 @@
       "browser": "./dist/markdown/parser/index.js",
       "default": "./dist/markdown/parser/index.js"
     },
+    "./markdown/mermaid": {
+      "source": "./markdown/mermaid/index.tsx",
+      "types": "./dist/markdown/mermaid/index.d.ts",
+      "browser": "./dist/markdown/mermaid/index.js",
+      "default": "./dist/markdown/mermaid/index.js"
+    },
     "./markdown/destination": {
       "source": "./markdown/destination/index.ts",
       "types": "./dist/markdown/destination/index.d.ts",
       "browser": "./dist/markdown/destination/index.js",
       "default": "./dist/markdown/destination/index.js"
     },
-    "./typedoc": {
-      "source": "./typedoc/typedoc/index.tsx",
-      "types": "./dist/typedoc/typedoc/index.d.ts",
-      "browser": "./dist/typedoc/typedoc/index.js",
-      "default": "./dist/typedoc/typedoc/index.js"
+    "./markdown/media": {
+      "source": "./markdown/media/index.ts",
+      "types": "./dist/markdown/media/index.d.ts",
+      "browser": "./dist/markdown/media/index.js",
+      "default": "./dist/markdown/media/index.js"
+    },
+    "./typedoc/view": {
+      "source": "./typedoc/view/index.tsx",
+      "types": "./dist/typedoc/view/index.d.ts",
+      "browser": "./dist/typedoc/view/index.js",
+      "default": "./dist/typedoc/view/index.js"
     },
     "./nodes/node": {
       "source": "./nodes/node/index.ts",
@@ -263,6 +275,12 @@
       "types": "./dist/typedoc/batch/index.d.ts",
       "bun": "./dist/typedoc/batch/index.js",
       "default": "./dist/typedoc/batch/index.js"
+    },
+    "./typedoc/session": {
+      "source": "./typedoc/session/index.ts",
+      "types": "./dist/typedoc/session/index.d.ts",
+      "bun": "./dist/typedoc/session/index.js",
+      "default": "./dist/typedoc/session/index.js"
     },
     "./ui/theme.css": "./ui/component/theme/theme.css",
     "./engine/fonts/inter-regular.ttf": "./engine/static/font/inter-regular.ttf",
@@ -692,8 +710,11 @@
     "@zavx0z/immersive-webgpu": "workspace:*",
     "@zavx0z/immersive-devtool": "workspace:*",
     "@zavx0z/immersive-headless": "workspace:*",
-    "@zavx0z/immersive-markdown": "workspace:*",
-    "@zavx0z/immersive-typedoc": "workspace:*",
+    "@zavx0z/immersive-markdown-view": "workspace:*",
+    "@zavx0z/immersive-typedoc-session": "workspace:*",
+    "@zavx0z/immersive-typedoc-parser": "workspace:*",
+    "@zavx0z/immersive-typedoc-batch": "workspace:*",
+    "@zavx0z/immersive-typedoc-view": "workspace:*",
     "@zavx0z/immersive-nodes": "workspace:*",
     "@zavx0z/immersive-nodes-node": "workspace:*",
     "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
