@@ -15,6 +15,6 @@ export type {JsxEventName, EventNamesOutput} from "@zavx0z/immersive-jsx-event"
 export {planSlots, slotChild, SlotAuthoring, validateSlotContracts} from "@zavx0z/immersive-jsx-slot"
 export type {
   ImmersiveJsxSlotPlan, ImmersiveJsxSlotChild,
-  SlotAuthoringInput, SlotAuthoringOutput, ImmersiveJsxSlotContract,
+  ImmersiveJsxSlotAuthoring, ImmersiveJsxSlotContract,
 } from "@zavx0z/immersive-jsx-slot"
 export type {JSX} from "@zavx0z/immersive-jsx-compiler"

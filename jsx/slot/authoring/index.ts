@@ -10,21 +10,17 @@
 import type {FunctionDeclaration, JsxChild, JsxElement, JsxSelfClosingElement} from "typescript/unstable/ast"
 import type {Expression} from "typescript/unstable/ast"
 import type {Project} from "typescript/unstable/async"
-import {readJsxOrigins, type JsxOrigin} from "./src/origins.ts"
+import {readJsxOrigins} from "./src/origins.ts"
+import type {JsxOrigin} from "./contract/origin.ts"
 import JsxCompileError from "@zavx0z/immersive-jsx-compiler-error"
 import {isJsxFragment, isJsxText} from "typescript/unstable/ast/is"
-import type {SlotAuthoringInput} from "./contract/input.ts"
-import type {SlotAuthoringOutput} from "./contract/output.ts"
+import type {ImmersiveJsxSlotAuthoring} from "./contract"
 import {validateSlotAuthoring, readSlotOutlets, readSlotChildName, slotAttribute, prepareSlotAuthoring} from "./src/syntax.ts"
-export type {SlotAuthoringInput} from "./contract/input.ts"
-export type {SlotAuthoringOutput} from "./contract/output.ts"
-
-/** Поле default в типовом контракте обозначает безымянную JSX-точку вставки. */
-export function slotNameForField(name: string): string { return name === "default" ? "" : name }
+export type {ImmersiveJsxSlotAuthoring} from "./contract"
 
 /** Привязывает операции слотов к одному неизменяемому AST. */
-export default class SlotAuthoring implements SlotAuthoringOutput {
-  constructor(private readonly source: SlotAuthoringInput) {}
+export default class SlotAuthoring implements ImmersiveJsxSlotAuthoring.Output {
+  constructor(private readonly source: ImmersiveJsxSlotAuthoring.Input) {}
 
   validate(): void { validateSlotAuthoring(this.source) }
 

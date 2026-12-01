@@ -12,6 +12,7 @@ import type {Node, JsxElement, JsxSelfClosingElement, Identifier} from "typescri
 import {isFunctionDeclaration, isJsxElement, isJsxSelfClosingElement} from "typescript/unstable/ast/is"
 import type {ImmersiveJsxSlotContract} from "./contract"
 import type {ValidationContext} from "./src/model.ts"
+import nameForField from "./src/field-name.ts"
 import {containingReceiver} from "./src/content.ts"
 import {receiverAt} from "./src/symbols.ts"
 import {collectDependencies, validateAssignments} from "./src/validation.ts"
@@ -34,7 +35,7 @@ Untyped-содержимое сохраняет действующий конт�
 ошибка содержит code, строку и столбец исходника. Неизвестное динамическое
 содержимое constrained-области отклоняется явно, без структурного предположения.
 */
-export default async function validateSlotContracts({sourceFile, project}: ImmersiveJsxSlotContract.Input): Promise<ImmersiveJsxSlotContract.Output> {
+async function validateSlotContracts({sourceFile, project}: ImmersiveJsxSlotContract.Input): Promise<ImmersiveJsxSlotContract.Output> {
   const context: ValidationContext = {
     project,
     receivers: new Map(),
@@ -65,3 +66,5 @@ export default async function validateSlotContracts({sourceFile, project}: Immer
     dependencyPaths: Object.freeze(await collectDependencies(sourceFile, context)),
   })
 }
+
+export default Object.assign(validateSlotContracts, {nameForField})

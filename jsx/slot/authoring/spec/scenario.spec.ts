@@ -2,7 +2,7 @@ import {afterAll, describe, expect, test} from "bun:test"
 import {resolve} from "node:path"
 import {API} from "typescript/unstable/async"
 import {isFunctionDeclaration} from "typescript/unstable/ast/is"
-import SlotAuthoring from "@zavx0z/immersive-jsx-slot-authoring"
+import SlotAuthoring, {type ImmersiveJsxSlotAuthoring} from "@zavx0z/immersive-jsx-slot-authoring"
 
 describe.each([
   {name: "Безымянная область", file: "default.tsx", expected: [""]},
@@ -17,7 +17,8 @@ describe.each([
   const source = await project?.program.getSourceFile(path)
   if (!source) throw new Error(`Не прочитан AST ${path}`)
   const declaration = source.statements.find(isFunctionDeclaration)!
-  const actual = new SlotAuthoring(source)
+  const input: ImmersiveJsxSlotAuthoring.Input = source
+  const actual: ImmersiveJsxSlotAuthoring.Output = new SlotAuthoring(input)
   actual.validate()
   const outlets = actual.outlets(declaration)
 

@@ -1,9 +1,8 @@
-import type {Expression, JsxElement, JsxFragment, JsxSelfClosingElement, Node, SourceFile} from "typescript/unstable/ast"
+import type {Expression, Node, SourceFile} from "typescript/unstable/ast"
 import {SyntaxKind, skipOuterExpressions} from "typescript/unstable/ast"
 import {SymbolFlags, TypeFlags, type Project, type Symbol as NativeSymbol} from "typescript/unstable/async"
 import {isArrayLiteralExpression, isBinaryExpression, isBindingElement, isCallExpression, isConditionalExpression, isElementAccessExpression, isFunctionDeclaration, isFunctionLikeDeclaration, isIdentifier, isJsxElement, isJsxFragment, isJsxSelfClosingElement, isObjectBindingPattern, isPropertyAccessExpression, isPropertyAssignment, isReturnStatement, isShorthandPropertyAssignment, isStringLiteral, isVariableDeclaration} from "typescript/unstable/ast/is"
-
-export type JsxOrigin = JsxElement | JsxSelfClosingElement | JsxFragment
+import type {JsxOrigin} from "../contract/origin.ts"
 
 /** Native declarations сохраняют исходный JSX до стирания его конкретного типа. */
 export async function readJsxOrigins(source: SourceFile, expression: Expression, project: Project): Promise<readonly JsxOrigin[] | null> {

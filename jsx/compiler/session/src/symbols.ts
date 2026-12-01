@@ -41,7 +41,8 @@ import {
 } from "typescript/unstable/ast/is"
 import {skipOuterExpressions, SyntaxKind} from "typescript/unstable/ast"
 import JsxCompileError from "@zavx0z/immersive-jsx-compiler-error"
-import SlotAuthoring, {slotNameForField} from "@zavx0z/immersive-jsx-slot-authoring"
+import SlotAuthoring from "@zavx0z/immersive-jsx-slot-authoring"
+import validateSlotContracts from "@zavx0z/immersive-jsx-slot-contract"
 import {GovernedFiles, sameRegularFile} from "./governed-paths.ts"
 import type {
   JsxChildrenExpressionKind,
@@ -314,7 +315,7 @@ async function resolveComponentSlots(
     const names = new Set<string>()
     for (const type of variants) {
       if ((type.flags & (TypeFlags.Undefined | TypeFlags.Never)) !== 0) continue
-      for (const property of await project.checker.getPropertiesOfType(type)) names.add(slotNameForField(property.name))
+      for (const property of await project.checker.getPropertiesOfType(type)) names.add(validateSlotContracts.nameForField(property.name))
     }
     return [...names]
   }
