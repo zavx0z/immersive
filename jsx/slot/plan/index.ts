@@ -39,12 +39,10 @@ function Panel() {
 
 @packageDocumentation
 */
-import type {PlanSlotsInput} from "./contract/input"
-import type {PlanSlotsOutput} from "./contract/output"
+import type {ImmersiveJsxSlotPlan} from "./contract"
 import {assertSlotInput, readChildSlot, readSlotName} from "./src/input"
 
-export type {PlanSlotsInput} from "./contract/input"
-export type {PlanSlotsOutput} from "./contract/output"
+export type {ImmersiveJsxSlotPlan} from "./contract"
 
 /**
 Назначает каждого ребёнка одной объявленной области без изменения входа.
@@ -56,7 +54,7 @@ export type {PlanSlotsOutput} from "./contract/output"
 @throws TypeError Внешняя форма входа, ребёнок или фактическое имя не соответствуют контракту.
 @throws Error Имя области повторяется либо назначение ребёнка не объявлено в outlets.
 */
-export default function planSlots(input: PlanSlotsInput): PlanSlotsOutput {
+export default function planSlots(input: ImmersiveJsxSlotPlan.Input): ImmersiveJsxSlotPlan.Output {
   assertSlotInput(input)
   const slots: {name: string; children: number[]}[] = []
   const byName = new Map<string, {name: string; children: number[]}>()

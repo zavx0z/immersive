@@ -1,7 +1,7 @@
 import {API} from "typescript/unstable/async"
 import {mkdir, mkdtemp, rm} from "node:fs/promises"
 import {resolve, join} from "node:path"
-import type {ValidateSlotContractsInput} from "../../contract/input.ts"
+import type {ImmersiveJsxSlotContract} from "@zavx0z/immersive-jsx-slot-contract"
 
 /**
 Общий native snapshot неизменяемых исходников одного прогона.
@@ -16,7 +16,7 @@ import type {ValidateSlotContractsInput} from "../../contract/input.ts"
 */
 export type SlotContractFixture = Readonly<{
   directory: string
-  input(name: string): Promise<ValidateSlotContractsInput>
+  input(name: string): Promise<ImmersiveJsxSlotContract.Input>
   refresh(): Promise<void>
   close(): Promise<void>
 }>

@@ -1,5 +1,5 @@
 import {describe, expect, test} from "bun:test"
-import planSlots, {type PlanSlotsInput} from "@zavx0z/immersive-jsx-slot-plan"
+import planSlots, {type ImmersiveJsxSlotPlan} from "@zavx0z/immersive-jsx-slot-plan"
 
 describe("Невалидное распределение слотов", () => {
   test.each([
@@ -61,7 +61,7 @@ describe("JavaScript-граница входа", () => {
     let actual: unknown
     try {
       // Приведение намеренно пропускает статическую проверку для проверки внешнего JavaScript-входа.
-      planSlots(input as PlanSlotsInput)
+      planSlots(input as ImmersiveJsxSlotPlan.Input)
     } catch (error) {
       actual = error
     }

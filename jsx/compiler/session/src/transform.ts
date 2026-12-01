@@ -150,7 +150,7 @@ type ComponentExpressionContext = Readonly<{
   slotProps: string | null
   arrayExpressions: ReadonlySet<Node>
   childrenExpressionKinds: ReadonlyMap<Node, JsxChildrenExpressionKind>
-  jsxOrigins: ReadonlyMap<Node, readonly import("@zavx0z/immersive-jsx-slot-authoring").JsxOrigin[]>
+  jsxOrigins: JsxTransformSymbols["jsxOrigins"]
   components: ReadonlySet<number>
   consumedCss: Set<Node>
   consumedJsx: Set<Node>
@@ -238,12 +238,14 @@ export const jsxAuthoringProfile = Object.freeze({
 
 const supportedHookNames: ReadonlySet<string> = new Set(supportedHooks)
 
+export type JsxOrigins = NonNullable<Awaited<ReturnType<SlotAuthoring["origins"]>>>
+
 export type JsxTransformSymbols = Readonly<{
   componentSlots: ReadonlyMap<number, readonly string[]>
   arrayExpressions: ReadonlySet<Node>
   byNode: ReadonlyMap<Node, number>
   childrenExpressionKinds: ReadonlyMap<Node, JsxChildrenExpressionKind>
-  jsxOrigins: ReadonlyMap<Node, readonly import("@zavx0z/immersive-jsx-slot-authoring").JsxOrigin[]>
+  jsxOrigins: ReadonlyMap<Node, JsxOrigins>
   cssIntrinsicSymbols: ReadonlySet<number>
   dependencyPaths: ReadonlySet<string>
   documentSymbols: ReadonlySet<number>

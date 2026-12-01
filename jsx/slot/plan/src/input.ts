@@ -1,4 +1,4 @@
-import type {PlanSlotsInput} from "../contract/input"
+import type {ImmersiveJsxSlotPlan} from "../contract"
 
 /**
 Проверяет внешнюю форму входа перед обходом коллекций.
@@ -6,7 +6,7 @@ import type {PlanSlotsInput} from "../contract/input"
 
 @throws TypeError Вход не является объектом с массивами outlets и children.
 */
-export function assertSlotInput(input: unknown): asserts input is PlanSlotsInput {
+export function assertSlotInput(input: unknown): asserts input is ImmersiveJsxSlotPlan.Input {
   if (typeof input !== "object" || input === null) {
     throw new TypeError("Slot plan input must be an object")
   }

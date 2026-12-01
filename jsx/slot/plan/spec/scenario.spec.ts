@@ -1,5 +1,5 @@
 import {describe, expect, test} from "bun:test"
-import planSlots, {type PlanSlotsInput, type PlanSlotsOutput} from "@zavx0z/immersive-jsx-slot-plan"
+import planSlots, {type ImmersiveJsxSlotPlan} from "@zavx0z/immersive-jsx-slot-plan"
 
 describe.each([
   {
@@ -71,7 +71,7 @@ describe.each([
       ],
     },
   },
-])("$name", ({name, props, expected}: {name: string; props: PlanSlotsInput; expected: PlanSlotsOutput}) => {
+])("$name", ({name, props, expected}: {name: string; props: ImmersiveJsxSlotPlan.Input; expected: ImmersiveJsxSlotPlan.Output}) => {
   const original = {
     outlets: props.outlets.slice(),
     children: props.children.map(child => child === undefined ? undefined : {...child}),

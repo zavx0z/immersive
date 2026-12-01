@@ -41,10 +41,11 @@ import {
 } from "typescript/unstable/ast/is"
 import {skipOuterExpressions, SyntaxKind} from "typescript/unstable/ast"
 import JsxCompileError from "@zavx0z/immersive-jsx-compiler-error"
-import SlotAuthoring, {slotNameForField, type JsxOrigin} from "@zavx0z/immersive-jsx-slot-authoring"
+import SlotAuthoring, {slotNameForField} from "@zavx0z/immersive-jsx-slot-authoring"
 import {GovernedFiles, sameRegularFile} from "./governed-paths.ts"
 import type {
   JsxChildrenExpressionKind,
+  JsxOrigins,
   JsxTransformSymbols
 } from "./transform.ts"
 import type {JsxStylePrimitiveKind} from "./style.ts"
@@ -135,7 +136,7 @@ export async function buildJsxTransformSymbols(
   const childTypes = await project.checker.getTypeAtLocation(dynamicChildren)
   const arrayExpressions = new Set<Node>()
   const childrenExpressionKinds = new Map<Node, JsxChildrenExpressionKind>()
-  const jsxOrigins = new Map<Node, readonly JsxOrigin[]>()
+  const jsxOrigins = new Map<Node, JsxOrigins>()
   const authoring = new SlotAuthoring(sourceFile)
   const classifiedTypes = new Map<number, Promise<JsxChildrenExpressionKind>>()
   for (let index = 0; index < dynamicChildren.length; index += 1) {

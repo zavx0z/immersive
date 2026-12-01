@@ -10,15 +10,13 @@
 */
 import type {Node, JsxElement, JsxSelfClosingElement, Identifier} from "typescript/unstable/ast"
 import {isFunctionDeclaration, isJsxElement, isJsxSelfClosingElement} from "typescript/unstable/ast/is"
-import type {ValidateSlotContractsInput} from "./contract/input.ts"
-import type {ValidateSlotContractsOutput} from "./contract/output.ts"
+import type {ImmersiveJsxSlotContract} from "./contract"
 import type {ValidationContext} from "./src/model.ts"
 import {containingReceiver} from "./src/content.ts"
 import {receiverAt} from "./src/symbols.ts"
 import {collectDependencies, validateAssignments} from "./src/validation.ts"
 
-export type {ValidateSlotContractsInput} from "./contract/input.ts"
-export type {ValidateSlotContractsOutput} from "./contract/output.ts"
+export type {ImmersiveJsxSlotContract} from "./contract"
 
 /**
 Проверяет типы, обязательность и количество назначений до JSX-трансляции.
@@ -36,7 +34,7 @@ Untyped-содержимое сохраняет действующий конт�
 ошибка содержит code, строку и столбец исходника. Неизвестное динамическое
 содержимое constrained-области отклоняется явно, без структурного предположения.
 */
-export default async function validateSlotContracts({sourceFile, project}: ValidateSlotContractsInput): Promise<ValidateSlotContractsOutput> {
+export default async function validateSlotContracts({sourceFile, project}: ImmersiveJsxSlotContract.Input): Promise<ImmersiveJsxSlotContract.Output> {
   const context: ValidationContext = {
     project,
     receivers: new Map(),

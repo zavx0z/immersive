@@ -1,11 +1,11 @@
 import {describe, expect, test} from "bun:test"
-import slotChild, {type SlotChildInput} from "@zavx0z/immersive-jsx-slot-child"
+import slotChild, {type ImmersiveJsxSlotChild} from "@zavx0z/immersive-jsx-slot-child"
 
 describe.each([
   {name: "Пустая default позиция", props: ["", null, "conditional"]},
   {name: "Пустая именованная позиция", props: ["header", undefined, "conditional"]},
   {name: "Пустой именованный keyed список", props: ["header", [], "keyed"]},
-])("$name", ({props}: {props: SlotChildInput}) => {
+])("$name", ({props}: {props: ImmersiveJsxSlotChild.Input}) => {
   const actual = slotChild(...props)
 
   test("Статическое назначение", () => {
