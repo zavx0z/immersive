@@ -1,6 +1,6 @@
 import Inspector from "@zavx0z/immersive-ui-component-widget-inspector"
 import Panel from "@zavx0z/immersive-ui-component-surface-panel"
-import uiIcons from "@zavx0z/immersive-ui-theme-icon-set"
+import uiIcons from "@zavx0z/immersive-ui-theme-icons"
 
 export function InspectorFixture() {
   return <Inspector

@@ -279,11 +279,11 @@
       "browser": "./dist/nodes/editor/index.js",
       "default": "./dist/nodes/editor/index.js"
     },
-    "./ui/icons/set": {
-      "source": "./ui/theme/icon-set/index.ts",
-      "types": "./dist/ui/theme/icon-set/index.d.ts",
-      "browser": "./dist/ui/theme/icon-set/index.js",
-      "default": "./dist/ui/theme/icon-set/index.js"
+    "./ui/theme/icons": {
+      "source": "./ui/theme/icons/index.ts",
+      "types": "./dist/ui/theme/icons/index.d.ts",
+      "browser": "./dist/ui/theme/icons/index.js",
+      "default": "./dist/ui/theme/icons/index.js"
     },
     "./XReact/slot-presence": {
       "source": "./XReact/slot/index.ts",
@@ -708,6 +708,6 @@
     "bun-webgpu": "^0.1.7",
     "typescript": "^7.0.2",
     "@webgpu/types": "^0.1.74",
-    "@zavx0z/immersive-ui-theme-icon-set": "workspace:*"
+    "@zavx0z/immersive-ui-theme-icons": "workspace:*"
   }
 }

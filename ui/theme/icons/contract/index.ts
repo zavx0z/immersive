@@ -1,7 +1,7 @@
 import type {ImmersiveUiThemeIcon} from "@zavx0z/immersive-ui-theme-icon/contract"
 
 /** Именованные SVG-ресурсы команд интерфейса. */
-export declare namespace ImmersiveUiThemeIconSet {
+export declare namespace ImmersiveUiThemeIcons {
   type Output = Readonly<{
     run: ImmersiveUiThemeIcon.Output
     resume: ImmersiveUiThemeIcon.Output

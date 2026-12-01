@@ -76,7 +76,7 @@
     "@zavx0z/immersive-ui-component-surface-tab": "workspace:*",
     "@zavx0z/immersive-ui-component-surface-window": "workspace:*",
     "@zavx0z/immersive-ui-theme-icon-chevron-right": "workspace:*",
-    "@zavx0z/immersive-ui-theme-icon-set": "workspace:*",
+    "@zavx0z/immersive-ui-theme-icons": "workspace:*",
     "@zavx0z/immersive-ui-theme-icon-home": "workspace:*",
     "@zavx0z/immersive-ui-component-view-code-editor-syntax-theme-data": "workspace:*",
     "@zavx0z/immersive-ui-component-view-code-editor-syntax-theme-resolve-scope-color-hex": "workspace:*",
