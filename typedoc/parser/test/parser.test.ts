@@ -1,0 +1,515 @@
+import {afterAll, describe, expect, expectTypeOf, test} from "bun:test"
+import {mkdtemp, readFile, rm, writeFile} from "node:fs/promises"
+import {tmpdir} from "node:os"
+import {dirname, join, resolve} from "node:path"
+import {fileURLToPath} from "node:url"
+import {createHash} from "node:crypto"
+import analyzeTypeDoc, {type ImmersiveTypedocParser as Contract} from "@zavx0z/immersive-typedoc-parser"
+import type {ImmersiveTypedocParser as SourceContract} from "../contract"
+
+const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..")
+const directories: string[] = []
+
+async function fixture(files: Record<string, string>) {
+  const root = await mkdtemp(join(tmpdir(), "immersive-typedoc-"))
+  directories.push(root)
+  await writeFile(join(root, "tsconfig.json"), JSON.stringify({
+    compilerOptions: {strict: true, noEmit: true, module: "preserve", moduleResolution: "bundler", target: "esnext", types: [], allowImportingTsExtensions: true},
+    include: ["*.ts"],
+  }))
+  await Promise.all(Object.entries(files).map(([name, content]) => writeFile(join(root, name), content)))
+  return root
+}
+
+afterAll(async () => {
+  await Promise.all(directories.splice(0).map(path => rm(path, {recursive: true, force: true})))
+})
+
+describe("структурированный разбор TypeScript 7", () => {
+  test("экспортированный ambient namespace раскрывает типы, вложенные поля и JSON Schema", async () => {
+    const root = await fixture({
+      "shared.ts": "export interface Shared { id: string }",
+      "namespace.ts": `import type {Shared} from "./shared.ts"
+/** Контракт одной возможности. */
+export declare namespace Example {
+  /** Вход. @property options - Настройки чтения. @property shared - Общая identity. */
+  type Input = Readonly<{options: Readonly<{limit: number; enabled?: boolean}>; shared: Shared}>
+  /** Результат. @property values - Прочитанные значения. */
+  interface Output {readonly values: readonly string[]}
+  /** Слоты. @property default - Основное содержимое. */
+  type Slots = Readonly<{default: string}>
+  namespace Nested {
+    /** Деталь. @property id - Идентификатор. */
+    type Detail = Readonly<{id: string}>
+  }
+}`,
+    })
+    const result = await analyzeTypeDoc({root, path: "namespace.ts"})
+    expect(result.document.declarations.map(declaration => declaration.name)).toEqual([
+      "Example.Input", "Example.Output", "Example.Slots", "Example.Nested.Detail",
+    ])
+    const input = result.document.declarations[0]!
+    expect(input.kind).toBe("type")
+    expect(input.signature).toContain("type Input =")
+    expect(input.members.find(member => member.name === "options")?.children)
+      .toEqual([{
+        name: "limit", type: "number", optional: false, description: "",
+      }, {
+        name: "enabled", type: "boolean | undefined", optional: true, description: "",
+      }])
+    expect(input.schema?.properties?.options?.properties?.limit?.type).toBe("number")
+    expect(result.document.declarations[1]?.kind).toBe("interface")
+    expect(result.sources.filter(source => source.path.startsWith(`${root}/`)).map(source => source.path)).toEqual([
+      join(root, "namespace.ts"), join(root, "shared.ts"), join(root, "tsconfig.json"),
+    ])
+    expect(result.sources.some(source => source.path.endsWith("/lib.es5.d.ts"))).toBeTrue()
+    for (const source of result.sources) {
+      expect(source.digest).toBe(createHash("sha256").update(await readFile(source.path)).digest("hex"))
+    }
+  })
+
+  test("type reexport сохраняет публичное имя namespace и исходный owner", async () => {
+    const root = await fixture({
+      "source.ts": "export declare namespace Source {\n/** Вход. */\ntype Input = Readonly<{value: number}>\n}",
+      "public.ts": 'export type {Source as Public} from "./source.ts"',
+    })
+    const result = await analyzeTypeDoc({root, path: "public.ts"})
+    expect(result.document.declarations.map(declaration => declaration.name)).toEqual(["Public.Input"])
+    expect(result.document.declarations[0]?.members).toEqual([
+      {name: "value", type: "number", optional: false, description: ""},
+    ])
+    expect(result.sources.filter(source => source.path.startsWith(`${root}/`)).map(source => source.path)).toEqual([
+      join(root, "public.ts"), join(root, "source.ts"), join(root, "tsconfig.json"),
+    ])
+    expect(result.sources.some(source => source.path.endsWith("/lib.es5.d.ts"))).toBeTrue()
+  })
+
+  test("readonly tuple внутри namespace сохраняет метки и optional без emitter tuple", async () => {
+    const root = await fixture({
+      "dependencies.ts": `export declare namespace Discovery {
+  type Input = readonly [roots: readonly string[]]
+  type Output = Readonly<{count: number}>
+}
+export declare namespace Revision {
+  type Input = readonly [owner: string, revision: string, graph: unknown, styles?: readonly string[]]
+}`,
+      "catalog.ts": `import type {Discovery, Revision} from "./dependencies.ts"
+export declare namespace Catalog {
+  /**
+  Источник каталога и необязательный поставщик стилей.
+  @property resolveCatalog - Читает очередной снимок каталога.
+  @property [readAuthorStyleSheets] - Читает стили приложения.
+  */
+  type Input = readonly [
+    resolveCatalog: (...input: Discovery.Input) => Promise<Discovery.Output>,
+    readAuthorStyleSheets?: () => NonNullable<Revision.Input[3]>,
+  ]
+}`,
+    })
+    const result = await analyzeTypeDoc({root, path: "catalog.ts"})
+    expect(result.document.declarations.map(declaration => declaration.name)).toEqual(["Catalog.Input"])
+    const input = result.document.declarations[0]!
+    expect(input.members).toEqual([
+      {
+        name: "resolveCatalog",
+        type: "(...input: Discovery.Input) => Promise<Discovery.Output>",
+        optional: false,
+        description: "Читает очередной снимок каталога.",
+      },
+      {
+        name: "readAuthorStyleSheets",
+        type: "() => NonNullable<Revision.Input[3]>",
+        optional: true,
+        description: "Читает стили приложения.",
+      },
+    ])
+    expect(input.schema).toMatchObject({type: "array", minItems: 1, maxItems: 2})
+    expect(input.schema?.prefixItems?.map(item => item.not)).toEqual([{}, {}])
+    expect(result.sources.filter(source => source.path.startsWith(`${root}/`)).map(source => source.path)).toEqual([
+      join(root, "catalog.ts"), join(root, "dependencies.ts"), join(root, "tsconfig.json"),
+    ])
+  })
+
+  test("импортированный generic tuple alias сохраняет авторские метки, optional и rest", async () => {
+    const root = await fixture({
+      "tuple.ts": "export type Named<T> = readonly [first: T, second?: number, ...rest: boolean[]]",
+      "public.ts": `import type {Named} from "./tuple.ts"
+/**
+@property first - Первый.
+@property second - Второй.
+@property rest - Остальные.
+*/
+export type Input = Readonly<Named<string>>
+export type Bare = Named<string>`,
+    })
+    const {document} = await analyzeTypeDoc({root, path: "public.ts"})
+    expect(document.declarations[0]?.members.map(({name, optional, description}) => ({name, optional, description}))).toEqual([
+      {name: "first", optional: false, description: "Первый."},
+      {name: "second", optional: true, description: "Второй."},
+      {name: "rest", optional: false, description: "Остальные."},
+    ])
+    expect(document.declarations[0]?.members.map(({type}) => type)).toEqual(["string", "number | undefined", "boolean[]"])
+    expect(document.declarations[1]?.members.map(({name, type, optional}) => ({name, type, optional}))).toEqual([
+      {name: "first", type: "string", optional: false},
+      {name: "second", type: "number | undefined", optional: true},
+      {name: "rest", type: "boolean[]", optional: false},
+    ])
+  })
+
+  test("variadic generic tuple раскрывает инстанцированные метки и optional", async () => {
+    const root = await fixture({
+      "foreign.ts": "export type Args<T extends unknown[]> = [prefix: string, ...T]",
+      "public.ts": `import type {Args} from "./foreign.ts"
+export declare namespace Command {
+  type Input = Args<[value: number, enabled?: boolean]>
+}`,
+    })
+    const {document} = await analyzeTypeDoc({root, path: "public.ts"})
+    expect(document.declarations[0]?.members.map(({name, type, optional}) => ({name, type, optional}))).toEqual([
+      {name: "prefix", type: "string", optional: false},
+      {name: "value", type: "number", optional: false},
+      {name: "enabled", type: "boolean | undefined", optional: true},
+    ])
+  })
+
+  test("контракты и модель сохраняют собственных владельцев", async () => {
+    const [contract, parser, view, model] = await Promise.all([
+      readFile(join(repository, "typedoc/parser/contract/index.ts"), "utf8"),
+      readFile(join(repository, "typedoc/parser/index.ts"), "utf8"),
+      readFile(join(repository, "typedoc/view/contract/index.ts"), "utf8"),
+      readFile(join(repository, "typedoc/session/contract/model.ts"), "utf8"),
+    ])
+    expect(contract).toContain("export declare namespace ImmersiveTypedocParser")
+    expect(view).toContain("export declare namespace ImmersiveTypedocView")
+    for (const source of [contract, view]) {
+      expect(source).not.toContain("@packageDocumentation")
+      expect(source.match(/^export\b/gmu)).toHaveLength(1)
+      expect(source).not.toMatch(/from ["'][^"']*src\//mu)
+      expect(source).toContain('from "@zavx0z/immersive-typedoc-session"')
+    }
+    expect(parser.match(/^export type .+$/gmu)).toEqual(['export type {ImmersiveTypedocParser} from "./contract"'])
+    expectTypeOf<Contract.Input>().toEqualTypeOf<SourceContract.Input>()
+    expectTypeOf<Contract.Output>().toEqualTypeOf<SourceContract.Output>()
+    for (const name of ["TypeDocComment", "TypeDocMember", "TypeDocDeclaration", "TypeDocDocument", "TypeDocSource"]) {
+      expect(model).toContain(`export interface ${name} {`)
+      expect(contract).not.toContain(`type ${name} =`)
+      expect(view).not.toContain(`type ${name} =`)
+    }
+    expect(model).not.toMatch(/^import\b/mu)
+  })
+
+  test("собственный Input соответствует одному объектному аргументу", async () => {
+    expectTypeOf<Parameters<typeof analyzeTypeDoc>>().toEqualTypeOf<[Contract.Input]>()
+    expect(analyzeTypeDoc.length).toBe(1)
+    const input: Contract.Input = {root: repository, path: "typedoc/parser/contract/index.ts"}
+    const analysis = await analyzeTypeDoc(input)
+    const declaration = analysis.document.declarations.find(item => item.name === "ImmersiveTypedocParser.Input")!
+    expect(declaration.kind).toBe("type")
+    expect(declaration.signature).toContain("type Input = Readonly<{")
+    expect(declaration.members.map(({name, type, optional}) => ({name, type, optional}))).toEqual([
+      {name: "root", type: "string", optional: false},
+      {name: "path", type: "string", optional: false},
+    ])
+    expect(declaration.members[0]!.description).toContain("текущего рабочего каталога")
+    expect(declaration.members[1]!.description).toContain("Относительный путь разрешается от root")
+    expect(JSON.parse(JSON.stringify(analysis))).toEqual(analysis)
+  }, 20000)
+
+  test("Output раскрывает общий результат сессии, функция возвращает Promise", async () => {
+    expectTypeOf<ReturnType<typeof analyzeTypeDoc>>().toEqualTypeOf<Promise<Contract.Output>>()
+    expectTypeOf<Awaited<ReturnType<typeof analyzeTypeDoc>>>().toEqualTypeOf<Contract.Output>()
+    const pending: Promise<Contract.Output> = analyzeTypeDoc({root: repository, path: "typedoc/parser/contract/index.ts"})
+    expect(pending).toBeInstanceOf(Promise)
+    const analysis = await pending
+    const declaration = analysis.document.declarations.find(item => item.name === "ImmersiveTypedocParser.Output")!
+    expect(analysis.document.declarations.map(item => item.name)).toEqual(["ImmersiveTypedocParser.Input", "ImmersiveTypedocParser.Output"])
+    expect(declaration.kind).toBe("type")
+    expect(declaration.signature).toContain('ReturnType<ImmersiveTypedocSession.Output["analyze"]>')
+    expect(declaration.members.map(member => member.name)).toEqual(["document", "sources"])
+    expect(declaration.comment.summary).toContain("снимки входов")
+    expect(analysis.sources.some(source => source.path === join(repository, "typedoc/parser/contract/index.ts"))).toBe(true)
+    expect(analysis.sources.some(source => source.path === join(repository, "typedoc/session/contract/model.ts"))).toBe(true)
+    expect(Object.keys(analysis).sort()).toEqual(["document", "sources"])
+  }, 20000)
+
+  test("tuple сохраняет readonly, имена, optional и rest без методов массива", async () => {
+    const root = await fixture({"input.ts": `/**
+@property first - Первый аргумент.
+@property [second=fallback] - Второй аргумент.
+@property rest - Остальные аргументы.
+*/
+export type Input<T> = readonly [first: T, second?: number, ...rest: boolean[]]
+export type Concrete = Input<string>
+export type Unnamed = [string, number?]
+export type Empty = []
+interface RestItem { id: string }
+export type ObjectRest = [head: string, ...rest: RestItem[]]`})
+    const {document} = await analyzeTypeDoc({root, path: "input.ts"})
+    expect(document.declarations[0]!.signature).toContain("readonly [first: T, second?: number, ...rest: boolean[]]")
+    expect(document.declarations[0]!.members).toEqual([
+      {name: "first", type: "T", optional: false, description: "Первый аргумент."},
+      {name: "second", type: "number | undefined", optional: true, description: "Второй аргумент.", defaultValue: "fallback"},
+      {
+        name: "rest",
+        type: "boolean[]",
+        optional: false,
+        description: "Остальные аргументы.",
+        children: [{name: "[]", type: "boolean", optional: false, description: ""}],
+      },
+    ])
+    expect(document.declarations[1]!.members[0]).toMatchObject({name: "first", type: "string"})
+    expect(document.declarations[2]!.members.map(({name, optional}) => ({name, optional}))).toEqual([{name: "0", optional: false}, {name: "1", optional: true}])
+    expect(document.declarations[3]!.members).toEqual([])
+    expect(document.declarations[4]!.members[1]!.children).toEqual([{
+      name: "[]",
+      type: "RestItem",
+      optional: false,
+      description: "",
+      children: [{name: "id", type: "string", optional: false, description: ""}],
+    }])
+  })
+
+  test("строит вложенное дерево object, nullable optional, array, tuple и object union через checker", async () => {
+    const root = await fixture({"input.ts": `/** Лист.\n@property value - Значение листа.\n*/
+interface Leaf { value: string }
+interface Callable {
+  (value: Leaf): void
+  metadata: { source: string }
+}
+/** Вход. */
+export interface Input {
+  config?: { endpoint: { host: string }; retry?: number }
+  items: readonly Leaf[]
+  tuple: readonly [primary: Leaf, fallback?: { code: number }]
+  choice: { common: { enabled: boolean }; left: string } | { common: { enabled: boolean }; right: number }
+  optionalChoice?: { common: { enabled: boolean }; left: string } | { common: { enabled: boolean }; right: number }
+  callback: Callable
+  scalar: string
+}`})
+    const {document} = await analyzeTypeDoc({root, path: "input.ts"})
+    const members = new Map(document.declarations[0]!.members.map(member => [member.name, member]))
+
+    expect(members.get("config")).toMatchObject({type: expect.stringContaining("undefined"), optional: true})
+    expect(members.get("config")!.children!.map(member => ({name: member.name, optional: member.optional}))).toEqual([
+      {name: "endpoint", optional: false},
+      {name: "retry", optional: true},
+    ])
+    expect(members.get("config")!.children![0]!.children).toEqual([
+      {name: "host", type: "string", optional: false, description: ""},
+    ])
+    expect(members.get("items")!.children).toEqual([{
+      name: "[]",
+      type: "Leaf",
+      optional: false,
+      description: "",
+      children: [{name: "value", type: "string", optional: false, description: "Значение листа."}],
+    }])
+    expect(members.get("tuple")!.children!.map(member => ({name: member.name, optional: member.optional}))).toEqual([
+      {name: "primary", optional: false},
+      {name: "fallback", optional: true},
+    ])
+    expect(members.get("tuple")!.children![0]!.children).toEqual([
+      {name: "value", type: "string", optional: false, description: "Значение листа."},
+    ])
+    expect(members.get("tuple")!.children![1]!.children).toEqual([
+      {name: "code", type: "number", optional: false, description: ""},
+    ])
+    expect(members.get("choice")!.children).toEqual([{
+      name: "common",
+      type: "{ enabled: boolean; } | { enabled: boolean; }",
+      optional: false,
+      description: "",
+      children: [{name: "enabled", type: "boolean", optional: false, description: ""}],
+    }])
+    expect(members.get("optionalChoice")!.children).toEqual(members.get("choice")!.children)
+    expect(members.get("callback")).not.toHaveProperty("children")
+    expect(members.get("scalar")).not.toHaveProperty("children")
+  })
+
+  test("останавливает self-recursion конечной строкой с исходным type и ограничивает глубокое дерево", async () => {
+    const levels = Array.from({length: 20}, (_, index) => `level${index}: {`).join(" ")
+    const closures = "}".repeat(20)
+    const wide = Array.from({length: 300}, (_, index) => `field${index}: string`).join("; ")
+    const root = await fixture({"input.ts": `export interface Node {
+  value: string
+  next?: Node
+  descendants: Node[]
+}
+export interface Deep { ${levels} leaf: string ${closures} }
+export interface Wide { ${wide} }
+export interface NestedWide { value: { ${wide} } }`})
+    const {document} = await analyzeTypeDoc({root, path: "input.ts"})
+    const node = document.declarations[0]!
+    const next = node.members.find(member => member.name === "next")!
+    const descendants = node.members.find(member => member.name === "descendants")!
+    expect(next.type).toContain("Node")
+    expect(next).not.toHaveProperty("children")
+    expect(descendants.children).toEqual([{name: "[]", type: "Node", optional: false, description: ""}])
+
+    let current = document.declarations[1]!.members[0]!
+    let visibleLevels = 1
+    while (current.children) {
+      expect(current.children).toHaveLength(1)
+      current = current.children[0]!
+      visibleLevels += 1
+    }
+    expect(visibleLevels).toBeGreaterThan(1)
+    expect(visibleLevels).toBeLessThan(20)
+    expect(current).not.toHaveProperty("children")
+    expect(document.declarations[2]!.members).toHaveLength(300)
+    expect(document.declarations[2]!.members.at(-1)!.name).toBe("field299")
+    expect(document.declarations[3]!.members[0]!.children).toHaveLength(256)
+    expect(document.declarations[3]!.members[0]!.children!.at(-1)!.name).toBe("field255")
+    expect(JSON.parse(JSON.stringify(document))).toEqual(document)
+  })
+
+  test("стандартный Promise не раскрывает методы, пользовательский Promise сохраняет поля", async () => {
+    const root = await fixture({
+      "local.ts": "interface Promise<T> { payload: T; then: string }\nexport type LocalPromise = Promise<string>",
+      "input.ts": `export type AsyncValue = Promise<{value: string}>
+export type Thenable = PromiseLike<number>
+export type {LocalPromise} from "./local.ts"`,
+    })
+    const {document} = await analyzeTypeDoc({root, path: "input.ts"})
+    expect(document.declarations[0]!.signature).toContain("Promise<{value: string}>")
+    expect(document.declarations[0]!.members).toEqual([])
+    expect(document.declarations[1]!.members).toEqual([])
+    expect(document.declarations[2]!.members.map(member => member.name)).toEqual(["payload", "then"])
+  })
+
+  test("реальный контракт DiagramNode: readonly, optional, callback, @property и пример", async () => {
+    const result = await analyzeTypeDoc({root: repository, path: "nodes/node/diagram/contract/index.ts"})
+    expect(result.document.name).toBe("index.ts")
+    expect(result.document.declarations.map(declaration => declaration.name)).toEqual(["ImmersiveNodesNodeDiagram.Input", "ImmersiveNodesNodeDiagram.Output"])
+    const declaration = result.document.declarations[0]!
+    expect(declaration.kind).toBe("interface")
+    expect(declaration.signature).toContain("interface Input extends ImmersiveNodesNode.Input")
+    expect(declaration.signature).toContain("readonly description: string")
+    expect(declaration.members).toHaveLength(11)
+    expect(declaration.comment.summary).toStartWith("Данные отображения диаграммной ноды.")
+    expect(declaration.comment.examples[0]).toContain('id: "example"')
+    const members = new Map(declaration.members.map(member => [member.name, member]))
+    expect(members.get("id")).toMatchObject({type: "string", optional: false})
+    expect(members.get("shape")).toMatchObject({type: "NodeShape | undefined", optional: true, defaultValue: "rectangle"})
+    expect(members.get("rect")!.type).toContain("width: number")
+    expect(members.get("onActivate")!.type).toContain("(event: Event) => void")
+    expect(members.get("intrinsic")!.defaultValue).toBe("false")
+    expect(members.get("rect")!.description).toContain("rect.height не используется")
+    expect(result.sources.some(source => source.path === join(repository, "nodes/node/contract/index.ts"))).toBe(true)
+    expect(JSON.parse(JSON.stringify(result))).toEqual(result)
+    for (const source of result.sources) {
+      expect(source.digest).toBe(createHash("sha256").update(await readFile(source.path)).digest("hex"))
+    }
+  }, 20000)
+
+  test("импорты, реэкспорт, наследование, Partial и локальные комментарии полей", async () => {
+    const root = await fixture({
+      "base.ts": `/** База.\n@property [mode=auto] - Режим из шапки.\n*/
+export interface Base<T> {
+  /** Идентификатор поля. */
+  id: T
+  mode?: "auto" | "manual"
+}
+export type Shape = "circle" | "rectangle"
+export interface EmptyBase {}`,
+      "bridge.ts": 'export type {Base, Shape, EmptyBase} from "./base.ts"',
+      "input.ts": `import type {Base, Shape, EmptyBase} from "./bridge.ts"
+/** Контракт.\n@property [shape=circle] - Форма.\n*/
+export interface Input extends Base<string>, EmptyBase {
+  shape?: Shape
+  /** Обработчик изменения. */
+  onChange: (value: Shape) => void
+}
+/** Частичный контракт. */
+export type Patch = Readonly<Partial<Input>>
+interface Local { value: number }
+export type {Local as PublicLocal}
+export type {Shape as PublicShape} from "./bridge.ts"`,
+      "unrelated.ts": "export interface Unrelated { ignored: true }",
+    })
+    const result = await analyzeTypeDoc({root, path: "input.ts"})
+    expect(result.document.declarations.map(item => item.name)).toEqual(["Input", "Patch", "PublicLocal", "PublicShape"])
+    const input = result.document.declarations[0]!
+    expect(input.members.find(member => member.name === "id")).toMatchObject({type: "string", optional: false, description: "Идентификатор поля."})
+    expect(input.members.find(member => member.name === "mode")).toMatchObject({optional: true, description: "Режим из шапки.", defaultValue: "auto"})
+    expect(input.members.find(member => member.name === "shape")).toMatchObject({description: "Форма.", defaultValue: "circle"})
+    expect(input.members.find(member => member.name === "onChange")!.description).toBe("Обработчик изменения.")
+    expect(result.document.declarations[1]!.members.every(member => member.optional)).toBe(true)
+    expect(result.document.declarations[1]!.members.find(member => member.name === "shape")!.defaultValue).toBe("circle")
+    expect(result.document.declarations[3]!.members).toEqual([])
+    expect(result.sources.map(source => source.path).filter(path => path.startsWith(root))).toEqual([join(root, "base.ts"), join(root, "bridge.ts"), join(root, "input.ts"), join(root, "tsconfig.json")])
+  })
+
+  test("скалярные alias не раскрывают встроенные методы", async () => {
+    const root = await fixture({"input.ts": `export type Text = string
+export type Count = number
+export type Flag = boolean
+export type Literal = "a" | "b"
+export type Callback = (value: string) => number
+export type BrandedText = string & {readonly brand: "id"}
+export type RecordUnion = {value: string} | {value: number}`})
+    const {document} = await analyzeTypeDoc({root, path: "input.ts"})
+    expect(document.declarations.slice(0, 6).every(declaration => declaration.members.length === 0)).toBe(true)
+    expect(document.declarations[6]!.members).toEqual([{name: "value", type: "string | number", optional: false, description: ""}])
+  })
+
+  test("не исполняет исходник и импортированный модуль", async () => {
+    const root = await fixture({
+      "dependency.ts": 'throw new Error("Импортированный модуль исполнен")\nexport interface Base { value: number }',
+      "input.ts": 'import "./dependency.ts"\nimport type {Base} from "./dependency.ts"\nthrow new Error("Исходник исполнен")\nexport interface Input extends Base {}',
+    })
+    expect((await analyzeTypeDoc({root, path: "input.ts"})).document.declarations[0]!.members[0]!.type).toBe("number")
+  })
+
+  test("отклоняет отсутствующий, пустой, синтаксически и семантически сломанный источник", async () => {
+    const root = await fixture({"empty.ts": "", "malformed.ts": "export type Broken = { value:", "unknown.ts": "export type Broken = Missing"})
+    for (const [name, message] of [
+      ["absent.ts", "исходник не найден"],
+      ["empty.ts", "нет экспортируемого type/interface"],
+      ["malformed.ts", "неверный TypeScript"],
+      ["unknown.ts", "ошибки типов"],
+    ] as const) {
+      const error = await analyzeTypeDoc({root, path: name}).then(() => undefined, error => error)
+      expect(error).toBeInstanceOf(Error)
+      expect(error.message).toContain(message)
+    }
+  })
+
+
+  test("отслеживает пустую базу и тип ссылки, но не соседние исходники", async () => {
+    const root = await fixture({
+      "base.ts": "export interface Base {}",
+      "shape.ts": 'export type Shape = "circle" | "rectangle"',
+      "input.ts": 'import type {Base} from "./base.ts"\nimport type {Shape} from "./shape.ts"\nexport interface Input extends Base { shape: Shape }',
+      "unrelated.ts": "export type Unrelated = string",
+    })
+    const before = await analyzeTypeDoc({root, path: "input.ts"})
+    expect(before.sources.map(source => source.path)).toEqual([join(root, "base.ts"), join(root, "input.ts"), join(root, "shape.ts"), join(root, "tsconfig.json")])
+    await writeFile(join(root, "base.ts"), "export interface Base { id: string }")
+    const after = await analyzeTypeDoc({root, path: "input.ts"})
+    expect(after.sources.find(source => source.path.endsWith("/base.ts"))!.digest).not.toBe(before.sources.find(source => source.path.endsWith("/base.ts"))!.digest)
+    expect(after.document.declarations[0]!.members.map(member => member.name)).toEqual(["shape", "id"])
+  })
+
+  test("отклоняет сломанный импортированный контракт", async () => {
+    const root = await fixture({
+      "base.ts": "export type Base = Missing",
+      "input.ts": 'import type {Base} from "./base.ts"\nexport interface Input { value: Base }',
+    })
+    const error = await analyzeTypeDoc({root, path: "input.ts"}).then(() => undefined, error => error)
+    expect(error).toBeInstanceOf(Error)
+    expect(error.message).toContain("base.ts")
+    expect(error.message).toContain("ошибки типов")
+  })
+
+  test("digest и результат обновляются при изменении импортированного типа", async () => {
+    const root = await fixture({"dependency.ts": "export interface Base { value: number }", "input.ts": 'import type {Base} from "./dependency.ts"\nexport interface Input extends Base {}'})
+    const before = await analyzeTypeDoc({root, path: "input.ts"})
+    await writeFile(join(root, "dependency.ts"), "export interface Base { value: string }")
+    const after = await analyzeTypeDoc({root, path: "input.ts"})
+    const digest = (result: typeof before, name: string) => result.sources.find(source => source.path === join(root, name))!.digest
+    expect(digest(after, "dependency.ts")).not.toBe(digest(before, "dependency.ts"))
+    expect(digest(after, "input.ts")).toBe(digest(before, "input.ts"))
+    expect(after.document.declarations[0]!.members[0]!.type).toBe("string")
+  })
+})

@@ -4,18 +4,14 @@
 
 @packageDocumentation
 */
-import {API} from "typescript/unstable/async"
 import {resolve} from "node:path"
 import {stat} from "node:fs/promises"
-import {analyzeTypeDocProject} from "../shared/parser/analyze-project.ts"
-import {attestTypeScriptConfigurations} from "../shared/parser/configuration-attestation.ts"
+import createSession from "@zavx0z/immersive-typedoc-session"
 import {usingBatchSession} from "./src/session.ts"
-import type {AnalyzeTypeDocsInput} from "./contract/input.ts"
-import type {AnalyzeTypeDocsOutput} from "./contract/output.ts"
-import type {AnalyzeTypeDocsResult} from "./types/result.ts"
+import type {ImmersiveTypedocBatch as Contract} from "./contract"
+import type {Result} from "./contract/result.ts"
 
-export type {AnalyzeTypeDocsInput} from "./contract/input.ts"
-export type {AnalyzeTypeDocsOutput} from "./contract/output.ts"
+export type {ImmersiveTypedocBatch} from "./contract"
 
 /**
 Извлекает документы нескольких файлов через одну TypeScript API session.
@@ -39,7 +35,7 @@ const batch = await analyzeTypeDocs({
 })
 ```
 */
-export async function analyzeTypeDocs(input: AnalyzeTypeDocsInput): Promise<AnalyzeTypeDocsOutput> {
+export default async function analyzeTypeDocs(input: Contract.Input): Promise<Contract.Output> {
   const root = resolve(input.root)
   if (!Array.isArray(input.paths) || input.paths.length === 0) throw new Error("TypeDoc batch: paths должен быть непустым массивом")
   const paths = input.paths.map(path => resolve(root, path))
@@ -52,12 +48,10 @@ export async function analyzeTypeDocs(input: AnalyzeTypeDocsInput): Promise<Anal
   input.signal?.throwIfAborted()
   const existing = paths.filter(path => !missing.has(path))
   if (existing.length === 0) return {results: paths.map(path => ({ok: false, path, error: `TypeDoc batch: исходник не найден: ${path}`}))}
-  const configurations = await attestTypeScriptConfigurations(existing)
   return usingBatchSession(
-    () => new API({cwd: root}),
-    async api => {
-      const snapshot = await api.updateSnapshot({openFiles: existing})
-      const results: AnalyzeTypeDocsResult[] = []
+    () => createSession({root, paths: existing}),
+    async session => {
+      const results: Result[] = []
       for (const path of paths) {
         input.signal?.throwIfAborted()
         if (missing.has(path)) {
@@ -65,15 +59,13 @@ export async function analyzeTypeDocs(input: AnalyzeTypeDocsInput): Promise<Anal
           continue
         }
         try {
-          const project = await snapshot.getDefaultProjectForFile(path)
-          if (!project) throw new Error(`TypeDoc: исходник не найден: ${path}`)
-          results.push({ok: true, path, analysis: await analyzeTypeDocProject(project, path, configurations.sources)})
+          results.push({ok: true, path, analysis: await session.analyze(path)})
         } catch (error) {
           if (input.signal?.aborted) throw input.signal.reason
           results.push({ok: false, path, error: error instanceof Error ? error.message : String(error)})
         }
       }
-      await configurations.verify()
+      await session.verify()
       return {results}
     },
   )

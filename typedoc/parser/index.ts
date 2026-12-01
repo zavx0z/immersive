@@ -6,16 +6,12 @@
 
 @packageDocumentation
 */
-import {API} from "typescript/unstable/async"
 import {resolve} from "node:path"
-import type {AnalyzeTypeDocInput} from "./contract/input.ts"
-import type {AnalyzeTypeDocOutput} from "./contract/output.ts"
-import {analyzeTypeDocProject} from "../shared/parser/analyze-project.ts"
-import {attestTypeScriptConfigurations} from "../shared/parser/configuration-attestation.ts"
+import createSession from "@zavx0z/immersive-typedoc-session"
+import type {ImmersiveTypedocParser as Contract} from "./contract"
 import {resolveTypeDocSource} from "./src/resolve-source.ts"
 
-export type {AnalyzeTypeDocInput} from "./contract/input.ts"
-export type {AnalyzeTypeDocOutput} from "./contract/output.ts"
+export type {ImmersiveTypedocParser} from "./contract"
 
 /**
 Извлекает документацию экспортируемых type/interface и типов внутри
@@ -24,9 +20,9 @@ export type {AnalyzeTypeDocOutput} from "./contract/output.ts"
 Разрешает поля {@link Readonly}, {@link Partial}, наследование и tuple; исходные модули не исполняет.
 Сессия закрывается перед завершением Promise, в том числе при ошибке.
 
-@param input - {@link AnalyzeTypeDocInput}: рабочий root и путь к документируемому файлу.
+@param input - {@link Contract.Input}: рабочий root и путь к документируемому файлу.
 
-@returns {@link AnalyzeTypeDocOutput} с моделью справочника и digest посещённых источников.
+@returns {@link Contract.Output} с моделью справочника и digest посещённых источников.
 
 @throws Promise отклоняется при отсутствии файла или экспортируемых type/interface,
 включая типы внутри namespace,
@@ -37,19 +33,15 @@ export type {AnalyzeTypeDocOutput} from "./contract/output.ts"
 const result = await analyzeTypeDoc({root: projectRoot, path: "contract/input.ts"})
 ```
 */
-export async function analyzeTypeDoc(input: AnalyzeTypeDocInput): Promise<AnalyzeTypeDocOutput> {
+export default async function analyzeTypeDoc(input: Contract.Input): Promise<Contract.Output> {
   const {root, path} = input
   const absolutePath = await resolveTypeDocSource(root, path)
-  const configurations = await attestTypeScriptConfigurations([absolutePath])
-  const api = new API({cwd: resolve(root)})
+  const session = await createSession({root: resolve(root), paths: [absolutePath]})
   try {
-    const snapshot = await api.updateSnapshot({openFiles: [absolutePath]})
-    const project = await snapshot.getDefaultProjectForFile(absolutePath)
-    if (!project) throw new Error(`TypeDoc: исходник не найден: ${absolutePath}`)
-    const result = await analyzeTypeDocProject(project, absolutePath, configurations.sources)
-    await configurations.verify()
+    const result = await session.analyze(absolutePath)
+    await session.verify()
     return result
   } finally {
-    await api.close()
+    await session.close()
   }
 }

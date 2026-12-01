@@ -1,4 +1,4 @@
-import type {CloseableBatchSession} from "../types/session.ts"
+import type {CloseableBatchSession} from "./session-types.ts"
 
 /**
 Передаёт одну session всей batch-операции и гарантирует её закрытие.
@@ -12,10 +12,10 @@ import type {CloseableBatchSession} from "../types/session.ts"
 @throws Ошибка operation передаётся после попытки закрыть session.
 */
 export async function usingBatchSession<T extends CloseableBatchSession, R>(
-  create: () => T,
+  create: () => T | Promise<T>,
   operation: (session: T) => Promise<R>,
 ): Promise<R> {
-  const session = create()
+  const session = await create()
   try {
     return await operation(session)
   } finally {
