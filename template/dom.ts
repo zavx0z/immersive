@@ -19,7 +19,7 @@ import {
 
 import {DomContentRange, DomEventBinding, createDomAnchor, isDomAnchor, applyDomOperation, attributeOperation, propertyOperation, removeDomRange,
   type DomContent, type DomContentAdapter} from "./compiled.ts"
-import {parseFragmentSource, type HTMLFragmentSyntaxNode} from "@zavx0z/immersive-dom"
+import parseHtmlFragment, {type ImmersiveDomHtmlSyntax} from "@zavx0z/immersive-dom-html-syntax"
 
 const templateResultType = Symbol("@zavx0z/immersive-template/result")
 const htmlBlueprintFrontends = new Map<string, symbol>()
@@ -429,7 +429,7 @@ function getBlueprint(strings: TemplateStringsArray, context: string): TemplateB
 
 function parseBlueprint(strings: TemplateStringsArray, context: string): TemplateBlueprint {
   const source = joinTaggedTemplateSource(strings)
-  const convert = (node: HTMLFragmentSyntaxNode): BlueprintNode[] => {
+  const convert = (node: ImmersiveDomHtmlSyntax.Output[number]): BlueprintNode[] => {
     if (node.type === "comment") {
       if (containsTaggedTemplateMarker(node.value)) throw new Error("HTML comment interpolations are unsupported")
       return [{type: "comment", value: node.value}]
@@ -448,7 +448,7 @@ function parseBlueprint(strings: TemplateStringsArray, context: string): Templat
       children: node.children.flatMap(convert),
     }]
   }
-  return Object.freeze({children: Object.freeze(parseFragmentSource(source, context).flatMap(convert))})
+  return Object.freeze({children: Object.freeze(parseHtmlFragment(source, context).flatMap(convert))})
 }
 
 /** DOM уже установил границы атрибута; индекс единственного placeholder сохраняет case JS-директивы. */

@@ -33,7 +33,7 @@
         "@zavx0z/immersive-typedoc": "workspace:*",
         "@zavx0z/immersive-ui-component": "workspace:*",
         "@zavx0z/immersive-ui-theme-icon": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-set": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icons": "workspace:*",
         "@zavx0z/immersive-webgpu": "workspace:*",
         "bun-webgpu": "^0.1.7",
         "typescript": "^7.0.2",
@@ -108,6 +108,7 @@
       "name": "@zavx0z/immersive-dom",
       "version": "0.0.0",
       "dependencies": {
+        "@zavx0z/immersive-dom-html-syntax": "workspace:*",
         "parse5": "^8.0.1",
       },
       "devDependencies": {
@@ -116,6 +117,13 @@
       },
       "peerDependencies": {
         "typescript": "7.0.2",
+      },
+    },
+    "dom/html/syntax": {
+      "name": "@zavx0z/immersive-dom-html-syntax",
+      "version": "0.0.0",
+      "dependencies": {
+        "parse5": "^8.0.1",
       },
     },
     "engine": {
@@ -1206,17 +1214,20 @@
       "name": "@zavx0z/immersive-tech-terminal",
       "version": "0.0.0",
     },
-    "tech/text-editor": {
-      "name": "@zavx0z/immersive-tech-text-editor",
-      "version": "0.0.0",
-    },
     "tech/text/assert-non-empty": {
       "name": "@zavx0z/immersive-tech-text-assert-non-empty",
+      "version": "0.0.0",
+    },
+    "tech/text/editor": {
+      "name": "@zavx0z/immersive-tech-text-editor",
       "version": "0.0.0",
     },
     "template": {
       "name": "@zavx0z/immersive-template",
       "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-dom-html-syntax": "workspace:*",
+      },
       "devDependencies": {
         "@zavx0z/immersive-jsx": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
@@ -1326,7 +1337,7 @@
         "@zavx0z/immersive-ui-theme-icon": "workspace:*",
         "@zavx0z/immersive-ui-theme-icon-chevron-right": "workspace:*",
         "@zavx0z/immersive-ui-theme-icon-home": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-set": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icons": "workspace:*",
       },
     },
     "ui/component/badge": {
@@ -2732,40 +2743,6 @@
         "@zavx0z/immersive-ui-theme-icon-visibility-on": "workspace:*",
       },
     },
-    "ui/theme/icon-set": {
-      "name": "@zavx0z/immersive-ui-theme-icon-set",
-      "version": "0.0.0",
-      "dependencies": {
-        "@zavx0z/immersive-tech-svg-encode": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-apply": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-arrow-down": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-arrow-up": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-breakpoint": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-chevron-down": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-chevron-right": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-clear": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-close": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-compose": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-database": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-execution-point": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-expand": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-folder": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-image": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-language": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-minus": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-picker": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-pin": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-plus": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-resource": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-run": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-search": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-setting": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-visibility-on": "workspace:*",
-      },
-      "devDependencies": {
-        "@zavx0z/immersive-ui-theme-icon": "workspace:*",
-      },
-    },
     "ui/theme/icon/apply": {
       "name": "@zavx0z/immersive-ui-theme-icon-apply",
       "version": "0.0.0",
@@ -3011,7 +2988,6 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-ui-theme-icon-compose": "workspace:*",
-        "@zavx0z/immersive-ui-theme-icon-set": "workspace:*",
       },
       "devDependencies": {
         "@zavx0z/immersive-ui-theme-icon": "workspace:*",
@@ -3042,6 +3018,40 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-ui-theme-icon-compose": "workspace:*",
+      },
+      "devDependencies": {
+        "@zavx0z/immersive-ui-theme-icon": "workspace:*",
+      },
+    },
+    "ui/theme/icons": {
+      "name": "@zavx0z/immersive-ui-theme-icons",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-tech-svg-encode": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-apply": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-arrow-down": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-arrow-up": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-breakpoint": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-chevron-down": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-chevron-right": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-clear": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-close": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-compose": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-database": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-execution-point": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-expand": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-folder": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-image": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-language": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-minus": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-picker": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-pin": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-plus": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-resource": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-run": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-search": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-setting": "workspace:*",
+        "@zavx0z/immersive-ui-theme-icon-visibility-on": "workspace:*",
       },
       "devDependencies": {
         "@zavx0z/immersive-ui-theme-icon": "workspace:*",
@@ -3271,6 +3281,8 @@
 
     "@zavx0z/immersive-dom": ["@zavx0z/immersive-dom@workspace:dom"],
 
+    "@zavx0z/immersive-dom-html-syntax": ["@zavx0z/immersive-dom-html-syntax@workspace:dom/html/syntax"],
+
     "@zavx0z/immersive-engine": ["@zavx0z/immersive-engine@workspace:engine"],
 
     "@zavx0z/immersive-headless": ["@zavx0z/immersive-headless@workspace:headless"],
@@ -3451,7 +3463,7 @@
 
     "@zavx0z/immersive-tech-text-assert-non-empty": ["@zavx0z/immersive-tech-text-assert-non-empty@workspace:tech/text/assert-non-empty"],
 
-    "@zavx0z/immersive-tech-text-editor": ["@zavx0z/immersive-tech-text-editor@workspace:tech/text-editor"],
+    "@zavx0z/immersive-tech-text-editor": ["@zavx0z/immersive-tech-text-editor@workspace:tech/text/editor"],
 
     "@zavx0z/immersive-template": ["@zavx0z/immersive-template@workspace:template"],
 
@@ -3763,13 +3775,13 @@
 
     "@zavx0z/immersive-ui-theme-icon-select-opened-item": ["@zavx0z/immersive-ui-theme-icon-select-opened-item@workspace:ui/theme/icon/select-opened-item"],
 
-    "@zavx0z/immersive-ui-theme-icon-set": ["@zavx0z/immersive-ui-theme-icon-set@workspace:ui/theme/icon-set"],
-
     "@zavx0z/immersive-ui-theme-icon-setting": ["@zavx0z/immersive-ui-theme-icon-setting@workspace:ui/theme/icon/setting"],
 
     "@zavx0z/immersive-ui-theme-icon-unfold": ["@zavx0z/immersive-ui-theme-icon-unfold@workspace:ui/theme/icon/unfold"],
 
     "@zavx0z/immersive-ui-theme-icon-visibility-on": ["@zavx0z/immersive-ui-theme-icon-visibility-on@workspace:ui/theme/icon/visibility-on"],
+
+    "@zavx0z/immersive-ui-theme-icons": ["@zavx0z/immersive-ui-theme-icons@workspace:ui/theme/icons"],
 
     "@zavx0z/immersive-ui-theme-syntax-active": ["@zavx0z/immersive-ui-theme-syntax-active@workspace:ui/theme/syntax/active"],
 

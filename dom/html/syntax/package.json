@@ -1,0 +1,25 @@
+{
+  "name": "@zavx0z/immersive-dom-html-syntax",
+  "label": "Синтаксис HTML-фрагмента",
+  "description": "Неизменяемый синтаксис HTML-фрагментов в заданном контексте и правила допуска HTML-тегов",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "parse5": "^8.0.1"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel spec",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  }
+}

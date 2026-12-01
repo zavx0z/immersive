@@ -1,0 +1,5 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {"lib": ["ESNext"]},
+  "include": ["index.ts", "contract/**/*.ts", "spec/**/*.ts"]
+}

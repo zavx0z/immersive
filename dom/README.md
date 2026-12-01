@@ -125,8 +125,8 @@ Document.transaction. Тот же Document.createElement создаёт базо
 не обходит проверки дерева. Scripts и строковые event attributes остаются данными;
 DOM не выполняет JavaScript из HTML.
 
-`parseFragmentSource(source, contextTagName?)` возвращает readonly синтаксическую
-форму element `{type, name, attrs, children}`, text/comment `{type, value}`.
+`@zavx0z/immersive-dom-html-syntax` возвращает readonly синтаксическую форму
+element `{type, name, attrs, children}` и text/comment `{type, value}`.
 Значения атрибутов и текста уже entity-decoded. Template кэширует эту форму для
 своих bindings, не создавая дополнительный semantic Document и не вызывая
 custom constructors ради blueprint. Parser не зависит от Template, Component

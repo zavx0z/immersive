@@ -31,6 +31,9 @@
     "test": "BUN_OPTIONS=--conditions=source bun test --parallel tests css-shape/spec",
     "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
   },
+  "dependencies": {
+    "@zavx0z/immersive-dom-html-syntax": "workspace:*"
+  },
   "peerDependencies": {
     "@zavx0z/immersive-dom": "workspace:*",
     "typescript": "7.0.2"

@@ -8,6 +8,7 @@ const root = join(import.meta.dir, "../..")
 const basePackages = Object.freeze([
   ["engine", "@zavx0z/immersive-engine", "Объекты сцены, геометрия, материалы, математика и анимация без WebGPU"],
   ["dom", "@zavx0z/immersive-dom", "Семантический документ, элементы, атрибуты, события, фокус и состояние полей"],
+  ["dom/html/syntax", "@zavx0z/immersive-dom-html-syntax", "Неизменяемый синтаксис HTML-фрагментов в заданном контексте и правила допуска HTML-тегов"],
   ["template", "@zavx0z/immersive-template", "HTML, CSS и общий формат готового шаблона"],
   ["component", "@zavx0z/immersive-component", "Авторские JSX hooks и композиция, компилируемые в конкретные DOM компоненты"],
   ["renderer", "@zavx0z/immersive-renderer", "Независимые пакеты рендеринга документов"],
@@ -35,6 +36,8 @@ const basePackages = Object.freeze([
   ["jsx/slot/plan", "@zavx0z/immersive-jsx-slot-plan", "Распределение JSX содержимого по точкам вставки"],
   ["jsx/event", "@zavx0z/immersive-jsx-event", "Соответствие JSX event props и нативных DOM событий"],
   ["jsx/compiler", "@zavx0z/immersive-jsx-compiler", "Сессия компиляции, интеграция Bun и диагностика JSX"],
+  ["jsx/compiler/authoring", "@zavx0z/immersive-jsx-compiler-authoring", "Профиль авторских компонентов, hooks и импортов JSX-модуля"],
+  ["jsx/compiler/filesystem", "@zavx0z/immersive-jsx-compiler-filesystem", "Файловое представление проекта для отдельной компиляции TypeScript"],
   ["jsx/compiler/session", "@zavx0z/immersive-jsx-compiler-session", "Семантическая компиляция JSX в самостоятельные DOM constructors"],
   ["jsx/compiler/bun", "@zavx0z/immersive-jsx-compiler-bun", "Интеграция компилятора JSX со сборкой Bun"],
   ["jsx/slot/contract", "@zavx0z/immersive-jsx-slot-contract", "Статическая проверка типов, наличия и количества содержимого слотов"],
@@ -103,7 +106,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

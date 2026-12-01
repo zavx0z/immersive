@@ -393,6 +393,7 @@
     "@zavx0z/immersive-jsx": "workspace:*"
   },
   "dependencies": {
+    "@zavx0z/immersive-dom-html-syntax": "workspace:*",
     "parse5": "^8.0.1"
   }
 }

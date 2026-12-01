@@ -8,6 +8,7 @@ const root = join(import.meta.dir, "../..")
 const basePackageDirectories = Object.freeze({
   "@zavx0z/immersive-engine": "engine",
   "@zavx0z/immersive-dom": "dom",
+  "@zavx0z/immersive-dom-html-syntax": "dom/html/syntax",
   "@zavx0z/immersive-template": "template",
   "@zavx0z/immersive-jsx": "jsx",
   "@zavx0z/immersive-jsx-compiler": "jsx/compiler",
@@ -60,8 +61,9 @@ const packageNames = Object.freeze(Object.keys(packageDirectories) as StorybookP
 const baseAllowedInternalDependencies: Readonly<Record<StorybookPackageName, readonly StorybookPackageName[]>> =
   Object.freeze({
     "@zavx0z/immersive-engine": [],
-    "@zavx0z/immersive-dom": [],
-    "@zavx0z/immersive-template": ["@zavx0z/immersive-dom"],
+    "@zavx0z/immersive-dom": ["@zavx0z/immersive-dom-html-syntax"],
+    "@zavx0z/immersive-dom-html-syntax": [],
+    "@zavx0z/immersive-template": ["@zavx0z/immersive-dom", "@zavx0z/immersive-dom-html-syntax"],
     "@zavx0z/immersive-jsx": ["@zavx0z/immersive-jsx-runtime", "@zavx0z/immersive-jsx-development", "@zavx0z/immersive-jsx-slot", "@zavx0z/immersive-jsx-compiler-session", "@zavx0z/immersive-jsx-event", "@zavx0z/immersive-jsx-compiler"],
     "@zavx0z/immersive-jsx-compiler": ["@zavx0z/immersive-jsx-compiler-session", "@zavx0z/immersive-jsx-compiler-bun", "@zavx0z/immersive-jsx-compiler-error"],
     "@zavx0z/immersive-jsx-runtime": ["@zavx0z/immersive-jsx-runtime-create", "@zavx0z/immersive-jsx-runtime-fragment"],

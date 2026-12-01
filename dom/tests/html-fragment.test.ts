@@ -1,5 +1,6 @@
 import {expect, test} from "bun:test"
-import {createDocument, Event, HTMLElement, Node, parseFragment, parseFragmentSource, serializeFragment} from "../src/index.ts"
+import parseHtmlFragment from "@zavx0z/immersive-dom-html-syntax"
+import {createDocument, Event, HTMLElement, Node, parseFragment, serializeFragment} from "../src/index.ts"
 
 test("fragment создаёт только Nodes того же Document и декодирует HTML-текст и атрибуты", () => {
   const document = createDocument()
@@ -138,7 +139,7 @@ test("отсоединённый fragment подключается один ра
 
 test("readonly syntax не создаёт Document или custom Nodes и пригоден для кэширования bindings", () => {
   const source = '<binding-host title="A&amp;B"><!--статичный-->&copy;\uE0000\uE001</binding-host>'
-  const syntax = parseFragmentSource(source)
+  const syntax = parseHtmlFragment(source)
   expect(syntax).toEqual([{
     type: "element", name: "binding-host", attrs: [{name: "title", value: "A&B"}],
     children: [{type: "comment", value: "статичный"}, {type: "text", value: "©\uE0000\uE001"}],
@@ -169,8 +170,24 @@ test("unsupported namespace/template и нарушение semantic child contra
   expect(root.firstChild).toBe(previous)
 })
 
+test("пустой корень сериализуется сразу, общий допуск отклоняет тот же тег с содержимым", () => {
+  const document = createDocument()
+  const root = document.createElement("template")
+  expect(serializeFragment(root)).toBe("")
+  root.appendChild(document.createTextNode("Текст"))
+  let failure: unknown
+  try { serializeFragment(root) }
+  catch (error) { failure = error }
+  expect(failure).toBeInstanceOf(Error)
+  expect(failure).toMatchObject({
+    name: "NotSupportedError",
+    message: "HTML fragment does not implement template element semantics",
+  })
+})
+
 test("browser DOM bundle сохраняет независимость от Template, Component и JSX", async () => {
-  const result = await Bun.build({entrypoints: [`${import.meta.dir}/../src/index.ts`], target: "browser", format: "esm", metafile: true})
+  const result = await Bun.build({entrypoints: [`${import.meta.dir}/../src/index.ts`],
+    target: "browser", format: "esm", conditions: ["source"], metafile: true})
   expect(result.success, result.logs.map(String).join("\n")).toBe(true)
   expect(Object.keys(result.metafile!.inputs).filter(path => /(?:^|\/)(?:template|component|jsx)\//u.test(path))).toEqual([])
   expect(Object.values(result.metafile!.outputs).flatMap(output => output.imports)).toEqual([])
