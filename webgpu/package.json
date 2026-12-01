@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.72",
+    "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
     "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
     "@zavx0z/immersive-dom": "workspace:*",

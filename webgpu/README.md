@@ -10,7 +10,7 @@
 - Подготовка и выполнение графических проходов для сцены и интерфейса.
 - Создание, повторное использование и освобождение GPU-ресурсов.
 - Загрузка текстур, изображений и поддерживаемого анимированного содержимого.
-- Представление документа в пространственной плоскости и экранном overlay.
+- Представление документа в пространственной плоскости и исполнение готовой экранной проекции.
 - Отрисовка Display напрямую или через растровую поверхность по действующему
   контракту плотности и проекции.
 
@@ -23,11 +23,11 @@
 
 Вход `@zavx0z/immersive-webgpu` экспортирует `Renderer`, `RendererWebGpuBackend`,
 `TextureLoader` и проекции `RendererWebGpuDocumentPlane`,
-`RendererWebGpuDisplayPlane`, `RendererWebGpuScreenOverlay`.
+`RendererWebGpuDisplayPlane`.
 Типы композиции описывают общий кадр, ограниченные виды и overlays.
 Конкретные требования к ресурсам и их освобождению находятся в исходниках API.
 
-Screen HUD использует позу, FOV и aspect единственного ViewPoint, но свой
+Проекция [ScreenOverlay](../renderer/screen-overlay/index.ts) использует позу, FOV и aspect единственного ViewPoint и собственный
 clip range вокруг authored distance. Его слой получает собственные projection
 uniform/frustum в том же Renderer и кадре; near/far Space не скрывают HUD ни при
 приближении, ни при отдалении. UI viewport, hit testing и semantic Document

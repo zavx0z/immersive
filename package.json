@@ -108,6 +108,12 @@
       "browser": "./dist/renderer/html/src/index.js",
       "default": "./dist/renderer/html/src/index.js"
     },
+    "./renderer/screen-overlay": {
+      "source": "./renderer/screen-overlay/index.ts",
+      "types": "./dist/renderer/screen-overlay/index.d.ts",
+      "browser": "./dist/renderer/screen-overlay/index.js",
+      "default": "./dist/renderer/screen-overlay/index.js"
+    },
     "./webgpu": {
       "source": "./webgpu/src/index.ts",
       "types": "./dist/webgpu/src/index.d.ts",
@@ -707,6 +713,7 @@
     "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
     "@zavx0z/immersive-engine": "workspace:*",
     "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
     "@zavx0z/immersive-webgpu": "workspace:*",
     "@zavx0z/immersive-devtool": "workspace:*",
     "@zavx0z/immersive-headless": "workspace:*",

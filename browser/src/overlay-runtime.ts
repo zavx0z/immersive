@@ -34,10 +34,9 @@ import {
 } from "@zavx0z/immersive-renderer-html"
 import {
   RendererWebGpuBackend,
-  RendererWebGpuScreenOverlay,
   type RendererWebGpuBackendOptions,
-  type RendererWebGpuScreenOverlayOptions,
 } from "@zavx0z/immersive-webgpu"
+import RendererWebGpuScreenOverlay, {type ImmersiveRendererScreenOverlay} from "@zavx0z/immersive-renderer-screen-overlay"
 
 export type CreateDocumentOverlayRuntimeOptions = Readonly<{
   projectClientPoint?: CreateDocumentRendererOptions["projectClientPoint"]
@@ -88,7 +87,7 @@ export type DocumentOverlayRuntime = Readonly<{
 /** Internal exact owner seams for GPU-independent lifecycle tests. */
 export type DocumentOverlayRuntimeSeams = Readonly<{
   createBackend(options: RendererWebGpuBackendOptions): RendererWebGpuBackend
-  createOverlay(options: RendererWebGpuScreenOverlayOptions): RendererWebGpuScreenOverlay
+  createOverlay(options: ImmersiveRendererScreenOverlay.Input): RendererWebGpuScreenOverlay
   createDocumentRenderer(options: CreateDocumentRendererOptions): DocumentRenderer
   createInteraction(options: Readonly<{
     document: Document

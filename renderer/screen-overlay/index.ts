@@ -1,3 +1,9 @@
+/**
+Проецирует существующий корень HUD в экранную область общего ViewPoint.
+Владеет преобразованием координат логического viewport в пространство сцены.
+
+@packageDocumentation
+*/
 import {
   Matrix4,
   Object3D,
@@ -6,11 +12,9 @@ import {
 } from "@zavx0z/immersive-engine"
 import type {RenderViewport} from "@zavx0z/immersive-renderer-html"
 
-export type RendererWebGpuScreenOverlayOptions = Readonly<{
-  content: Object3D
-  viewport: RenderViewport
-  distance?: number
-}>
+import type {ImmersiveRendererScreenOverlay as Contract} from "./contract"
+
+export type {ImmersiveRendererScreenOverlay} from "./contract"
 
 /**
  * Camera-locked presentation transform for one logical-pixel document root.
@@ -20,13 +24,13 @@ export type RendererWebGpuScreenOverlayOptions = Readonly<{
  * document's top-left at the visible plane's top-left. It owns no semantic,
  * layout, paint, input or GPU resource state.
  */
-export class RendererWebGpuScreenOverlay extends Object3D {
+export default class RendererWebGpuScreenOverlay extends Object3D implements Contract.Output {
   public readonly content: Object3D
   public distance: number
   #viewport: RenderViewport
   readonly #viewProjection = new Matrix4()
 
-  constructor(options: RendererWebGpuScreenOverlayOptions) {
+  constructor(options: Contract.Input) {
     super()
     this.content = options.content
     this.distance = positive(options.distance ?? 600, "distance")

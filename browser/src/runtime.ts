@@ -32,10 +32,9 @@ import {
 import {
   Renderer as EngineRenderer,
   RendererWebGpuBackend,
-  RendererWebGpuScreenOverlay,
   type RendererWebGpuBackendOptions,
-  type RendererWebGpuScreenOverlayOptions,
 } from "@zavx0z/immersive-webgpu"
+import RendererWebGpuScreenOverlay, {type ImmersiveRendererScreenOverlay} from "@zavx0z/immersive-renderer-screen-overlay"
 import {
   createDocumentNativeInputHost,
   type DocumentNativeInputHost,
@@ -106,7 +105,7 @@ export type DocumentCanvasRuntimeSeams = Readonly<{
   createSpace(): Space
   createFixedViewPoint(canvas: HTMLCanvasElement, distance: number): ViewPoint
   createBackend(options: RendererWebGpuBackendOptions): RendererWebGpuBackend
-  createOverlay(options: RendererWebGpuScreenOverlayOptions): RendererWebGpuScreenOverlay
+  createOverlay(options: ImmersiveRendererScreenOverlay.Input): RendererWebGpuScreenOverlay
   createDocumentRenderer(options: CreateDocumentRendererOptions): DocumentRenderer
   createInteraction(options: Readonly<{
     document: Document

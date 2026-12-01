@@ -27,6 +27,7 @@
   },
   "peerDependencies": {
     "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
     "@zavx0z/immersive-component": "workspace:*",
     "@zavx0z/immersive-dom": "workspace:*",
     "@zavx0z/immersive-engine": "workspace:*",
@@ -41,6 +42,9 @@
   },
   "peerDependenciesMeta": {
     "@zavx0z/immersive-renderer-html": {
+      "optional": true
+    },
+    "@zavx0z/immersive-renderer-screen-overlay": {
       "optional": true
     },
     "@zavx0z/immersive-component": {

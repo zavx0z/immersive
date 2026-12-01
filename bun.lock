@@ -27,6 +27,7 @@
         "@zavx0z/immersive-nodes-socket": "workspace:*",
         "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
+        "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
         "@zavx0z/immersive-tech-svg-encode": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
@@ -67,6 +68,7 @@
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-engine": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
+        "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
         "@zavx0z/immersive-webgpu": "workspace:*",
@@ -76,6 +78,7 @@
         "@zavx0z/immersive-dom",
         "@zavx0z/immersive-engine",
         "@zavx0z/immersive-renderer-html",
+        "@zavx0z/immersive-renderer-screen-overlay",
         "@zavx0z/immersive-space",
         "@zavx0z/immersive-template",
         "@zavx0z/immersive-webgpu",
@@ -148,6 +151,7 @@
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
         "@zavx0z/immersive-jsx-slot-child": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
+        "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
         "@zavx0z/immersive-ui-component": "workspace:*",
         "@zavx0z/immersive-ui-component-typography": "workspace:*",
@@ -158,6 +162,7 @@
         "@zavx0z/immersive-dom",
         "@zavx0z/immersive-engine",
         "@zavx0z/immersive-renderer-html",
+        "@zavx0z/immersive-renderer-screen-overlay",
         "@zavx0z/immersive-template",
         "@zavx0z/immersive-ui-component",
         "@zavx0z/immersive-webgpu",
@@ -1109,6 +1114,14 @@
       "optionalPeers": [
         "@zavx0z/immersive-dom",
       ],
+    },
+    "renderer/screen-overlay": {
+      "name": "@zavx0z/immersive-renderer-screen-overlay",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-renderer-html": "workspace:*",
+      },
     },
     "space": {
       "name": "@zavx0z/immersive-space",
@@ -3176,6 +3189,7 @@
         "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
         "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
       },
@@ -3484,6 +3498,8 @@
     "@zavx0z/immersive-renderer": ["@zavx0z/immersive-renderer@workspace:renderer"],
 
     "@zavx0z/immersive-renderer-html": ["@zavx0z/immersive-renderer-html@workspace:renderer/html"],
+
+    "@zavx0z/immersive-renderer-screen-overlay": ["@zavx0z/immersive-renderer-screen-overlay@workspace:renderer/screen-overlay"],
 
     "@zavx0z/immersive-space": ["@zavx0z/immersive-space@workspace:space"],
 

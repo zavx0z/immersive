@@ -23,8 +23,6 @@ export type {
   RendererWebGpuBackendOptions,
   RendererFontFace,
 } from "./webgpu-backend.ts"
-export {RendererWebGpuScreenOverlay} from "./screen-overlay.ts"
-export type {RendererWebGpuScreenOverlayOptions} from "./screen-overlay.ts"
 export {RendererWebGpuDocumentPlane} from "./document-plane.ts"
 export type {
   RendererWebGpuDocumentPlaneIntersection,

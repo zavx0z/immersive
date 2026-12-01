@@ -7,7 +7,8 @@ import {createDocumentOverlayRuntime} from "../src/overlay-runtime.ts"
 import {createDocumentCanvasRuntimeWithSeams} from "../src/runtime.ts"
 import {createDocumentSpaceRuntimeWithSeams} from "../src/space-runtime.ts"
 import type {DocumentNativeInputHost} from "../src/native-input-host.ts"
-import {RendererWebGpuBackend, RendererWebGpuScreenOverlay, type Renderer} from "@zavx0z/immersive-webgpu"
+import {RendererWebGpuBackend, type Renderer} from "@zavx0z/immersive-webgpu"
+import RendererWebGpuScreenOverlay from "@zavx0z/immersive-renderer-screen-overlay"
 import {Raycaster, Space, ViewPoint, type TrueTypeFont} from "@zavx0z/immersive-engine"
 
 class Decoder extends EventTarget {
