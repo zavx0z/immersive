@@ -1,0 +1,26 @@
+{
+  "name": "@zavx0z/immersive-markdown-parser",
+  "label": "Разбор Markdown",
+  "version": "0.0.0",
+  "description": "Нормализует CommonMark и допустимую HTML-проекцию в неизменяемую модель документа",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel spec tests",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "markdown-it": "^15.0.1",
+    "parse5": "^8.0.1"
+  }
+}

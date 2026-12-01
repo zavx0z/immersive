@@ -1,4 +1,7 @@
-import type {MarkdownBlock, MarkdownInline} from "../../shared/types/model.ts"
+import type {ImmersiveMarkdownParser} from "@zavx0z/immersive-markdown-parser"
+
+type MarkdownBlock = ImmersiveMarkdownParser.Output["blocks"][number]
+type MarkdownInline = Extract<MarkdownBlock, {kind: "paragraph"}>["content"][number]
 
 /**
 Обходит уже разобранную модель и собирает уникальные href/src в порядке обнаружения.

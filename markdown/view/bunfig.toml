@@ -1,0 +1,2 @@
+[test]
+preload = ["@zavx0z/immersive-headless/preload"]

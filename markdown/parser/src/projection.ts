@@ -1,6 +1,6 @@
 import {serializeOuter, type DefaultTreeAdapterTypes} from "parse5"
 import type {HtmlNode, HtmlElement} from "../types/html.ts"
-import type {MarkdownBlock, MarkdownInline, MarkdownTableRow} from "../../shared/types/model.ts"
+import type {MarkdownBlock, MarkdownInline, MarkdownTableRow} from "../contract/model.ts"
 
 const inlineTags = new Set(["a", "code", "strong", "b", "em", "i", "s", "del", "span", "img", "br"])
 

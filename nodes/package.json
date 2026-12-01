@@ -162,7 +162,7 @@
     }
   },
   "devDependencies": {
-    "@zavx0z/immersive-markdown": "workspace:*",
+    "@zavx0z/immersive-markdown-view": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
     "@zavx0z/immersive-renderer-html": "workspace:*",

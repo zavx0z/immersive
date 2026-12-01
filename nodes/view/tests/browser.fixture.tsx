@@ -1,6 +1,6 @@
 import {GraphView, type GraphInput, type GraphLayoutComputer} from "@zavx0z/immersive-nodes/view"
 import {useEffect, useLayoutEffect, useRef, useState} from "@zavx0z/immersive-component/authoring"
-import {Markdown} from "@zavx0z/immersive-markdown"
+import Markdown from "@zavx0z/immersive-markdown-view"
 
 export type BrowserGraphControls = Readonly<{
   input: GraphInput

@@ -4,19 +4,18 @@
 
 @packageDocumentation
 */
+import type {ImmersiveMarkdownMermaid} from "./contract"
+export type {ImmersiveMarkdownMermaid} from "./contract"
 import {useEffect, useMemo, useState} from "@zavx0z/immersive-component/authoring"
 import {parseMermaidFlowchart} from "./src/parser.ts"
 import {layoutMermaidGraph} from "./src/layout.ts"
 import type {GraphInput, GraphLayoutComputer} from "@zavx0z/immersive-nodes/view"
 import {MermaidNode} from "./src/node.tsx"
-import type {MermaidInput} from "./contract/input.ts"
 import type {MermaidGraph} from "./types/graph.ts"
 import type {MermaidState} from "./types/state.ts"
 import {MermaidError, MermaidLoading} from "./src/feedback.tsx"
 import {MermaidMarker} from "./src/marker.tsx"
 import {MermaidGraphView} from "./src/graph-view.tsx"
-
-export type {MermaidInput} from "./contract/input.ts"
 
 /**
 Показывает flowchart как часть [документа Markdown](../README.md#mermaid).
@@ -28,13 +27,13 @@ GraphView измеряет реальные DiagramNode перед раскла�
 Компонент хранит готовность по ссылке графа, а направление передаёт контекстом
 адаптеру наконечников. Ошибка разбора показывает исходник рядом с сообщением.
 
-@param props - Исходный {@link Mermaid} flowchart без Markdown-ограждения согласно {@link MermaidInput}.
+@param props - Исходный {@link Mermaid} flowchart без Markdown-ограждения согласно {@link ImmersiveMarkdownMermaid.Input}.
 
 @remarks
-[Сценарии Mermaid](../markdown/tests/mermaid.test.ts) проверяют направления,
+[Сценарии Mermaid](tests/mermaid.test.ts) проверяют направления,
 маршруты и сохранение нод при обновлении. Тесты используют тот же production-компонент.
 */
-export function Mermaid(props: MermaidInput) {
+export default function Mermaid(props: ImmersiveMarkdownMermaid.Input) {
   const [state, setState] = useState<MermaidState>({source: props.source, graph: null, error: null})
   const [readyGraph, setReadyGraph] = useState<MermaidGraph | null>(null)
   useEffect(() => {

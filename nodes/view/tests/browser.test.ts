@@ -21,7 +21,7 @@ Bun.plugin(createJsxBunPlugin({cwd: workspace, persistent: true, sourceRoots: ["
 const {BrowserMeasuredGraph} = await import("./browser.fixture.tsx")
 const {graphInput, measuredLayout} = await import("./measured.fixture.tsx")
 const {GraphView} = await import("@zavx0z/immersive-nodes/view")
-const {Markdown} = await import("@zavx0z/immersive-markdown")
+const {default: Markdown} = await import("@zavx0z/immersive-markdown-view")
 
 test.each(([
   {kind: "hud", async: false, borrowed: false}, {kind: "display", async: false, borrowed: false},

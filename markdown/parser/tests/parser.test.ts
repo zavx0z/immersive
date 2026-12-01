@@ -1,9 +1,8 @@
 import {describe, expect, test} from "bun:test"
-import {parseMarkdown} from "../index.ts"
-import {markdownDestinations} from "../../destination/index.ts"
+import parseMarkdown from "@zavx0z/immersive-markdown-parser"
 
 describe("shared Markdown parser", () => {
-  test("parses GFM tables with inline content, escaped pipes, alignment and resource discovery", () => {
+  test("parses GFM tables with inline content, escaped pipes and alignment", () => {
     const source = "| Left | Center | Right |\r\n| :--- | :---: | ---: |\r\n| a\\|b | [`code`](./doc.md) | ![image](./image.png) |\r\n| short |\r\n"
     const table = parseMarkdown({source}).blocks[0]
     if (table?.kind !== "table") throw new Error("Expected table")
@@ -12,7 +11,6 @@ describe("shared Markdown parser", () => {
     expect(table.body[0]?.cells[0]?.content[0]).toMatchObject({kind: "text", value: "a|b"})
     expect(table.body[1]?.cells).toHaveLength(3)
     expect(table.body[1]?.cells[2]?.content).toEqual([])
-    expect(markdownDestinations({source}).destinations).toEqual(["./doc.md", "./image.png"])
     expect(Object.isFrozen(table.body[0]?.cells)).toBe(true)
     expect(parseMarkdown({source: "| just | text |\n| no delimiter | here |"}).blocks[0]?.kind).toBe("paragraph")
     expect(parseMarkdown({source: "```\n" + source + "\n```"}).blocks[0]?.kind).toBe("code")

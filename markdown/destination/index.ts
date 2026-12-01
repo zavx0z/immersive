@@ -5,19 +5,16 @@
 
 @packageDocumentation
 */
-import {parseMarkdown} from "../parser/index.ts"
+import type {ImmersiveMarkdownDestination} from "./contract"
+export type {ImmersiveMarkdownDestination} from "./contract"
+import parseMarkdown from "@zavx0z/immersive-markdown-parser"
 import {collectDestinations} from "./src/collect.ts"
-import type {MarkdownDestinationsInput} from "./contract/input.ts"
-import type {MarkdownDestinationsOutput} from "./contract/output.ts"
-
-export type {MarkdownDestinationsInput} from "./contract/input.ts"
-export type {MarkdownDestinationsOutput} from "./contract/output.ts"
 
 /**
 Собирает ссылки и изображения из исходника без загрузки и повторного разрешения адресов.
 
-@param input - Исходный Markdown согласно {@link MarkdownDestinationsInput}.
-@returns Уникальные адреса по {@link MarkdownDestinationsOutput}, в порядке обхода модели.
+@param input - Исходный Markdown согласно {@link ImmersiveMarkdownDestination.Input}.
+@returns Уникальные адреса по {@link ImmersiveMarkdownDestination.Output}, в порядке обхода модели.
 @throws TypeError при нестроковом source.
 
 @example
@@ -25,6 +22,6 @@ export type {MarkdownDestinationsOutput} from "./contract/output.ts"
 const {destinations} = markdownDestinations({source: "[Документ](./guide.md)"})
 ```
 */
-export function markdownDestinations(input: MarkdownDestinationsInput): MarkdownDestinationsOutput {
+export default function markdownDestinations(input: ImmersiveMarkdownDestination.Input): ImmersiveMarkdownDestination.Output {
   return Object.freeze({destinations: collectDestinations(parseMarkdown({source: input.source}).blocks)})
 }

@@ -1,0 +1,41 @@
+{
+  "name": "@zavx0z/immersive-markdown-mermaid",
+  "label": "Диаграмма Mermaid",
+  "version": "0.0.0",
+  "description": "Разбирает и показывает поддерживаемые flowchart Mermaid через общий граф нод",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.tsx",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel spec tests",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-component": "workspace:*",
+    "@zavx0z/immersive-dom": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+    "@zavx0z/immersive-nodes": "workspace:*",
+    "@zavx0z/immersive-nodes-layout": "workspace:*",
+    "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
+    "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
+    "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
+    "mermaid": "^11.17.2",
+    "parse5": "^8.0.1"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-headless": "workspace:*",
+    "@zavx0z/immersive-jsx": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+    "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-markdown-view": "workspace:*"
+  }
+}

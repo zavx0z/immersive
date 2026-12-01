@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {markdownDestinations} from "../index.ts"
+import markdownDestinations from "@zavx0z/immersive-markdown-destination"
 
 test("контракт адресов сохраняет порядок, устраняет повторы и не разрешает относительные пути", () => {
   const output = markdownDestinations({source: [
@@ -22,4 +22,9 @@ test("контракт адресов сохраняет порядок, уст�
 
 test("нестроковой исходник отклоняется тем же parser до обхода ресурсов", () => {
   expect(() => markdownDestinations({source: 42 as unknown as string})).toThrow(TypeError)
+})
+
+test("адреса ссылок и изображений извлекаются из ячеек GFM-таблицы", () => {
+  const source = "| Left | Center | Right |\r\n| :--- | :---: | ---: |\r\n| a\\|b | [`code`](./doc.md) | ![image](./image.png) |\r\n| short |\r\n"
+  expect(markdownDestinations({source}).destinations).toEqual(["./doc.md", "./image.png"])
 })

@@ -1,0 +1,41 @@
+{
+  "name": "@zavx0z/immersive-markdown-view",
+  "label": "Представление Markdown",
+  "version": "0.0.0",
+  "description": "Показывает Markdown и его вложения в одном документе через готовые компоненты",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.tsx",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel spec tests",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-component": "workspace:*",
+    "@zavx0z/immersive-markdown-parser": "workspace:*",
+    "@zavx0z/immersive-markdown-mermaid": "workspace:*",
+    "@zavx0z/immersive-markdown-media": "workspace:*",
+    "@zavx0z/immersive-ui-component-divider": "workspace:*",
+    "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
+    "@zavx0z/immersive-ui-component-button-basic": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-session": "workspace:*"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-dom": "workspace:*",
+    "@zavx0z/immersive-headless": "workspace:*",
+    "@zavx0z/immersive-jsx": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+    "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-ui-component": "workspace:*",
+    "@zavx0z/highlighter": "^0.1.0"
+  }
+}
