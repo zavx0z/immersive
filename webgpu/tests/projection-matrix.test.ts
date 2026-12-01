@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import {Object3D, Ray, Vector3} from "@zavx0z/immersive-engine"
-import {RendererWebGpuDocumentPlane} from "../src/document-plane.ts"
+import RendererWebGpuDocumentPlane from "@zavx0z/immersive-renderer-document-plane"
 import {RendererWebGpuDisplayPlane} from "../src/display-plane.ts"
 
 class CountedObject extends Object3D {

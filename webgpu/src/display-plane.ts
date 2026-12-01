@@ -1,6 +1,6 @@
 import {ImageMaterial, Matrix4, Mesh, TexturedPlaneGeometry} from "@zavx0z/immersive-engine"
 import type {RenderViewport} from "@zavx0z/immersive-renderer-html"
-import {RendererWebGpuDocumentPlane, type RendererWebGpuDocumentPlaneOptions} from "./document-plane.ts"
+import RendererWebGpuDocumentPlane, {type ImmersiveRendererDocumentPlane} from "@zavx0z/immersive-renderer-document-plane"
 
 /** Internal texture source, resolved by the owning Renderer without a URL or image loader. */
 export class DisplayRasterMaterial extends ImageMaterial {
@@ -18,7 +18,7 @@ export class RendererWebGpuDisplayPlane extends RendererWebGpuDocumentPlane {
   #surface: Mesh | null = null
   #rasterSize: RenderViewport
 
-  constructor(options: RendererWebGpuDocumentPlaneOptions & {rasterSize: RenderViewport}) {
+  constructor(options: ImmersiveRendererDocumentPlane.Input & {rasterSize: RenderViewport}) {
     super(options)
     this.#rasterSize = validateRasterSize(options.rasterSize)
   }

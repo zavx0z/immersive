@@ -24,13 +24,17 @@
   },
   "peerDependencies": {
     "@zavx0z/immersive-engine": "workspace:*",
-    "@zavx0z/immersive-renderer-html": "workspace:*"
+    "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-renderer-document-plane": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@zavx0z/immersive-engine": {
       "optional": true
     },
     "@zavx0z/immersive-renderer-html": {
+      "optional": true
+    },
+    "@zavx0z/immersive-renderer-document-plane": {
       "optional": true
     }
   },

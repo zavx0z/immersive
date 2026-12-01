@@ -31,12 +31,11 @@ import {
   type RenderViewport,
   type WheelInput,
 } from "@zavx0z/immersive-renderer-html"
+import RendererWebGpuDocumentPlane, {type ImmersiveRendererDocumentPlane} from "@zavx0z/immersive-renderer-document-plane"
 import {
   RendererWebGpuBackend,
-  RendererWebGpuDocumentPlane,
   RendererWebGpuDisplayPlane,
   type RendererWebGpuBackendOptions,
-  type RendererWebGpuDocumentPlaneOptions,
 } from "@zavx0z/immersive-webgpu"
 
 export type CreateDocumentPlaneRuntimeOptions = Readonly<{
@@ -93,7 +92,7 @@ export type DocumentPlaneRuntime = Readonly<{
 /** Internal owner seams used by focused tests; not exported from the package. */
 export type DocumentPlaneRuntimeSeams = Readonly<{
   createBackend(options: RendererWebGpuBackendOptions): RendererWebGpuBackend
-  createPlane(options: RendererWebGpuDocumentPlaneOptions): RendererWebGpuDocumentPlane
+  createPlane(options: ImmersiveRendererDocumentPlane.Input & Readonly<{rasterSize?: RenderViewport}>): RendererWebGpuDocumentPlane
   createDocumentRenderer(options: CreateDocumentRendererOptions): DocumentRenderer
   createInteraction(options: Readonly<{
     document: Document

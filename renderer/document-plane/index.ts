@@ -1,3 +1,10 @@
+/**
+Представляет логическую область документа плоскостью с преобразованием
+в мировые координаты и обратным вычислением положения указателя.
+Содержимое остаётся тем же корнем Engine при изменении размеров и масштабов.
+
+@packageDocumentation
+*/
 import {
   Matrix4,
   Object3D,
@@ -6,35 +13,12 @@ import {
 } from "@zavx0z/immersive-engine"
 import type {RenderViewport} from "@zavx0z/immersive-renderer-html"
 
-export type RendererWebGpuDocumentPoint = Readonly<{
-  x: number
-  y: number
-}>
+import type {ImmersiveRendererDocumentPlane as Contract} from "./contract"
 
-export type RendererWebGpuDocumentPlaneOptions = Readonly<{
-  content: Object3D
-  viewport: RenderViewport
-  worldUnitsPerPixel: number
-  worldUnitsPerPixelY?: number
-  rasterSize?: RenderViewport
-}>
+export type {ImmersiveRendererDocumentPlane} from "./contract"
 
-export type RendererWebGpuDocumentPlaneIntersection = Readonly<{
-  /** Exact world-space intersection with the infinite local plane. */
-  worldPoint: Vector3
-  /** Top-left logical document coordinates at the intersection. */
-  documentPoint: RendererWebGpuDocumentPoint
-  /** World-space distance from the Ray origin to `worldPoint`. */
-  distance: number
-  /** Whether the intersection belongs to the finite logical viewport. */
-  inside: boolean
-  /** Logical viewport point nearest to the infinite-plane intersection. */
-  nearestDocumentPoint: RendererWebGpuDocumentPoint
-  /** World-space realization of `nearestDocumentPoint`. */
-  nearestWorldPoint: Vector3
-  /** Exact world-space gap to the nearest finite viewport point. */
-  nearestDistance: number
-}>
+type DocumentPoint = Parameters<Contract.Output["documentPointToWorld"]>[0]
+type Intersection = NonNullable<ReturnType<Contract.Output["intersectRay"]>>
 
 /**
  * World-space presentation transform for one logical document viewport.
@@ -45,13 +29,13 @@ export type RendererWebGpuDocumentPlaneIntersection = Readonly<{
  * This adapter owns no DOM, CSS, layout, hit dispatch, camera locking or GPU
  * lifecycle.
  */
-export class RendererWebGpuDocumentPlane extends Object3D {
+export default class RendererWebGpuDocumentPlane extends Object3D implements Contract.Output {
   public readonly content: Object3D
   #viewport: RenderViewport
   #worldUnitsPerPixel: number
   #worldUnitsPerPixelY: number
 
-  constructor(options: RendererWebGpuDocumentPlaneOptions) {
+  constructor(options: Contract.Input) {
     super()
     if (options === null || typeof options !== "object") {
       throw new TypeError("Document plane options are required")
@@ -114,7 +98,7 @@ export class RendererWebGpuDocumentPlane extends Object3D {
 
   /** Converts a top-left logical document point to the current world plane. */
   public documentPointToWorld(
-    point: RendererWebGpuDocumentPoint,
+    point: DocumentPoint,
     target: Vector3 = new Vector3(),
   ): Vector3 {
     const documentPoint = validateDocumentPoint(point)
@@ -133,7 +117,7 @@ export class RendererWebGpuDocumentPlane extends Object3D {
    * Projects a world point through the inverse plane transform.
    * The conversion is an exact inverse for points on the plane.
    */
-  public worldPointToDocument(point: Vector3): RendererWebGpuDocumentPoint {
+  public worldPointToDocument(point: Vector3): DocumentPoint {
     validateVector(point, "world point")
     const local = point.clone().applyMatrix4(this.#currentInverseWorldMatrix())
     return documentPoint(
@@ -143,7 +127,7 @@ export class RendererWebGpuDocumentPlane extends Object3D {
   }
 
   /** Includes exact finite viewport edges and rejects every empty viewport. */
-  public containsDocumentPoint(point: RendererWebGpuDocumentPoint): boolean {
+  public containsDocumentPoint(point: DocumentPoint): boolean {
     const next = validateDocumentPoint(point)
     const {width, height} = this.#viewport
     return width > 0 && height > 0 &&
@@ -152,8 +136,8 @@ export class RendererWebGpuDocumentPlane extends Object3D {
 
   /** Returns the closest finite logical point without mutating the input. */
   public nearestDocumentPoint(
-    point: RendererWebGpuDocumentPoint,
-  ): RendererWebGpuDocumentPoint {
+    point: DocumentPoint,
+  ): DocumentPoint {
     const next = validateDocumentPoint(point)
     return documentPoint(
       clamp(next.x, 0, this.#viewport.width),
@@ -162,7 +146,7 @@ export class RendererWebGpuDocumentPlane extends Object3D {
   }
 
   /** Logical-pixel distance to the finite viewport; zero means inside. */
-  public distanceToDocumentBounds(point: RendererWebGpuDocumentPoint): number {
+  public distanceToDocumentBounds(point: DocumentPoint): number {
     const next = validateDocumentPoint(point)
     const nearest = this.nearestDocumentPoint(next)
     const distance = Math.hypot(next.x - nearest.x, next.y - nearest.y)
@@ -176,7 +160,7 @@ export class RendererWebGpuDocumentPlane extends Object3D {
    * Intersects a world Ray with local `z = 0` through the exact inverse matrix.
    * Parallel, coplanar and behind-origin Rays have no forward intersection.
    */
-  public intersectRay(ray: Ray): RendererWebGpuDocumentPlaneIntersection | null {
+  public intersectRay(ray: Ray): Intersection | null {
     validateRay(ray)
     const matrixWorld = this.#currentWorldMatrix()
     const inverse = inverseMatrix(matrixWorld)
@@ -279,15 +263,15 @@ const validatePhysicalExtents = (
 }
 
 const validateDocumentPoint = (
-  point: RendererWebGpuDocumentPoint,
-): RendererWebGpuDocumentPoint => {
+  point: DocumentPoint,
+): DocumentPoint => {
   if (point === null || typeof point !== "object") {
     throw new TypeError("Document plane point is required")
   }
   return documentPoint(point.x, point.y)
 }
 
-const documentPoint = (x: number, y: number): RendererWebGpuDocumentPoint => {
+const documentPoint = (x: number, y: number): DocumentPoint => {
   if (!Number.isFinite(x) || !Number.isFinite(y)) {
     throw new RangeError("Document plane point must be finite")
   }

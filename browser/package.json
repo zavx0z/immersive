@@ -57,6 +57,7 @@
     "@zavx0z/immersive-dom": "workspace:*",
     "@zavx0z/immersive-engine": "workspace:*",
     "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-renderer-document-plane": "workspace:*",
     "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
     "@zavx0z/immersive-space": "workspace:*",
     "@zavx0z/immersive-webgpu": "workspace:*"
@@ -75,6 +76,9 @@
       "optional": true
     },
     "@zavx0z/immersive-renderer-html": {
+      "optional": true
+    },
+    "@zavx0z/immersive-renderer-document-plane": {
       "optional": true
     },
     "@zavx0z/immersive-renderer-screen-overlay": {

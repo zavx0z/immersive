@@ -27,6 +27,7 @@
         "@zavx0z/immersive-nodes-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-socket": "workspace:*",
         "@zavx0z/immersive-nodes-tree": "workspace:*",
+        "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
         "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
@@ -72,6 +73,7 @@
         "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
         "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
@@ -82,6 +84,7 @@
         "@zavx0z/immersive-component",
         "@zavx0z/immersive-dom",
         "@zavx0z/immersive-engine",
+        "@zavx0z/immersive-renderer-document-plane",
         "@zavx0z/immersive-renderer-html",
         "@zavx0z/immersive-renderer-screen-overlay",
         "@zavx0z/immersive-space",
@@ -1109,6 +1112,14 @@
     "renderer": {
       "name": "@zavx0z/immersive-renderer",
       "version": "0.0.0",
+    },
+    "renderer/document-plane": {
+      "name": "@zavx0z/immersive-renderer-document-plane",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-renderer-html": "workspace:*",
+      },
     },
     "renderer/html": {
       "name": "@zavx0z/immersive-renderer-html",
@@ -3200,10 +3211,12 @@
       },
       "peerDependencies": {
         "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
       },
       "optionalPeers": [
         "@zavx0z/immersive-engine",
+        "@zavx0z/immersive-renderer-document-plane",
         "@zavx0z/immersive-renderer-html",
       ],
     },
@@ -3503,6 +3516,8 @@
     "@zavx0z/immersive-nodes-tree": ["@zavx0z/immersive-nodes-tree@workspace:nodes/tree"],
 
     "@zavx0z/immersive-renderer": ["@zavx0z/immersive-renderer@workspace:renderer"],
+
+    "@zavx0z/immersive-renderer-document-plane": ["@zavx0z/immersive-renderer-document-plane@workspace:renderer/document-plane"],
 
     "@zavx0z/immersive-renderer-html": ["@zavx0z/immersive-renderer-html@workspace:renderer/html"],
 

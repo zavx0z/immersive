@@ -34,10 +34,10 @@ import {
   type RenderViewport,
   type WheelInput,
 } from "@zavx0z/immersive-renderer-html"
+import type {ImmersiveRendererDocumentPlane} from "@zavx0z/immersive-renderer-document-plane"
 import {
   Renderer as EngineRenderer,
   RendererWebGpuDisplayPlane,
-  type RendererWebGpuDocumentPlaneIntersection,
 } from "@zavx0z/immersive-webgpu"
 import {
   createDocumentPlaneRuntime,
@@ -65,6 +65,8 @@ import {claimTouchCameraSurface} from "./touch-camera-surface.ts"
 import type {RootSize} from "./document-environment.ts"
 import type {DocumentClipboardController} from "../clipboard.ts"
 import {createDocumentSelectionInput} from "./document-selection-input.ts"
+
+type DocumentPlaneIntersection = NonNullable<ReturnType<ImmersiveRendererDocumentPlane.Output["intersectRay"]>>
 
 export type DocumentSpaceVector3 = Readonly<{x: number; y: number; z: number}>
 export type DocumentSpaceQuaternion = Readonly<{x: number; y: number; z: number; w: number}>
@@ -338,7 +340,7 @@ type CapturedPointer =
 
 type PlaneHit = Readonly<{
   record: PlaneRecord
-  intersection: RendererWebGpuDocumentPlaneIntersection
+  intersection: DocumentPlaneIntersection
   hit: HitMetadata
 }>
 
@@ -1471,7 +1473,7 @@ const createClaimedDocumentSpaceRuntime = async (
     record: PlaneRecord,
     clientX: number,
     clientY: number,
-  ): RendererWebGpuDocumentPlaneIntersection | null => {
+  ): DocumentPlaneIntersection | null => {
     if (!prepareRay(clientX, clientY)) return null
     return record.runtime.plane.intersectRay(raycaster.ray)
   }

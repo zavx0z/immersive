@@ -13,6 +13,7 @@ const basePackages = Object.freeze([
   ["component", "@zavx0z/immersive-component", "Авторские JSX hooks и композиция, компилируемые в конкретные DOM компоненты"],
   ["renderer", "@zavx0z/immersive-renderer", "Независимые пакеты рендеринга документов"],
   ["renderer/html", "@zavx0z/immersive-renderer-html", "CSS, размеры, раскладка, прокрутка, список рисования и проверка попаданий без GPU"],
+  ["renderer/document-plane", "@zavx0z/immersive-renderer-document-plane", "Мировая плоскость логической области документа"],
   ["renderer/screen-overlay", "@zavx0z/immersive-renderer-screen-overlay", "Экранная проекция корня HUD относительно общего ViewPoint"],
   ["markdown/view", "@zavx0z/immersive-markdown-view", "Показывает Markdown и его вложения в одном документе через готовые компоненты"],
   ["markdown/parser", "@zavx0z/immersive-markdown-parser", "Нормализует CommonMark и допустимую HTML-проекцию в неизменяемую модель документа"],
