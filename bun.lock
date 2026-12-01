@@ -6,6 +6,7 @@
       "name": "@zavx0z/immersive",
       "dependencies": {
         "@webgpu/types": "^0.1.74",
+        "@zavx0z/immersive-audio": "workspace:*",
         "@zavx0z/immersive-browser": "workspace:*",
         "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-devtool": "workspace:*",
@@ -49,6 +50,10 @@
         "@zavx0z/immersive-jsx-compiler-filesystem": "workspace:*",
         "@zavx0z/immersive-jsx-slot-authoring": "workspace:*",
       },
+    },
+    "audio": {
+      "name": "@zavx0z/immersive-audio",
+      "version": "0.0.0",
     },
     "browser": {
       "name": "@zavx0z/immersive-browser",
@@ -3338,6 +3343,8 @@
     "@webgpu/types": ["@webgpu/types@0.1.74", "", {}, "sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA=="],
 
     "@zavx0z/highlighter": ["@zavx0z/highlighter@link:@zavx0z/highlighter", {}],
+
+    "@zavx0z/immersive-audio": ["@zavx0z/immersive-audio@workspace:audio"],
 
     "@zavx0z/immersive-browser": ["@zavx0z/immersive-browser@workspace:browser"],
 

@@ -36,12 +36,6 @@
       "browser": "./dist/integration.js",
       "default": "./dist/integration.js"
     },
-    "./audio": {
-      "source": "./audio.ts",
-      "types": "./dist/audio.d.ts",
-      "browser": "./dist/audio.js",
-      "default": "./dist/audio.js"
-    },
     "./document": {
       "source": "./document/index.ts",
       "types": "./dist/document/index.d.ts",

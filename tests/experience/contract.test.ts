@@ -41,7 +41,7 @@ test("[EXP-002] один Experience владеет ровно одним Canvas"
   const manifest = await Bun.file(join(root, "browser/package.json")).json() as {
     exports: Record<string, string | {source: string}>
   }
-  expect(Object.keys(manifest.exports)).toEqual([".", "./authoring", "./clipboard", "./diagnostics", "./integration", "./audio", "./document"])
+  expect(Object.keys(manifest.exports)).toEqual([".", "./authoring", "./clipboard", "./diagnostics", "./integration", "./document"])
   const componentAdapter = await source("browser/create-root.ts")
   expect(componentAdapter).toContain("createDocumentRootWithSeams")
   expect(componentAdapter).not.toContain("createDocument(")

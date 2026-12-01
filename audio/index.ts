@@ -1,7 +1,21 @@
-/** Native audio IO без видимого DOM, отдельного Document или Canvas. Controls остаются у приложения. */
-export type AudioPlaybackState = Readonly<{playing: boolean, currentTime: number, duration: number, error: string | null}>
-export type AudioPlayback = Readonly<{play(): Promise<void>, pause(): void, seek(seconds: number): void, dispose(): void}>
-export function createAudioPlayback(blob: Blob, options: Readonly<{document: Document, onChange(state: AudioPlaybackState): void}>): AudioPlayback {
+/**
+Воспроизводит один Blob в нативном Document приложения и сообщает состояние
+вызывающему интерфейсу. Контроллер владеет временным URL и подписками
+отдельного audio-элемента до освобождения ресурса.
+
+@packageDocumentation
+*/
+import type {ImmersiveAudio} from "./contract"
+export type {ImmersiveAudio} from "./contract"
+
+/**
+Создаёт проигрыватель аудиофайла в переданном Document.
+
+@param blob - Загруженный аудиофайл.
+@param options - Нативный Document страницы и наблюдатель состояния.
+@returns Управление воспроизведением до вызова dispose.
+*/
+export default function createAudioPlayback(blob: ImmersiveAudio.Input[0], options: ImmersiveAudio.Input[1]): ImmersiveAudio.Output {
   const audio = options.document.createElement("audio")
   const url = URL.createObjectURL(blob)
   let disposed = false

@@ -258,6 +258,12 @@
       "bun": "./dist/jsx/compiler/error/index.js",
       "default": "./dist/jsx/compiler/error/index.js"
     },
+    "./audio": {
+      "source": "./audio/index.ts",
+      "types": "./dist/audio/index.d.ts",
+      "browser": "./dist/audio/index.js",
+      "default": "./dist/audio/index.js"
+    },
     "./headless": {
       "source": "./headless/index.ts",
       "types": "./dist/headless/index.d.ts",
@@ -701,6 +707,7 @@
     }
   },
   "dependencies": {
+    "@zavx0z/immersive-audio": "workspace:*",
     "@zavx0z/immersive-dom": "workspace:*",
     "@zavx0z/immersive-browser": "workspace:*",
     "@zavx0z/immersive-component": "workspace:*",

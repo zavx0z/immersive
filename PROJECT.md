@@ -290,6 +290,7 @@ Nodes.
 | `typedoc/session` | `@zavx0z/immersive-typedoc-session` | Аттестованный снимок и общий разбор TypeScript |
 | `webgpu` | `@zavx0z/immersive-webgpu` | Шейдеры, буферы, текстуры, загрузка данных и рисование |
 | `browser` | `@zavx0z/immersive-browser` | Canvas, изменение размера, ввод, RAF и общий цикл кадров |
+| `audio` | `@zavx0z/immersive-audio` | Воспроизведение полученного аудиофайла в нативном Document |
 | `space` | `@zavx0z/immersive-space` | `Object`, `Asset`, `Group`, `Mesh`, `Line`, `Text`, `Light`, `Animation`, `Geometry`, `Material` |
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |

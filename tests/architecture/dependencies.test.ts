@@ -41,6 +41,7 @@ const basePackageDirectories = Object.freeze({
   "@zavx0z/immersive-typedoc-session": "typedoc/session",
   "@zavx0z/immersive-webgpu": "webgpu",
   "@zavx0z/immersive-browser": "browser",
+  "@zavx0z/immersive-audio": "audio",
   "@zavx0z/immersive-space": "space",
   "@zavx0z/immersive-ui-component": "ui/component",
   "@zavx0z/immersive-nodes-node": "nodes/node",
@@ -123,6 +124,7 @@ const baseAllowedInternalDependencies: Readonly<Record<StorybookPackageName, rea
       "@zavx0z/immersive-webgpu",
       "@zavx0z/immersive-jsx-compiler-session",
     ],
+    "@zavx0z/immersive-audio": [],
     "@zavx0z/immersive-space": [
       "@zavx0z/immersive-component",
       "@zavx0z/immersive-dom",

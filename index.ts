@@ -49,5 +49,4 @@ export {createRoot as createBrowserRoot} from "@zavx0z/immersive-browser/integra
 export type {IntegrationOptions, IntegrationRoot, Presentation, BrowserFontFaceSource, RootDocumentProjection, RootProjection, RootSpaceProjection, RootKeyInput, RootPointerInput, RootWheelInput, RootInput, RootWorldRay, RootLinkedAuthorStyleSheet} from "@zavx0z/immersive-browser/integration"
 export {inspectRoot} from "@zavx0z/immersive-browser/diagnostics"
 export {createSpaceElementFactories} from "@zavx0z/immersive-space"
-export * from "@zavx0z/immersive-browser/audio"
 export * from "@zavx0z/immersive-browser/clipboard"

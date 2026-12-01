@@ -25,6 +25,7 @@ const basePackages = Object.freeze([
   ["typedoc/session", "@zavx0z/immersive-typedoc-session", "Один аттестованный снимок TypeScript и общий разбор его файлов"],
   ["webgpu", "@zavx0z/immersive-webgpu", "Шейдеры, буферы, текстуры, загрузка данных и рисование"],
   ["browser", "@zavx0z/immersive-browser", "Canvas, обработка изменения размеров и ввода, общий цикл кадров браузера"],
+  ["audio", "@zavx0z/immersive-audio", "Воспроизведение аудиофайла в нативном документе приложения"],
   ["space", "@zavx0z/immersive-space", "Объекты сцены, ресурсы, группы, сетки, линии, текст, свет, анимация, геометрия и материалы"],
   ["nodes", "@zavx0z/immersive-nodes", "Общее представление GraphView, GraphEditor, Frame и Link"],
   ["nodes/tree", "@zavx0z/immersive-nodes-tree", "Живая модель NodeTree, хранилища параметров, снимки и сохранение"],
