@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
 import {createDocument, Event, type Element} from "@zavx0z/immersive-dom"
-import {createApplicationStyleSheets} from "../src/application-stylesheets.ts"
-import {createBrowserLinkedAuthorStyleSheetHostWithSeams} from "../src/linked-author-style-sheet-host.ts"
+import {createApplicationStyleSheets} from "../document/src/application-stylesheets.ts"
+import {createBrowserLinkedAuthorStyleSheetHostWithSeams} from "../document/src/linked-author-style-sheet-host.ts"
 
 function fixture() {
   const native = createDocument()

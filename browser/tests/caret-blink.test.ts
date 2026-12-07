@@ -2,7 +2,7 @@ import {expect, test} from "bun:test"
 import {createDocument} from "@zavx0z/immersive-dom"
 import {createDocumentInteractionController, createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
 import {readCanonicalRenderFrameChanges} from "@zavx0z/immersive-renderer-html/frame-changes"
-import {createDocumentCaretBlink} from "../src/caret-blink.ts"
+import {createDocumentCaretBlink} from "../document/src/caret-blink.ts"
 
 function fixture() {
   const document = createDocument()

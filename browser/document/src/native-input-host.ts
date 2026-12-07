@@ -12,7 +12,9 @@ import {
   textOffsetAtPosition,
   textPositionAtOffset,
 } from "@zavx0z/immersive-dom"
-import type {DocumentClipboardController} from "../clipboard.ts"
+import type {ImmersiveBrowserDocumentEnvironment} from "@zavx0z/immersive-browser-document-environment"
+
+type DocumentClipboardController = ReturnType<ImmersiveBrowserDocumentEnvironment.Output["read"]>["clipboard"]
 
 export type DocumentNativeInputTarget = SemanticHTMLElement
 

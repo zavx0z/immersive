@@ -18,7 +18,7 @@ Browser не импортирует CSS в JavaScript и не копирует �
 принимает обычные style rules; @import, @font-face, conditional rules и nesting
 ещё не поддерживаются этим CSSOM transport и отклоняются явно. Выбор существующего
 шрифта через CSS поддерживается; дополнительные загруженные font faces могут
-предоставляться внешним окружением через browser/integration.
+предоставляться внешним окружением через `createRoot(canvas, {borrowed: {stylesheets}})`.
 
 Проверки lifecycle и порядка: `tests/application-stylesheets.test.ts`.
 Проверка отделения CSS от JavaScript: `tests/default-theme.test.ts`.

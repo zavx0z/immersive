@@ -2,9 +2,10 @@ import {createDocument, createDomRoot, type DOMConstruction} from "@zavx0z/immer
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
 import {createSpaceElementFactories, readSpaceTree} from "@zavx0z/immersive-space"
 import {loadDocumentDefaultFont} from "@zavx0z/immersive-engine/default-font"
-import {createRootEnvironment} from "./document-environment.ts"
-import {claimBrowserPresentationHost} from "./presentation-host.ts"
-import {createAttachedRoot, defaultRootSeams, validateOptions, readRootSize, type Root, type PresentationOptions, type RootRuntimeFactory, type RootSeams} from "./attach.ts"
+import createRootEnvironment from "@zavx0z/immersive-browser-document-environment"
+import {claimBrowserPresentationHost} from "../../document/src/presentation-host.ts"
+import {createAttachedRoot, defaultRootSeams, validateOptions, readRootSize, type PresentationOptions, type RootRuntimeFactory, type RootSeams} from "../../document/src/attach.ts"
+import type {Root} from "../../document/contract/presentation.ts"
 
 export type ComponentPresentationOptions = PresentationOptions & Readonly<{app: JSX.Element | DOMConstruction<any>}>
 

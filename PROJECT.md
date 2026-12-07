@@ -187,15 +187,15 @@ Native `window.document` и код подключения страницы не 
 
 `createRoot` резервирует native Canvas/page, а render запускает подготовку
 ресурсов и общего кадра без Promise в авторском API. Диагностика
-`@zavx0z/immersive-browser/diagnostics` наблюдает готовность через inspectRoot(root).whenReady().
+`root.whenReady()` наблюдает готовность последнего запроса того же корня.
 Это технический рубеж отрисовки, не подтверждение визуальной корректности.
 Unmount отменяет подготовку и освобождает компоненты, links, ввод и кадры;
 завершившаяся позже асинхронная операция не восстанавливает приложение.
 
-Root предоставляет render и unmount. Внешние инструменты получают существующие
-проекции, общий ввод и кадры через диагностику. Специальный browser/integration
-принимает готовые шрифты и заимствованные native links и использует тот же
-createRoot/render lifecycle; эти ресурсы не входят в обычные RootOptions.
+Root предоставляет render, whenReady и unmount. Готовая презентация даёт
+существующие проекции, ввод и кадры. Параметр `borrowed` у `createRoot`
+принимает готовые шрифты и заимствованные native links. Их владелец остаётся
+прежним, а подключение использует общий lifecycle Document Root.
 Browser составляет DOM, Renderer, Space и WebGPU через публичные контракты.
 
 ### Выделение и общий буфер обмена
@@ -290,7 +290,10 @@ Nodes.
 | `typedoc/batch` | `@zavx0z/immersive-typedoc-batch` | Упорядоченное чтение нескольких исходников |
 | `typedoc/session` | `@zavx0z/immersive-typedoc-session` | Аттестованный снимок и общий разбор TypeScript |
 | `webgpu` | `@zavx0z/immersive-webgpu` | Шейдеры, буферы, текстуры, загрузка данных и рисование |
-| `browser` | `@zavx0z/immersive-browser` | Canvas, изменение размера, ввод, RAF и общий цикл кадров |
+| `browser` | `@zavx0z/immersive-browser` | Компонентное приложение с единым Browser Root в нативном Canvas |
+| `browser/document` | `@zavx0z/immersive-browser-document` | Жизненный цикл подключения одного semantic Document к нативному Canvas |
+| `browser/document/environment` | `@zavx0z/immersive-browser-document-environment` | Состояние и цикл кадров подключённого Browser Document |
+| `browser/document/environment/clipboard` | `@zavx0z/immersive-browser-document-environment-clipboard` | Команды и состояние буфера обмена одного semantic Document |
 | `audio` | `@zavx0z/immersive-audio` | Воспроизведение полученного аудиофайла в нативном Document |
 | `space` | `@zavx0z/immersive-space` | `Object`, `Asset`, `Group`, `Mesh`, `Line`, `Text`, `Light`, `Animation`, `Geometry`, `Material` |
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |

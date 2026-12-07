@@ -241,6 +241,7 @@ const supportedHookNames: ReadonlySet<string> = new Set(supportedHooks)
 export type JsxOrigins = NonNullable<Awaited<ReturnType<SlotAuthoring["origins"]>>>
 
 export type JsxTransformSymbols = Readonly<{
+  browserRootDefaults: ReadonlySet<number>
   componentSlots: ReadonlyMap<number, readonly string[]>
   arrayExpressions: ReadonlySet<Node>
   byNode: ReadonlyMap<Node, number>
@@ -299,6 +300,7 @@ export function transformJsxSourceFile(
   const runtimeBindings = runtimeImportBindings(
     sourceFile,
     symbols.byNode,
+    symbols.browserRootDefaults,
     symbols.cssIntrinsicSymbols,
     sourcePath,
   )
@@ -580,12 +582,11 @@ export function transformJsxSourceFile(
   const authorModules = new Set(["@zavx0z/immersive-component", "@zavx0z/immersive-component/authoring", "@zavx0z/immersive/XReact"])
   for (const statement of sourceFile.statements) {
     if (isImportDeclaration(statement) && isStringLiteral(statement.moduleSpecifier) &&
-      ["@zavx0z/immersive/XReact/browser", "@zavx0z/immersive/XReact/browser/integration", "@zavx0z/immersive-browser", "@zavx0z/immersive-browser/integration", "@zavx0z/immersive-browser/authoring"].includes(statement.moduleSpecifier.text) && statement.importClause?.phaseModifier !== SyntaxKind.TypeKeyword) {
+      statement.moduleSpecifier.text === "@zavx0z/immersive/XReact/browser" && statement.importClause?.phaseModifier !== SyntaxKind.TypeKeyword) {
       const named = statement.importClause?.namedBindings
       if (named && isNamedImports(named)) {
         const retained = named.elements.filter(specifier => specifier.isTypeOnly || !["useSpace", "useFrame"].includes(specifier.propertyName?.text ?? specifier.name.text))
-        const browserModule = publicRuntime ? "@zavx0z/immersive" : "@zavx0z/immersive-browser"
-        edits.push({start: statement.getStart(sourceFile), end: statement.getEnd(), text: retained.length ? `import {${retained.map(specifier => specifier.getText(sourceFile)).join(", ")}} from ${JSON.stringify(browserModule)}` : ""})
+        edits.push({start: statement.getStart(sourceFile), end: statement.getEnd(), text: retained.length ? `import {${retained.map(specifier => specifier.getText(sourceFile)).join(", ")}} from ${statement.moduleSpecifier.getText(sourceFile)}` : ""})
       }
       continue
     }
@@ -1642,6 +1643,7 @@ function attributeName(name: string): string {
 function runtimeImportBindings(
   sourceFile: SourceFile,
   symbols: ReadonlyMap<Node, number>,
+  browserRootDefaults: ReadonlySet<number>,
   cssIntrinsicSymbols: ReadonlySet<number>,
   sourcePath: string,
 ): RuntimeImportBindings {
@@ -1652,11 +1654,20 @@ function runtimeImportBindings(
   const memo = new Set<number>()
   for (const statement of sourceFile.statements) {
     if (!isImportDeclaration(statement) || !isStringLiteral(statement.moduleSpecifier)) continue
+    const defaultName = statement.importClause?.name
+    const defaultId = defaultName === undefined ? null : symbolId(symbols, defaultName)
+    if (defaultId !== null && browserRootDefaults.has(defaultId)) {
+      if (statement.importClause?.phaseModifier === SyntaxKind.TypeKeyword) {
+        throw compileError(sourcePath, "createRoot must be imported as a runtime value")
+      }
+      createRoot.add(defaultId)
+      browserCreateRoot.add(defaultId)
+    }
     if (statement.moduleSpecifier.text === "@zavx0z/immersive") {
       const named = statement.importClause?.namedBindings
       if (named && isNamedImports(named)) for (const specifier of named.elements) {
         const imported = specifier.propertyName?.text ?? specifier.name.text
-        if (!["createRoot", "createBrowserRoot", "createDomRoot"].includes(imported)) continue
+        if (imported !== "createRoot" && imported !== "createDomRoot") continue
         if (statement.importClause?.phaseModifier === SyntaxKind.TypeKeyword || specifier.isTypeOnly) throw compileError(sourcePath, `${imported} must be imported as a runtime value`)
         const id = symbolId(symbols, specifier.name)
         if (id !== null) {
@@ -1666,26 +1677,17 @@ function runtimeImportBindings(
       }
       continue
     }
-    if (statement.moduleSpecifier.text === "@zavx0z/immersive-browser" ||
-      statement.moduleSpecifier.text === "@zavx0z/immersive-browser/integration" ||
-      statement.moduleSpecifier.text === "@zavx0z/immersive-browser/authoring" ||
-      statement.moduleSpecifier.text === "@zavx0z/immersive/XReact/browser" ||
-      statement.moduleSpecifier.text === "@zavx0z/immersive/XReact/browser/integration") {
+    if (statement.moduleSpecifier.text === "@zavx0z/immersive/XReact/browser") {
       const named = statement.importClause?.namedBindings
       if (named && isNamedImports(named)) {
         for (const specifier of named.elements) {
           const imported = specifier.propertyName?.text ?? specifier.name.text
-          if (imported !== "createRoot" && imported !== "useSpace" && imported !== "useFrame") continue
+          if (imported !== "useSpace" && imported !== "useFrame") continue
           if (statement.importClause?.phaseModifier === SyntaxKind.TypeKeyword || specifier.isTypeOnly) {
             throw compileError(sourcePath, `${imported} must be imported as a runtime value`)
           }
           const id = symbolId(symbols, specifier.name)
-          if (id !== null) {
-            if (imported === "createRoot") {
-              createRoot.add(id)
-              browserCreateRoot.add(id)
-            } else hooks.set(id, Object.freeze({name: imported, supported: true}))
-          }
+          if (id !== null) hooks.set(id, Object.freeze({name: imported, supported: true}))
         }
       }
       continue

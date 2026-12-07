@@ -43,10 +43,36 @@ export * from "@zavx0z/immersive-dom/space"
 export * from "@zavx0z/immersive-dom/viewpoint"
 export * from "@zavx0z/immersive-dom/display"
 export * from "@zavx0z/immersive-dom/hud"
-export {createRoot, documentEnvironment} from "@zavx0z/immersive-browser"
-export type {Root, RootOptions, RootState, FrameState, FrameCallback, RootSize, FrameLoop} from "@zavx0z/immersive-browser"
-export {createRoot as createBrowserRoot} from "@zavx0z/immersive-browser/integration"
-export type {IntegrationOptions, IntegrationRoot, Presentation, BrowserFontFaceSource, RootDocumentProjection, RootProjection, RootSpaceProjection, RootKeyInput, RootPointerInput, RootWheelInput, RootInput, RootWorldRay, RootLinkedAuthorStyleSheet} from "@zavx0z/immersive-browser/integration"
-export {inspectRoot} from "@zavx0z/immersive-browser/diagnostics"
+export {default as createRoot, type ImmersiveBrowser} from "@zavx0z/immersive-browser"
+import type {ImmersiveBrowser} from "@zavx0z/immersive-browser"
+import DocumentEnvironment, {type ImmersiveBrowserDocumentEnvironment} from "@zavx0z/immersive-browser-document-environment"
+
+/** Существующий Browser hook transport готовых приложений. */
+export const documentEnvironment = DocumentEnvironment.forDocument
+export type Root = ImmersiveBrowser.Output
+export type RootOptions = NonNullable<ImmersiveBrowser.Input[1]>
+export type RootSize = ImmersiveBrowserDocumentEnvironment.Input[1]
+export type FrameLoop = ImmersiveBrowserDocumentEnvironment.Input[2]
+export type RootState = ReturnType<ImmersiveBrowserDocumentEnvironment.Output["read"]>
+export type FrameCallback = Parameters<ImmersiveBrowserDocumentEnvironment.Output["subscribeFrame"]>[0]
+export type FrameState = Parameters<FrameCallback>[0]
+export type Presentation = Awaited<ReturnType<Root["whenReady"]>>
+export type RootDocumentProjection = ReturnType<Presentation["getProjection"]>
+export type RootSpaceProjection = Presentation["getProjection"] extends {
+  (owner: Presentation["space"]): infer SpaceProjection
+  (owner: Parameters<Presentation["getProjection"]>[0]): RootDocumentProjection
+} ? SpaceProjection : never
+export type RootProjection = RootDocumentProjection | RootSpaceProjection
+export type RootWorldRay = NonNullable<ReturnType<RootSpaceProjection["rayForPoint"]>>
+export type RootInput = Presentation["input"]
+export type RootPointerInput = Parameters<RootInput["pointerDown"]>[0]
+export type RootWheelInput = Parameters<RootInput["wheel"]>[0]
+export type RootKeyInput = Parameters<Presentation["dispatchKey"]>[2]
+type BorrowedResources = NonNullable<RootOptions["borrowed"]>
+export type BrowserFontFaceSource = NonNullable<BorrowedResources["fontSources"]>[number]
+export type RootLinkedAuthorStyleSheet = NonNullable<BorrowedResources["stylesheets"]>[number]
+export type DocumentClipboardController = RootState["clipboard"]
+export type ClipboardMenuState = ReturnType<DocumentClipboardController["getSnapshot"]>
+export type ClipboardResult = Awaited<ReturnType<DocumentClipboardController["copy"]>>
+export type ClipboardAccess = NonNullable<NonNullable<import("@zavx0z/immersive-browser-document-environment-clipboard").ImmersiveBrowserDocumentEnvironmentClipboard.Input[1]>["access"]>
 export {createSpaceElementFactories} from "@zavx0z/immersive-space"
-export * from "@zavx0z/immersive-browser/clipboard"

@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
-import {applyTouchCameraGesture} from "../src/touch-camera-gesture.ts"
-import {claimTouchCameraSurface} from "../src/touch-camera-surface.ts"
+import {applyTouchCameraGesture} from "../document/src/touch-camera-gesture.ts"
+import {claimTouchCameraSurface} from "../document/src/touch-camera-surface.ts"
 
 test("[BRW-010] один touch orbit и два touch pan+pinch сохраняют исходный camera law", () => {
   const calls: unknown[][] = []

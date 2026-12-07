@@ -18,7 +18,7 @@ import type {ImmersiveUiComponentWidgetTree} from "@zavx0z/immersive-ui-componen
 type TreeProps = ImmersiveUiComponentWidgetTree.Input
 import type {ImmersiveUiComponentSurfaceWindow} from "@zavx0z/immersive-ui-component-surface-window"
 type WindowProps = ImmersiveUiComponentSurfaceWindow.Input
-import {createDocumentClipboardController} from "../../../browser/clipboard.ts"
+import createDocumentClipboardController from "@zavx0z/immersive-browser-document-environment-clipboard"
 import {textPositionAtOffset} from "@zavx0z/immersive-dom/text-position"
 
 const workspace = resolve(import.meta.dir, "../../..")

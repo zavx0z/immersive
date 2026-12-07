@@ -17,7 +17,7 @@ import {isFunctionDeclaration, isImportDeclaration, isNamedImports, isStringLite
 const authoringModules = new Set([
   "@zavx0z/immersive-component", "@zavx0z/immersive-component/authoring",
   "@zavx0z/immersive-component/slot", "@zavx0z/immersive-component/slot-presence",
-  "@zavx0z/immersive-browser/authoring", "@zavx0z/immersive/XReact",
+  "@zavx0z/immersive/XReact",
   "@zavx0z/immersive/XReact/browser", "@zavx0z/immersive/XReact/slot", "@zavx0z/immersive/XReact/slot-presence",
 ])
 

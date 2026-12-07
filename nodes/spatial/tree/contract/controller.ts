@@ -1,7 +1,8 @@
 import type {ImmersiveNodesLayoutPrismTree} from "@zavx0z/immersive-nodes-layout-prism-tree"
 import type {DOMSlotContent} from "@zavx0z/immersive-dom"
 import type {DisplayElement} from "@zavx0z/immersive-dom/display"
-import type {Presentation} from "@zavx0z/immersive-browser/integration"
+import type {ImmersiveBrowser} from "@zavx0z/immersive-browser"
+type Presentation = Awaited<ReturnType<ImmersiveBrowser.Output["whenReady"]>>
 import type {SpatialTreeDisplay, SpatialTreeScene} from "../src/scene.ts"
 import type {SpatialTreeNode} from "./node.ts"
 

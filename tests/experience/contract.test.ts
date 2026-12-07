@@ -30,24 +30,23 @@ const createProjectionTree = () => {
 }
 
 test("[EXP-001] один Experience владеет ровно одним Document", async () => {
-  const experience = await source("browser/document/index.ts")
+  const experience = await source("browser/document/src/lifecycle.ts")
   expect(experience.match(/createDocument\(/gu)).toHaveLength(1)
   expect(experience).toContain("elementFactories: createSpaceElementFactories()")
   expect(experience).not.toContain("options.document")
 })
 
 test("[EXP-002] один Experience владеет ровно одним Canvas", async () => {
-  const index = await source("browser/src/index.ts")
+  const index = await source("browser/index.ts")
   const manifest = await Bun.file(join(root, "browser/package.json")).json() as {
     exports: Record<string, string | {source: string}>
   }
-  expect(Object.keys(manifest.exports)).toEqual([".", "./authoring", "./clipboard", "./diagnostics", "./integration", "./document"])
-  const componentAdapter = await source("browser/create-root.ts")
-  expect(componentAdapter).toContain("createDocumentRootWithSeams")
+  expect(Object.keys(manifest.exports)).toEqual(["."])
+  const componentAdapter = await source("browser/src/create-root.ts")
+  expect(index).toContain("createDocumentRoot(canvas, options")
+  expect(componentAdapter).toContain("openDocument(document =>")
   expect(componentAdapter).not.toContain("createDocument(")
-  const clipboardExport = manifest.exports["./clipboard"]!
-  expect(typeof clipboardExport === "string" ? clipboardExport : clipboardExport.source).toBe("./clipboard.ts")
-  const clipboard = await source("browser/clipboard.ts")
+  const clipboard = await source("browser/document/environment/clipboard/index.ts")
   expect(clipboard).not.toContain('createElement("canvas")')
   expect(clipboard).not.toContain("createDocument(")
   expect(index).toContain("createRoot")
@@ -56,8 +55,8 @@ test("[EXP-002] один Experience владеет ровно одним Canvas"
 })
 
 test("[EXP-003] один Experience владеет ровно одним Space и ViewPoint", async () => {
-  const experience = await source("browser/src/attach.ts")
-  const runtime = await source("browser/src/space-runtime.ts")
+  const experience = await source("browser/document/src/attach.ts")
+  const runtime = await source("browser/document/src/space-runtime.ts")
   expect(experience).toContain("readSpaceTree(document)")
   expect(experience.match(/createRuntime\(/gu)).toHaveLength(1)
   expect(runtime.match(/const space = seams\.createSpace\(\)/gu)).toHaveLength(1)
@@ -65,8 +64,8 @@ test("[EXP-003] один Experience владеет ровно одним Space �
 })
 
 test("[EXP-004] один Experience владеет общим вводом и циклом кадров", async () => {
-  const index = await source("browser/src/index.ts")
-  const runtime = await source("browser/src/space-runtime.ts")
+  const index = await source("browser/index.ts")
+  const runtime = await source("browser/document/src/space-runtime.ts")
   expect(index).not.toContain("createDocumentNativeInputHost")
   expect(runtime.match(/seams\.createNativeInputHost\(/gu)).toHaveLength(1)
   expect(runtime.match(/requestAnimationFrame\(callback\)/gu)).toHaveLength(1)

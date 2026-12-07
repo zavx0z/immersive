@@ -4,11 +4,11 @@ import {Raycaster, Space, TrueTypeFont, ViewPoint} from "@zavx0z/immersive-engin
 import {createDocumentInteractionController, createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
 import {RendererWebGpuBackend, type Renderer} from "@zavx0z/immersive-webgpu"
 import RendererWebGpuScreenOverlay from "@zavx0z/immersive-renderer-screen-overlay"
-import {createDocumentCanvasRuntimeWithSeams, type DocumentCanvasRuntimeSeams} from "../src/runtime.ts"
-import {createDocumentSpaceRuntimeWithSeams, type DocumentSpaceRuntimeSeams} from "../src/space-runtime.ts"
-import {createDocumentPlaneRuntime} from "../src/plane-runtime.ts"
-import {createDocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import type {DocumentNativeInputHost} from "../src/native-input-host.ts"
+import {createDocumentCanvasRuntimeWithSeams, type DocumentCanvasRuntimeSeams} from "../document/src/runtime.ts"
+import {createDocumentSpaceRuntimeWithSeams, type DocumentSpaceRuntimeSeams} from "../document/src/space-runtime.ts"
+import {createDocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
+import {createDocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import type {DocumentNativeInputHost} from "../document/src/native-input-host.ts"
 
 function fixture() {
   const document = createDocument()

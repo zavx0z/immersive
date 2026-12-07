@@ -231,7 +231,7 @@ test("императивный потребитель проверяет пуб�
     await mkdir(resolve(directory, "node_modules/@zavx0z"), {recursive: true})
     await symlink(root, resolve(directory, "node_modules/@zavx0z/immersive"), "dir")
     await Bun.write(resolve(directory, "package.json"), JSON.stringify({name: "@fixture/ready-types", type: "module"}))
-    await Bun.write(resolve(directory, "index.ts"), `import {createDocument, createDomRoot, createRoot, inspectRoot, isDOMComponentConstructor, type DOMConstruction} from "@zavx0z/immersive"
+    await Bun.write(resolve(directory, "index.ts"), `import {createDocument, createDomRoot, createRoot, isDOMComponentConstructor, type DOMConstruction} from "@zavx0z/immersive"
 import {Pane, Button} from "@zavx0z/immersive/ui"
 const document = createDocument()
 const root = createDomRoot(document.createElement("main"))
@@ -250,7 +250,7 @@ document.customElementRegistry.define("ready-button", Button, {extends: "button"
 const canvas = globalThis.document.createElement("canvas")
 const browser = createRoot(canvas)
 browser.render(construction)
-inspectRoot(browser).whenReady()
+browser.whenReady()
 isDOMComponentConstructor(Button)
 root.unmount()
 `)

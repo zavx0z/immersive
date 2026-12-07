@@ -25,7 +25,10 @@ const basePackages = Object.freeze([
   ["typedoc/batch", "@zavx0z/immersive-typedoc-batch", "Чтение набора исходников TypeScript через один аттестованный снимок"],
   ["typedoc/session", "@zavx0z/immersive-typedoc-session", "Один аттестованный снимок TypeScript и общий разбор его файлов"],
   ["webgpu", "@zavx0z/immersive-webgpu", "Шейдеры, буферы, текстуры, загрузка данных и рисование"],
-  ["browser", "@zavx0z/immersive-browser", "Canvas, обработка изменения размеров и ввода, общий цикл кадров браузера"],
+  ["browser", "@zavx0z/immersive-browser", "Компонентное приложение с единым Browser Root в нативном Canvas"],
+  ["browser/document", "@zavx0z/immersive-browser-document", "Жизненный цикл подключения одного semantic Document к нативному Canvas"],
+  ["browser/document/environment", "@zavx0z/immersive-browser-document-environment", "Состояние и цикл кадров подключённого Browser Document"],
+  ["browser/document/environment/clipboard", "@zavx0z/immersive-browser-document-environment-clipboard", "Команды и состояние буфера обмена одного semantic Document"],
   ["audio", "@zavx0z/immersive-audio", "Воспроизведение аудиофайла в нативном документе приложения"],
   ["space", "@zavx0z/immersive-space", "Объекты сцены, ресурсы, группы, сетки, линии, текст, свет, анимация, геометрия и материалы"],
   ["nodes", "@zavx0z/immersive-nodes", "Общее представление GraphView, GraphEditor, Frame и Link"],
@@ -116,7 +119,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "dom/html/syntax", "markdown/*", "typedoc/*", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

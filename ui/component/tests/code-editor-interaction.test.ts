@@ -17,7 +17,7 @@ import {createDocumentInteractionController, createDocumentRenderer, getRangeCli
 import CodeEditorModel from "@zavx0z/immersive-tech-text-editor"
 import type {ImmersiveUiComponentViewCodeEditor} from "@zavx0z/immersive-ui-component-view-code-editor"
 type CodeEditorProps = ImmersiveUiComponentViewCodeEditor.Input
-import {createDocumentClipboardController} from "../../../browser/clipboard.ts"
+import createDocumentClipboardController from "@zavx0z/immersive-browser-document-environment-clipboard"
 
 const root = resolve(import.meta.dir, "../../..")
 Bun.plugin(createJsxBunPlugin({cwd: root, persistent: true, sourceRoots: [resolve(root, "ui")]}))

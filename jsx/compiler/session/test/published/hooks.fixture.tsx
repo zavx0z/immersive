@@ -1,5 +1,6 @@
 import {memo as remember, useEffect, useState as state} from "@zavx0z/immersive/XReact"
-import {createRoot as createCanvasRoot, useFrame as frame, useSpace as space} from "@zavx0z/immersive/XReact/browser"
+import {createRoot as createCanvasRoot} from "@zavx0z/immersive"
+import {useFrame as frame, useSpace as space} from "@zavx0z/immersive/XReact/browser"
 
 function Header() {
   const [label] = state("Заголовок")

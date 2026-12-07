@@ -264,6 +264,30 @@
       "bun": "./dist/jsx/compiler/error/index.js",
       "default": "./dist/jsx/compiler/error/index.js"
     },
+    "./browser": {
+      "source": "./browser/index.ts",
+      "types": "./dist/browser/index.d.ts",
+      "browser": "./dist/browser/index.js",
+      "default": "./dist/browser/index.js"
+    },
+    "./browser/document": {
+      "source": "./browser/document/index.ts",
+      "types": "./dist/browser/document/index.d.ts",
+      "browser": "./dist/browser/document/index.js",
+      "default": "./dist/browser/document/index.js"
+    },
+    "./browser/document/environment": {
+      "source": "./browser/document/environment/index.ts",
+      "types": "./dist/browser/document/environment/index.d.ts",
+      "browser": "./dist/browser/document/environment/index.js",
+      "default": "./dist/browser/document/environment/index.js"
+    },
+    "./browser/document/environment/clipboard": {
+      "source": "./browser/document/environment/clipboard/index.ts",
+      "types": "./dist/browser/document/environment/clipboard/index.d.ts",
+      "browser": "./dist/browser/document/environment/clipboard/index.js",
+      "default": "./dist/browser/document/environment/clipboard/index.js"
+    },
     "./audio": {
       "source": "./audio/index.ts",
       "types": "./dist/audio/index.d.ts",
@@ -716,6 +740,9 @@
     "@zavx0z/immersive-audio": "workspace:*",
     "@zavx0z/immersive-dom": "workspace:*",
     "@zavx0z/immersive-browser": "workspace:*",
+    "@zavx0z/immersive-browser-document": "workspace:*",
+    "@zavx0z/immersive-browser-document-environment": "workspace:*",
+    "@zavx0z/immersive-browser-document-environment-clipboard": "workspace:*",
     "@zavx0z/immersive-component": "workspace:*",
     "@zavx0z/immersive-space": "workspace:*",
     "@zavx0z/immersive-template": "workspace:*",

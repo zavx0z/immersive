@@ -2,10 +2,10 @@ import {nativeComponents} from "./native-components.ts"
 import {HTMLElement as SemanticHTMLElement, type Element as SemanticElement, type Node as SemanticNode} from "../../dom/src/index.ts"
 import {BufferGeometry, Space, Vector3, ViewPoint} from "../../engine/src/index.ts"
 import type {PointerInput, RenderFrame, WheelInput} from "../../renderer/html/src/index.ts"
-import {attachWithRuntimeFactory, type ComponentPresentationOptions as PresentationOptions} from "../src/component-attachment.ts"
-import type {CreateDocumentSpaceRuntimeOptions, DocumentSpaceOverlayRegistration, DocumentSpacePlaneRegistration, DocumentSpacePlaneUpdate, DocumentSpaceRuntime, DocumentSpaceViewPointSnapshot} from "../src/space-runtime.ts"
-import type {DocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import type {DocumentPlaneRuntime} from "../src/plane-runtime.ts"
+import {attachWithRuntimeFactory, type ComponentPresentationOptions as PresentationOptions} from "./fixture/component-attachment.ts"
+import type {CreateDocumentSpaceRuntimeOptions, DocumentSpaceOverlayRegistration, DocumentSpacePlaneRegistration, DocumentSpacePlaneUpdate, DocumentSpaceRuntime, DocumentSpaceViewPointSnapshot} from "../document/src/space-runtime.ts"
+import type {DocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import type {DocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
 
 export const testApp = nativeComponents.TestApp!
 

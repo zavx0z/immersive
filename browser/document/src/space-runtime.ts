@@ -62,9 +62,12 @@ import {
   type TouchCameraPoint,
 } from "./touch-camera-gesture.ts"
 import {claimTouchCameraSurface} from "./touch-camera-surface.ts"
-import type {RootSize} from "./document-environment.ts"
-import type {DocumentClipboardController} from "../clipboard.ts"
+import type {ImmersiveBrowserDocumentEnvironment} from "@zavx0z/immersive-browser-document-environment"
+
 import {createDocumentSelectionInput} from "./document-selection-input.ts"
+
+type RootSize = ImmersiveBrowserDocumentEnvironment.Input[1]
+type DocumentClipboardController = ReturnType<ImmersiveBrowserDocumentEnvironment.Output["read"]>["clipboard"]
 
 type DocumentPlaneIntersection = NonNullable<ReturnType<ImmersiveRendererDocumentPlane.Output["intersectRay"]>>
 

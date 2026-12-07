@@ -9,12 +9,11 @@ import {caretPositionAtPoint} from "@zavx0z/immersive-renderer-html"
 import CodeEditorModel from "@zavx0z/immersive-tech-text-editor"
 import type {ImmersiveUiComponentViewCodeEditor} from "@zavx0z/immersive-ui-component-view-code-editor"
 type CodeEditorProps = ImmersiveUiComponentViewCodeEditor.Input
-import {createDocumentNativeInputHostWithSeams} from "../src/native-input-host.ts"
-import {createDocumentSpaceRuntimeWithSeams} from "../src/space-runtime.ts"
-import {createDocumentPlaneRuntime} from "../src/plane-runtime.ts"
-import {createDocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import {createRootWithSeams} from "../create-root.ts"
-import {inspectRoot} from "../diagnostics.ts"
+import {createDocumentNativeInputHostWithSeams} from "../document/src/native-input-host.ts"
+import {createDocumentSpaceRuntimeWithSeams} from "../document/src/space-runtime.ts"
+import {createDocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
+import {createDocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import {createRootWithSeams} from "./fixture/application-root.ts"
 import type {DisplayElement} from "@zavx0z/immersive-dom/display"
 
 const workspace = resolve(import.meta.dir, "../..")
@@ -236,7 +235,7 @@ test("real createRoot App keeps two Editor projections isolated across every sel
     }, claim),
   })
   root.render(app)
-  const experience = await inspectRoot(root).whenReady()
+  const experience = await root.whenReady()
   const first = experience.document.getElementById("alpha") as DisplayElement
   const second = experience.document.getElementById("beta") as DisplayElement
   const code = first.querySelector("code") as HTMLElement

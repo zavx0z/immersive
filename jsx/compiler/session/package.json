@@ -30,10 +30,12 @@
     "@zavx0z/immersive-jsx-compiler-authoring-return": "workspace:*"
   },
   "devDependencies": {
+    "@zavx0z/immersive": "workspace:*",
     "@zavx0z/immersive-jsx": "workspace:*",
     "@zavx0z/immersive-component": "workspace:*",
     "@zavx0z/immersive-space": "workspace:*",
     "@zavx0z/immersive-browser": "workspace:*",
+    "@zavx0z/immersive-browser-document-environment": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-bun": "workspace:*"
   },
   "description": "Семантическая компиляция JSX в самостоятельные DOM constructors",

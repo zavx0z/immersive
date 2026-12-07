@@ -2,10 +2,10 @@ import {expect, spyOn, test} from "bun:test"
 import {createDocument, HTMLInputElement} from "@zavx0z/immersive-dom"
 import {Raycaster, Space, TrueTypeFont, ViewPoint} from "@zavx0z/immersive-engine"
 import type {Renderer} from "@zavx0z/immersive-webgpu"
-import {createDocumentPlaneRuntime} from "../src/plane-runtime.ts"
-import {createDocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import type {DocumentNativeInputHost} from "../src/native-input-host.ts"
-import {createDocumentSpaceRuntimeWithSeams} from "../src/space-runtime.ts"
+import {createDocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
+import {createDocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import type {DocumentNativeInputHost} from "../document/src/native-input-host.ts"
+import {createDocumentSpaceRuntimeWithSeams} from "../document/src/space-runtime.ts"
 
 async function fixture() {
   const document = createDocument()

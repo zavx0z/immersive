@@ -1,9 +1,10 @@
 import type {} from "@zavx0z/immersive-space/components"
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
 import {useState, useEffect, useLayoutEffect} from "@zavx0z/immersive-component/authoring"
-import {useSpace, useFrame} from "@zavx0z/immersive-browser/authoring"
+import {useSpace, useFrame} from "@zavx0z/immersive/XReact/browser"
 import type {SpaceElement} from "@zavx0z/immersive-dom/space"
-import type {FrameState} from "../src/document-environment.ts"
+import type {ImmersiveBrowserDocumentEnvironment} from "@zavx0z/immersive-browser-document-environment"
+type FrameState = Parameters<Parameters<ImmersiveBrowserDocumentEnvironment.Output["subscribeFrame"]>[0]>[0]
 
 declare module "@zavx0z/immersive-jsx-compiler-session" {
   namespace JSX {

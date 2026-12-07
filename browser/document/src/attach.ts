@@ -1,11 +1,19 @@
-import type {ViewPointFrustumPlane} from "@zavx0z/immersive-engine"
 import {flushDocumentLayoutObservers, registerDocumentLayoutObserverScheduler} from "@zavx0z/immersive-dom/geometry"
 import {subscribeDocumentAuthorStyleSheets, subscribeDocumentCompiledStyleSheets, subscribeDocumentFullscreen} from "@zavx0z/immersive-dom"
 import {DisplayElement, publishDisplayMetrics} from "@zavx0z/immersive-dom/display"
 import {readDisplayStyle, readElementStyle} from "@zavx0z/immersive-renderer-html"
 import {parseDisplayColor} from "@zavx0z/immersive-webgpu"
 import type {RendererFontFace} from "@zavx0z/immersive-webgpu"
-import {loadFontFaces, type BrowserFontFaceSource} from "../font-faces.ts"
+import {loadFontFaces} from "./font-faces.ts"
+import type {
+  BrowserFontFaceSource,
+  RootLinkedAuthorStyleSheet,
+  RootPointerInput,
+  RootWheelInput,
+  RootDocumentProjection,
+  RootSpaceProjection,
+  Root,
+} from "../contract/presentation.ts"
 import {
   AnimationMixer,
   AnimationClip,
@@ -38,7 +46,7 @@ import {
   type Element,
   type Node,
 } from "@zavx0z/immersive-dom"
-import type {RootEnvironment, RootSize, FrameLoop} from "./document-environment.ts"
+import type {ImmersiveBrowserDocumentEnvironment} from "@zavx0z/immersive-browser-document-environment"
 import type {PresentationHostClaim} from "./presentation-host.ts"
 import type {
   PointerInput,
@@ -74,8 +82,21 @@ import type {
   DocumentSpaceRuntime,
   DocumentSpaceViewPointSnapshot,
 } from "./space-runtime.ts"
-import type {DocumentClipboardController} from "../clipboard.ts"
+
 import {readRenderedSelectionText} from "@zavx0z/immersive-renderer-html"
+
+type RootEnvironment = ImmersiveBrowserDocumentEnvironment.Output
+type RootSize = ImmersiveBrowserDocumentEnvironment.Input[1]
+type FrameLoop = ImmersiveBrowserDocumentEnvironment.Input[2]
+
+export type RootLinkedAuthorStyleSheetErrorHandler = (
+  error: Error,
+  source: RootLinkedAuthorStyleSheet | null,
+) => void
+
+export type RootProjectionKind = "display" | "hud" | "space"
+
+export type RootProjection = RootDocumentProjection | RootSpaceProjection
 
 export type PresentationOptions = Readonly<{
   canvas: HTMLCanvasElement
@@ -86,140 +107,6 @@ export type PresentationOptions = Readonly<{
   onStyleSheetError?: RootLinkedAuthorStyleSheetErrorHandler
   frameloop?: FrameLoop
   pixelRatio?: number
-}>
-
-export type RootLinkedAuthorStyleSheet = Readonly<{
-  id: string
-  link: HTMLLinkElement
-}>
-
-export type RootLinkedAuthorStyleSheetErrorHandler = (
-  error: Error,
-  source: RootLinkedAuthorStyleSheet | null,
-) => void
-
-export type RootProjectionKind = "display" | "hud" | "space"
-
-/** x/y заданы в CSS px относительно browser window; это не локальные координаты Display. */
-export type RootPointerInput = Readonly<{
-  x: number
-  y: number
-  pointerId?: number
-  pointerType?: string
-  button?: number
-  buttons?: number
-  pressure?: number
-  isPrimary?: boolean
-  timeStamp?: number
-  altKey?: boolean
-  ctrlKey?: boolean
-  metaKey?: boolean
-  shiftKey?: boolean
-}>
-
-export type RootWheelInput = Readonly<{
-  x: number
-  y: number
-  deltaX: number
-  deltaY: number
-  deltaZ?: number
-  deltaMode?: number
-  ctrlKey?: boolean
-  shiftKey?: boolean
-  altKey?: boolean
-  metaKey?: boolean
-  timeStamp?: number
-}>
-
-export type RootKeyInput = Readonly<{
-  type: "keydown" | "keyup"
-  key: string
-  code?: string
-  location?: number
-  repeat?: boolean
-  isComposing?: boolean
-  ctrlKey?: boolean
-  shiftKey?: boolean
-  altKey?: boolean
-  metaKey?: boolean
-}>
-
-/** Читает существующую проекцию того же Document, не создавая Renderer или отдельный ввод. */
-export type RootDocumentProjection = Readonly<{
-  kind: "display" | "hud"
-  owner: DisplayElement | HUDElement
-  readFrame(): RenderFrame | null
-  subscribeFrames(listener: (frame: RenderFrame) => void): () => void
-  projectPoint(point: Readonly<{x: number; y: number}>): Readonly<{x: number; y: number}> | null
-  /** Обратный луч к плоскости Display; допускает координаты вне её прямоугольника. */
-  unprojectPoint(point: Readonly<{x: number; y: number}>): Readonly<{x: number; y: number}> | null
-}>
-
-export type RootWorldRay = Readonly<{
-  origin: Readonly<{x: number; y: number; z: number}>
-  direction: Readonly<{x: number; y: number; z: number}>
-}>
-
-export type RootSpaceProjection = Readonly<{
-  kind: "space"
-  owner: SpaceElement
-  /** XYZ в мм → native client XY; Display не требуется. */
-  projectPoint(point: Readonly<{x: number; y: number; z: number}>): Readonly<{x: number; y: number}> | null
-  /** Луч из eye через native client XY; не требует materialized Display. */
-  rayForPoint(point: Readonly<{x: number; y: number}>): RootWorldRay | null
-  /** Inward world planes того же ViewPoint; overscan задаётся в CSS px. */
-  frustumPlanes(overscan?: number): readonly ViewPointFrustumPlane[]
-  fly(distance: number, anchor?: Readonly<{clientX: number; clientY: number}>): void
-  orbit(deltaX: number, deltaY: number): void
-  pan(deltaX: number, deltaY: number): void
-  zoom(delta: number, anchor?: Readonly<{clientX: number; clientY: number}>): void
-}>
-
-export type RootProjection = RootDocumentProjection | RootSpaceProjection
-
-export type RootInput = Readonly<{
-  pointerDown(input: RootPointerInput): void
-  pointerMove(input: RootPointerInput): void
-  pointerUp(input: RootPointerInput): void
-  pointerCancel(input: RootPointerInput): void
-  wheel(input: RootWheelInput): void
-}>
-
-/**
-Внутренняя презентация приложения; внешним инструментам доступна через diagnostics.
-
-Document, Space и ViewPoint — ссылки на уже смонтированное авторское дерево.
-invalidate запрашивает кадр, render/resize нужны для явного управления и диагностики.
-unmount освобождает ресурсы и подписки; повторный вызов безопасен.
-*/
-export type Root = Readonly<{
-  input: RootInput
-  clipboard: DocumentClipboardController
-  canvas: HTMLCanvasElement
-  document: Document
-  space: SpaceElement
-  viewPoint: ViewPointElement
-  presentedFrame: number
-  disposed: boolean
-  getProjection(owner: SpaceElement): RootSpaceProjection
-  getProjection(owner: DisplayElement | HUDElement): RootDocumentProjection
-  subscribePresented(listener: (sequence: number) => void): () => void
-  dispatchKey(
-    owner: DisplayElement | HUDElement,
-    target: SemanticHTMLElement,
-    input: RootKeyInput,
-  ): boolean
-  dispatchText(
-    owner: DisplayElement | HUDElement,
-    target: SemanticHTMLElement,
-    text: string,
-  ): boolean
-  resetViewPoint(): void
-  render(): void
-  invalidate(): void
-  resize(): void
-  captureLastPresentedFramePng(): Promise<Blob | null>
-  unmount(): void
 }>
 
 export type RootRuntimeFactory = (

@@ -5,12 +5,11 @@ import {component} from "@zavx0z/immersive-component/authoring"
 import {Element as SemanticElement, acquireDocumentAuthorStyleSheetOwner} from "@zavx0z/immersive-dom"
 import {Raycaster, Space, TrueTypeFont, ViewPoint} from "@zavx0z/immersive-engine"
 import type {Renderer} from "@zavx0z/immersive-webgpu"
-import type {DocumentNativeInputHost} from "../../../browser/src/native-input-host.ts"
-import {createDocumentSpaceRuntimeWithSeams} from "../../../browser/src/space-runtime.ts"
-import {createDocumentPlaneRuntime} from "../../../browser/src/plane-runtime.ts"
-import {createDocumentOverlayRuntime} from "../../../browser/src/overlay-runtime.ts"
-import {createRootWithSeams} from "../../../browser/create-root.ts"
-import {inspectRoot} from "../../../browser/diagnostics.ts"
+import type {DocumentNativeInputHost} from "../../../browser/document/src/native-input-host.ts"
+import {createDocumentSpaceRuntimeWithSeams} from "../../../browser/document/src/space-runtime.ts"
+import {createDocumentPlaneRuntime} from "../../../browser/document/src/plane-runtime.ts"
+import {createDocumentOverlayRuntime} from "../../../browser/document/src/overlay-runtime.ts"
+import {createRootWithSeams} from "../../../browser/tests/fixture/application-root.ts"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
 import type {GraphMeasuredLayout, GraphMeasurement, GraphViewProps} from "@zavx0z/immersive-nodes/view"
@@ -129,7 +128,7 @@ test.each(([
   })
   const template = BrowserMeasuredGraph as unknown as DOMComponentConstructor<{controls: BrowserGraphControls; kind: "hud" | "display"}>
   root.render(component(template, {controls, kind}))
-  const host = await inspectRoot(root).whenReady()
+  const host = await root.whenReady()
   const styles = acquireDocumentAuthorStyleSheetOwner(host.document)
   try {
     expect(submissions).toBe(1)

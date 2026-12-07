@@ -1,39 +1,31 @@
+/**
+State, общий frame loop и clipboard подключённого semantic Document.
+Тот же объект используется Browser lifecycle и скомпилированными frame hooks.
+
+@packageDocumentation
+*/
 import type {Document} from "@zavx0z/immersive-dom"
 import type {SpaceElement} from "@zavx0z/immersive-dom/space"
 import type {ViewPointElement} from "@zavx0z/immersive-dom/viewpoint"
-import {createDocumentClipboardController, type DocumentClipboardController} from "../clipboard.ts"
+import createDocumentClipboardController from "@zavx0z/immersive-browser-document-environment-clipboard"
+import type {ImmersiveBrowserDocumentEnvironment} from "./contract"
+export type {ImmersiveBrowserDocumentEnvironment} from "./contract"
+
+type RootEnvironment = ImmersiveBrowserDocumentEnvironment.Output
+type RootSize = ImmersiveBrowserDocumentEnvironment.Input[1]
+type FrameLoop = ImmersiveBrowserDocumentEnvironment.Input[2]
+type RootState = ReturnType<RootEnvironment["read"]>
+type FrameCallback = Parameters<RootEnvironment["subscribeFrame"]>[0]
+type FrameState = Parameters<FrameCallback>[0]
 
 const environments = new WeakMap<Document, RootEnvironment>()
 
 /** Возвращает подключение того же Document для адаптеров авторства, не создавая новое. */
-export function documentEnvironment(document: Document): RootEnvironment | null {
+function documentEnvironment(document: Document): RootEnvironment | null {
   return environments.get(document) ?? null
 }
 
-/** Размер и положение Canvas в CSS px; `dpr` переводит их в пиксели буфера. */
-export type RootSize = Readonly<{width: number; height: number; left: number; top: number; dpr: number}>
-export type FrameLoop = "demand" | "always"
-
-/**
-Состояние подключения, доступное уже при первом выполнении App.
-
-`document` — тот же semantic Document, в который монтируются компоненты.
-`size` меняется только вместе с размером, положением Canvas или плотностью пикселей.
-`invalidate` объединяет запросы: несколько вызовов до кадра дают один кадр.
-*/
-export type RootState = Readonly<{
-  document: Document
-  size: RootSize
-  frameloop: FrameLoop
-  clipboard: DocumentClipboardController
-  invalidate(): void
-}>
-
-/** К началу кадра авторские Space и ViewPoint уже смонтированы и проверены. */
-export type FrameState = RootState & Readonly<{space: SpaceElement; viewPoint: ViewPointElement}>
-export type FrameCallback = (state: FrameState, delta: number) => void
-
-export function createRootEnvironment(document: Document, size: RootSize, frameloop: FrameLoop) {
+function createRootEnvironment(document: Document, size: RootSize, frameloop: FrameLoop): RootEnvironment {
   let request = () => {}
   let disposed = false
   let previousTime: number | null = null
@@ -104,4 +96,5 @@ export function createRootEnvironment(document: Document, size: RootSize, framel
   return environment
 }
 
-export type RootEnvironment = ReturnType<typeof createRootEnvironment>
+/** Создаёт environment; forDocument читает тот же объект для скомпилированных hooks. */
+export default Object.assign(createRootEnvironment, {forDocument: documentEnvironment})

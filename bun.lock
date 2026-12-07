@@ -8,6 +8,9 @@
         "@webgpu/types": "^0.1.74",
         "@zavx0z/immersive-audio": "workspace:*",
         "@zavx0z/immersive-browser": "workspace:*",
+        "@zavx0z/immersive-browser-document": "workspace:*",
+        "@zavx0z/immersive-browser-document-environment": "workspace:*",
+        "@zavx0z/immersive-browser-document-environment-clipboard": "workspace:*",
         "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-devtool": "workspace:*",
         "@zavx0z/immersive-dom": "workspace:*",
@@ -59,38 +62,56 @@
     "browser": {
       "name": "@zavx0z/immersive-browser",
       "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-browser-document": "workspace:*",
+        "@zavx0z/immersive-dom": "workspace:*",
+      },
       "devDependencies": {
+        "@zavx0z/immersive": "workspace:*",
+        "@zavx0z/immersive-browser-document-environment": "workspace:*",
+        "@zavx0z/immersive-browser-document-environment-clipboard": "workspace:*",
+        "@zavx0z/immersive-engine": "workspace:*",
         "@zavx0z/immersive-jsx": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+        "@zavx0z/immersive-renderer-html": "workspace:*",
+        "@zavx0z/immersive-space": "workspace:*",
         "@zavx0z/immersive-tech-text-editor": "workspace:*",
         "@zavx0z/immersive-ui-component": "workspace:*",
         "@zavx0z/immersive-ui-component-menu-clipboard": "workspace:*",
         "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
         "@zavx0z/immersive-ui-component-widget-editor": "workspace:*",
+        "@zavx0z/immersive-webgpu": "workspace:*",
       },
-      "peerDependencies": {
-        "@zavx0z/immersive-component": "workspace:*",
+    },
+    "browser/document": {
+      "name": "@zavx0z/immersive-browser-document",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-browser-document-environment": "workspace:*",
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-engine": "workspace:*",
         "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
         "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
-        "@zavx0z/immersive-template": "workspace:*",
         "@zavx0z/immersive-webgpu": "workspace:*",
       },
-      "optionalPeers": [
-        "@zavx0z/immersive-component",
-        "@zavx0z/immersive-dom",
-        "@zavx0z/immersive-engine",
-        "@zavx0z/immersive-renderer-document-plane",
-        "@zavx0z/immersive-renderer-html",
-        "@zavx0z/immersive-renderer-screen-overlay",
-        "@zavx0z/immersive-space",
-        "@zavx0z/immersive-template",
-        "@zavx0z/immersive-webgpu",
-      ],
+    },
+    "browser/document/environment": {
+      "name": "@zavx0z/immersive-browser-document-environment",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-browser-document-environment-clipboard": "workspace:*",
+        "@zavx0z/immersive-dom": "workspace:*",
+      },
+    },
+    "browser/document/environment/clipboard": {
+      "name": "@zavx0z/immersive-browser-document-environment-clipboard",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-dom": "workspace:*",
+      },
     },
     "component": {
       "name": "@zavx0z/immersive-component",
@@ -256,7 +277,9 @@
         "typescript": "^7.0.2",
       },
       "devDependencies": {
+        "@zavx0z/immersive": "workspace:*",
         "@zavx0z/immersive-browser": "workspace:*",
+        "@zavx0z/immersive-browser-document-environment": "workspace:*",
         "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-jsx": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
@@ -3357,9 +3380,17 @@
 
     "@zavx0z/highlighter": ["@zavx0z/highlighter@link:@zavx0z/highlighter", {}],
 
+    "@zavx0z/immersive": ["@zavx0z/immersive@root:", {}],
+
     "@zavx0z/immersive-audio": ["@zavx0z/immersive-audio@workspace:audio"],
 
     "@zavx0z/immersive-browser": ["@zavx0z/immersive-browser@workspace:browser"],
+
+    "@zavx0z/immersive-browser-document": ["@zavx0z/immersive-browser-document@workspace:browser/document"],
+
+    "@zavx0z/immersive-browser-document-environment": ["@zavx0z/immersive-browser-document-environment@workspace:browser/document/environment"],
+
+    "@zavx0z/immersive-browser-document-environment-clipboard": ["@zavx0z/immersive-browser-document-environment-clipboard@workspace:browser/document/environment/clipboard"],
 
     "@zavx0z/immersive-component": ["@zavx0z/immersive-component@workspace:component"],
 

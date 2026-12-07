@@ -1,8 +1,9 @@
 import {nativeComponents} from "./native-components.ts"
-import {attachWithRuntimeFactory} from "../src/component-attachment.ts"
+import {attachWithRuntimeFactory} from "./fixture/component-attachment.ts"
 import {attachFixture, createFakeRuntime, createFakeRuntimeState, presentFakeFrame, testApp} from "./experience.fixture.ts"
 import {expect, test} from "bun:test"
-import type {RootSize} from "../src/document-environment.ts"
+import type {ImmersiveBrowserDocumentEnvironment} from "@zavx0z/immersive-browser-document-environment"
+type RootSize = ImmersiveBrowserDocumentEnvironment.Input[1]
 import {acquireDocumentAuthorStyleSheetOwner, HTMLElement as SemanticHTMLElement, type Element as SemanticElement, type Node as SemanticNode} from "@zavx0z/immersive-dom"
 import {DisplayElement} from "@zavx0z/immersive-dom/display"
 import type {
@@ -50,7 +51,7 @@ import {HUDElement} from "../../dom/hud/index.ts"
 import {SpaceElement} from "@zavx0z/immersive-dom/space"
 import {ViewPointElement} from "@zavx0z/immersive-dom/viewpoint"
 import * as publicApi from "@zavx0z/immersive-browser"
-import type {ComponentPresentationOptions as PresentationOptions} from "../src/component-attachment.ts"
+import type {ComponentPresentationOptions as PresentationOptions} from "./fixture/component-attachment.ts"
 import type {
   CreateDocumentSpaceRuntimeOptions,
   DocumentSpaceOverlayRegistration,
@@ -58,9 +59,9 @@ import type {
   DocumentSpacePlaneUpdate,
   DocumentSpaceRuntime,
   DocumentSpaceViewPointSnapshot,
-} from "../src/space-runtime.ts"
-import type {DocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import type {DocumentPlaneRuntime} from "../src/plane-runtime.ts"
+} from "../document/src/space-runtime.ts"
+import type {DocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import type {DocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
 
 const authoredApplication = (onMount: (space: SpaceElement) => () => void) => ({type: nativeComponents.AuthoredApp!, props: {onMount}})
 
@@ -178,7 +179,7 @@ test("[BRW-004] attach монтирует один Document и синхрони�
 })
 
 test("[BRW-005] DOM и компонентный вход используют одно подключение Browser", () => {
-  expect(Object.keys(publicApi)).toEqual(["createDocumentRoot", "createRoot", "documentEnvironment"])
+  expect(Object.keys(publicApi)).toEqual(["default"])
 })
 
 test("[BRW-006] ViewPoint синхронизируется перед кадром в exact semantic Element без петли", async () => {
@@ -902,8 +903,7 @@ test("default URL link is inserted before an existing borrowed stylesheet", asyn
 })
 
 // Browser author API: these use the same runtime seam as the projection evidence above.
-import {createRootWithSeams} from "../create-root.ts"
-import {inspectRoot} from "../diagnostics.ts"
+import {createRootWithSeams} from "./fixture/application-root.ts"
 
 const browserRootFixture = (state = createFakeRuntimeState(), changes: Partial<Parameters<typeof createRootWithSeams>[2]> = {}) => {
   const canvas = {getContext: () => null, getBoundingClientRect: () => ({width: 800, height: 600, left: 0, top: 0})} as unknown as HTMLCanvasElement
@@ -923,21 +923,21 @@ test("Browser createRoot: render preserves component state, Element identity and
   const bindIncrement = (callback: () => void) => { increment = callback }
   const {root, state, errors} = browserRootFixture()
   expect(root.render({type: template, props: {label: "first", frameloop: "demand", increment: bindIncrement}})).toBeUndefined()
-  const first = await inspectRoot(root).whenReady()
+  const first = await root.whenReady()
   const space = first.space
   const document = first.document
   expect(document.documentElement?.localName).toBe("html")
   expect(document.querySelector("body")?.children[1]).toBe(space)
   increment()
   root.render({type: template, props: {label: "second", frameloop: "always", increment: bindIncrement}})
-  const second = await inspectRoot(root).whenReady()
+  const second = await root.whenReady()
   expect(second.document).toBe(document)
   expect(second.space).toBe(space)
   expect(space.textContent).toBe("second:1")
   expect(state.factoryCalls).toBe(1)
   expect(state.requestedFrame).not.toBeNull()
   root.render({type: template, props: {label: "third", frameloop: "demand", increment: bindIncrement}})
-  await inspectRoot(root).whenReady()
+  await root.whenReady()
   expect(space.textContent).toBe("third:1")
   expect(errors).toEqual([])
   root.unmount()
@@ -951,7 +951,7 @@ test("Browser createRoot: unmount cancels pending startup and releases the Canva
     loadFont: () => new Promise(resolve => { finish = resolve }),
   })
   root.render({type: testApp, props: {}})
-  const readiness = inspectRoot(root).whenReady()
+  const readiness = root.whenReady()
   await new Promise(resolve => setTimeout(resolve, 0))
   root.unmount()
   finish({} as TrueTypeFont)
@@ -966,12 +966,12 @@ test("Browser createRoot: unmount cancels pending startup and releases the Canva
 test("Browser createRoot: null clears content and render mounts again in the same Document", async () => {
   const {root, state, errors, canvas, seams} = browserRootFixture()
   root.render({type: testApp, props: {}})
-  const first = await inspectRoot(root).whenReady()
+  const first = await root.whenReady()
   root.render(null)
-  await expect(inspectRoot(root).whenReady()).rejects.toThrow("no rendered application")
+  await expect(root.whenReady()).rejects.toThrow("no rendered application")
   expect(() => createRootWithSeams(canvas, {}, seams)).toThrow("already owns")
   root.render({type: testApp, props: {}})
-  const second = await inspectRoot(root).whenReady()
+  const second = await root.whenReady()
   expect(second.document).toBe(first.document)
   expect(second.space).not.toBe(first.space)
   expect(state.factoryCalls).toBe(2)
@@ -984,7 +984,7 @@ test("Browser createRoot: startup failure reaches the error handler and readines
   const failure = new Error("font unavailable")
   const {root, errors} = browserRootFixture(undefined, {loadFont: async () => { throw failure }})
   root.render({type: testApp, props: {}})
-  await expect(inspectRoot(root).whenReady()).rejects.toThrow("font unavailable")
+  await expect(root.whenReady()).rejects.toThrow("font unavailable")
   expect(errors).toEqual([failure])
   root.unmount()
 })
@@ -1004,7 +1004,7 @@ test("Browser createRoot: a cancelled GPU initialization cannot overlap a replac
     },
   })
   fixture.root.render({type: testApp, props: {}})
-  const waiting = inspectRoot(fixture.root).whenReady()
+  const waiting = fixture.root.whenReady()
   await new Promise(resolve => setTimeout(resolve, 0))
   expect(entered).toBe(true)
   fixture.root.unmount()
@@ -1024,7 +1024,7 @@ test("Browser createRoot: renders queued during loading present the latest props
   const template = nativeComponents.PendingLabel!
   const {root, state} = browserRootFixture(undefined, {loadFont: () => new Promise(resolve => { finish = resolve })})
   root.render({type: template, props: {label: "old"}})
-  const waiting = inspectRoot(root).whenReady()
+  const waiting = root.whenReady()
   await new Promise(resolve => setTimeout(resolve, 0))
   root.render({type: template, props: {label: "latest"}})
   finish({} as TrueTypeFont)
@@ -1039,7 +1039,7 @@ test("Browser createRoot: component effect cleanup runs before presentation reso
   const cleanupObservation: {disposed: boolean | null} = {disposed: null}
   const template = nativeComponents.CleanupOrder!
   root.render({type: template, props: {cleanup: () => { cleanupObservation.disposed = state.disposed }}})
-  await inspectRoot(root).whenReady()
+  await root.whenReady()
   root.unmount()
   expect(cleanupObservation.disposed).toBe(false)
   expect(state.disposed).toBe(true)
@@ -1070,7 +1070,7 @@ test("Browser integration options do not acquire the stylesheet registry a secon
     },
   })
   root.render({type: testApp, props: {}})
-  const presentation = await inspectRoot(root).whenReady()
+  const presentation = await root.whenReady()
   expect(presentation.presentedFrame).toBeGreaterThan(0)
   expect(fixture.state.factoryCalls).toBe(1)
   root.unmount()

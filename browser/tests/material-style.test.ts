@@ -56,7 +56,7 @@ test("compiled SpatialVolumes передаёт реальные CSS opacity и t
   const {mkdtemp, rm} = await import("node:fs/promises")
   const {join, resolve} = await import("node:path")
   const {pathToFileURL} = await import("node:url")
-  const {attachWithRuntimeFactory} = await import("../src/component-attachment.ts")
+  const {attachWithRuntimeFactory} = await import("./fixture/component-attachment.ts")
   const {default: createJsxBunPlugin} = await import("@zavx0z/immersive-jsx-compiler-bun")
   const repository = resolve(import.meta.dir, "../..")
   const directory = await mkdtemp(join(import.meta.dir, ".volume-style-"))

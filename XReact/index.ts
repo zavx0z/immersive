@@ -8,5 +8,5 @@ export * from "@zavx0z/immersive-component/authoring"
 export {default as createJsxBunPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
 export {default as JsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
 
-export {useSpace, useFrame} from "@zavx0z/immersive-browser/authoring"
-export type {RootState, RootSize, FrameState, FrameCallback, FrameLoop} from "@zavx0z/immersive-browser"
+export {useSpace, useFrame} from "./browser/index.ts"
+export type {RootState, RootSize, FrameState, FrameCallback, FrameLoop} from "./browser/index.ts"

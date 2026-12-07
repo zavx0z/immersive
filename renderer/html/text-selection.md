@@ -115,7 +115,7 @@ Browser подписывается на `selectionchange` и DOM text-highlights
 IME, клавиатурные команды редактирования и обслуживание непрерывного
 автоскролла остаются у общего Browser lifecycle.
 
-`../browser/src/document-selection-input.ts` предоставляет команды общего
+`../browser/document/src/document-selection-input.ts` предоставляет команды общего
 выделения и шаг автоскролла без собственных listeners, таймеров и RAF. Его
 вызывает существующий Browser lifecycle; активные input/textarea/contenteditable
 сохраняют собственные клавиатурные операции редактирования.

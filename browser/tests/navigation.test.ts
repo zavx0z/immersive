@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import {createDocument, MouseEvent, KeyboardEvent} from "@zavx0z/immersive-dom"
-import {createDocumentNavigationHost} from "../navigation"
+import {createDocumentNavigationHost} from "../document/src/navigation"
 
 test("semantic anchor использует native navigation/download только после default action, cancellation/dispose respected", async () => {
   const document = createDocument()

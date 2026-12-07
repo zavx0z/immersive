@@ -1,7 +1,6 @@
 import type {} from "@zavx0z/immersive-space"
-import {createRoot} from "@zavx0z/immersive-browser"
+import mountBrowser from "@zavx0z/immersive-browser"
 import {useFrame, useSpace} from "@zavx0z/immersive/XReact"
-import {createRoot as createHostRoot} from "@zavx0z/immersive-browser/integration"
 import {useDocument, useLayoutEffect, useRef, useState} from "@zavx0z/immersive-component"
 
 function Container() {
@@ -36,7 +35,7 @@ export function TestApp(props: {label: string}) {
 }
 
 export function connect(canvas: HTMLCanvasElement) {
-  const root = createRoot(canvas)
+  const root = mountBrowser(canvas)
   root.render(<TestApp label="Первый" />)
   return root
 }
@@ -62,5 +61,9 @@ export function ResourcesApp(props: {href: string; frameloop: "demand" | "always
 }
 
 export function connectHost(canvas: HTMLCanvasElement) {
-  createHostRoot(canvas).render(<TestApp label="Host" />)
+  mountBrowser(canvas, {borrowed: {stylesheets: []}}).render(<TestApp label="Host" />)
+}
+
+export function connectShadowed(canvas: HTMLCanvasElement, mountBrowser: (canvas: HTMLCanvasElement) => {render(value: unknown): void}) {
+  mountBrowser(canvas).render(<TestApp label="Местный host" />)
 }

@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
 
 test("browser JavaScript does not bundle CSS or depend on a concrete UI theme", async () => {
-  const built = await Bun.build({entrypoints: [new URL("../src/default-theme.ts", import.meta.url).pathname],
+  const built = await Bun.build({entrypoints: [new URL("../document/src/default-theme.ts", import.meta.url).pathname],
     target: "browser", publicPath: "/assets/"})
   expect(built.success).toBe(true)
   expect(built.outputs.filter(output => output.path.endsWith(".css"))).toHaveLength(0)

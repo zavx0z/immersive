@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
 import {createDocument, HTMLElement, HTMLInputElement, HTMLTextAreaElement, InputEvent as SemanticInputEvent, textPositionAtOffset} from "@zavx0z/immersive-dom"
 import {createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
-import {createDocumentNativeInputHostWithSeams} from "../src/native-input-host.ts"
+import {createDocumentNativeInputHostWithSeams} from "../document/src/native-input-host.ts"
 
 class NativeProxy extends EventTarget {
   public value = ""

@@ -10,13 +10,14 @@
 `DragEvent.dataTransfer.files`: [контракт и проверки](drag-and-drop.md).
 
 Browser подключает один DOM к Canvas независимо от способа построения дерева.
-Императивный код создаёт элементы через Document и запускает DocumentRoot.
+Императивный код получает Document через публичный default
+`@zavx0z/immersive-browser-document` и строит дерево перед render.
 Компонентный вход createRoot/render/unmount использует то же подключение,
 вызывая generated constructor/update/dispose фактического DOM-компонента. Ввод, стили, ресурсы и кадры сохраняют
 одного владельца и одну реализацию.
 
 ```tsx
-import {createRoot} from "@zavx0z/immersive-browser"
+import createRoot from "@zavx0z/immersive-browser"
 import {App} from "./app.tsx"
 
 const root = createRoot(canvas)
@@ -56,14 +57,13 @@ function App() {
 `./theme.css`, предоставленный сборкой приложения. Подробности: [тема](theme.md).
 Default font читается из `<meta name="engine-default-font">` native страницы.
 CSS выбирает family/weight/style; готовые дополнительные font faces принадлежат
-специальному API внешнего окружения `@zavx0z/immersive-browser/integration`.
+внешнему окружению и передаются в `createRoot(canvas, {borrowed: {fontSources}})`.
 
 createRoot резервирует native страницу/Canvas. render возвращает void и запускает
 подготовку ресурсов; `onUncaughtError` получает ошибки запуска. Unmount отменяет
 подготовку и освобождает ресурсы. Если GPU уже инициализируется, Canvas остаётся
 занят до завершения cleanup этой операции; старый запуск не может повредить новый.
-Для тестов и внешних инструментов `inspectRoot(root).whenReady()` из
-`@zavx0z/immersive-browser/diagnostics` ожидает кадр последнего render и возвращает
+Для тестов и внешних инструментов `root.whenReady()` ожидает кадр последнего render и возвращает
 диагностику существующего приложения. Обычному App ожидание не требуется.
 
 Координаты сцены — мм в правой системе Z-up. Размеры CSS и viewport — CSS px;
@@ -166,8 +166,8 @@ props сохраняют результат жестов и команд. Изм
 Параметров up и переключения системы координат нет. Импорт glTF меняет только
 саму модель: её внутренний корень переводит Y-up/метры в Z-up/миллиметры.
 
-Специальный `browser/integration` принимает заимствованные native links для
-внешних инструментов. Они остаются у создавшего их окружения после unmount.
+`createRoot(canvas, {borrowed: {stylesheets}})` использует заимствованные native
+links. Они остаются у создавшего их окружения после unmount.
 
 ## Размеры элементов в viewport
 

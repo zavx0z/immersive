@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import {createDocument, ClipboardEvent, InputEvent, HTMLElement} from "@zavx0z/immersive-dom"
-import {createDocumentClipboardController} from "../clipboard.ts"
+import createDocumentClipboardController from "@zavx0z/immersive-browser-document-environment-clipboard"
 
 test("menu copy preserves the selected source while menu focus changes", async () => {
   const document = createDocument()

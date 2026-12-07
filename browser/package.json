@@ -3,96 +3,25 @@
   "label": "Браузер",
   "version": "0.0.0",
   "private": true,
-  "description": "Canvas, обработка изменения размеров и ввода, общий цикл кадров браузера",
+  "description": "Компонентное приложение с единым Browser Root в нативном Canvas",
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "source": "./src/index.ts",
-      "types": "./dist/src/index.d.ts",
-      "browser": "./dist/src/index.js",
-      "default": "./dist/src/index.js"
-    },
-    "./authoring": {
-      "source": "./authoring.ts",
-      "types": "./dist/authoring.d.ts",
-      "default": "./dist/authoring.js"
-    },
-    "./clipboard": {
-      "source": "./clipboard.ts",
-      "types": "./dist/clipboard.d.ts",
-      "browser": "./dist/clipboard.js",
-      "default": "./dist/clipboard.js"
-    },
-    "./diagnostics": {
-      "source": "./diagnostics.ts",
-      "types": "./dist/diagnostics.d.ts",
-      "browser": "./dist/diagnostics.js",
-      "default": "./dist/diagnostics.js"
-    },
-    "./integration": {
-      "source": "./integration.ts",
-      "types": "./dist/integration.d.ts",
-      "browser": "./dist/integration.js",
-      "default": "./dist/integration.js"
-    },
-    "./document": {
-      "source": "./document/index.ts",
-      "types": "./dist/document/index.d.ts",
-      "browser": "./dist/document/index.js",
-      "default": "./dist/document/index.js"
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "types": "./src/index.ts",
   "scripts": {
     "typecheck": "tsc --project tsconfig.json --pretty false",
-    "test": "BUN_OPTIONS=--conditions=source bun test --parallel tests",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel spec tests",
     "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
-  },
-  "peerDependencies": {
-    "@zavx0z/immersive-component": "workspace:*",
-    "@zavx0z/immersive-template": "workspace:*",
-    "@zavx0z/immersive-dom": "workspace:*",
-    "@zavx0z/immersive-engine": "workspace:*",
-    "@zavx0z/immersive-renderer-html": "workspace:*",
-    "@zavx0z/immersive-renderer-document-plane": "workspace:*",
-    "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
-    "@zavx0z/immersive-space": "workspace:*",
-    "@zavx0z/immersive-webgpu": "workspace:*"
-  },
-  "peerDependenciesMeta": {
-    "@zavx0z/immersive-component": {
-      "optional": true
-    },
-    "@zavx0z/immersive-template": {
-      "optional": true
-    },
-    "@zavx0z/immersive-dom": {
-      "optional": true
-    },
-    "@zavx0z/immersive-engine": {
-      "optional": true
-    },
-    "@zavx0z/immersive-renderer-html": {
-      "optional": true
-    },
-    "@zavx0z/immersive-renderer-document-plane": {
-      "optional": true
-    },
-    "@zavx0z/immersive-renderer-screen-overlay": {
-      "optional": true
-    },
-    "@zavx0z/immersive-space": {
-      "optional": true
-    },
-    "@zavx0z/immersive-webgpu": {
-      "optional": true
-    }
   },
   "license": "MIT",
   "devDependencies": {
+    "@zavx0z/immersive": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
     "@zavx0z/immersive-jsx": "workspace:*",
@@ -100,6 +29,16 @@
     "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
     "@zavx0z/immersive-ui-component": "workspace:*",
     "@zavx0z/immersive-tech-text-editor": "workspace:*",
-    "@zavx0z/immersive-ui-component-widget-editor": "workspace:*"
+    "@zavx0z/immersive-ui-component-widget-editor": "workspace:*",
+    "@zavx0z/immersive-browser-document-environment": "workspace:*",
+    "@zavx0z/immersive-browser-document-environment-clipboard": "workspace:*",
+    "@zavx0z/immersive-engine": "workspace:*",
+    "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-space": "workspace:*",
+    "@zavx0z/immersive-webgpu": "workspace:*"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-browser-document": "workspace:*",
+    "@zavx0z/immersive-dom": "workspace:*"
   }
 }

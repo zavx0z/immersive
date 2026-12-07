@@ -1,5 +1,5 @@
-import {basename, resolve} from "node:path"
-import {readFileSync} from "node:fs"
+import {basename, dirname, relative, resolve} from "node:path"
+import {readFileSync, realpathSync} from "node:fs"
 import {
   SymbolFlags,
   TypeFlags,
@@ -86,6 +86,7 @@ export async function buildJsxTransformSymbols(
   }
 
   const importedComponents = new Set<number>()
+  const browserRootDefaults = new Set<number>()
   const componentSlots = new Map<number, readonly string[]>()
   const importedCustomHooks = new Set<number>()
   const documentSymbols = new Set<number>()
@@ -195,12 +196,23 @@ export async function buildJsxTransformSymbols(
     if (moduleName === "@zavx0z/immersive-component" || moduleName === "@zavx0z/immersive-component/authoring" || moduleName === "@zavx0z/immersive/XReact" || isReactRuntimeModule(moduleName)) continue
     const clause = statement.importClause
     if (!clause) continue
+    if (clause.name && (moduleName === "@zavx0z/immersive-browser" || moduleName === "@zavx0z/immersive/browser")) {
+      const alias = objects.get(clause.name)
+      if (alias) {
+        const declaration = await browserRootDeclaration(await project.checker.getAliasedSymbol(alias), project)
+        if (declaration !== null) {
+          browserRootDefaults.add(alias.id)
+          dependencyPaths.add(governedFiles.matchFile(declaration)?.ownerPath ?? realpathSync(declaration))
+        }
+      }
+    }
     const specifiers = [
       ...(clause.name ? [{name: clause.name, propertyName: undefined, isTypeOnly: false}] : []),
       ...(clause.namedBindings && isNamedImports(clause.namedBindings) ? clause.namedBindings.elements : []),
     ]
     for (const specifier of specifiers) {
-      if ((moduleName === "@zavx0z/immersive-browser" || moduleName === "@zavx0z/immersive-browser/authoring" || moduleName === "@zavx0z/immersive/XReact/browser") &&
+      if (browserRootDefaults.has(objects.get(specifier.name)?.id ?? -1)) continue
+      if (moduleName === "@zavx0z/immersive/XReact/browser" &&
         ["useSpace", "useFrame"].includes(specifier.propertyName?.text ?? specifier.name.text)) continue
       const componentCandidate = /^[A-Z]/.test(specifier.name.text)
       const hookCandidate = /^use[A-Z0-9]/.test(specifier.name.text)
@@ -276,6 +288,7 @@ export async function buildJsxTransformSymbols(
   }
   return Object.freeze({
     arrayExpressions,
+    browserRootDefaults,
     byNode,
     childrenExpressionKinds,
     jsxOrigins,
@@ -288,6 +301,41 @@ export async function buildJsxTransformSymbols(
     sourceIdentity: jsxSourceIdentity(sourceFile.fileName, governedFiles),
     stylePrimitiveKinds,
   })
+}
+
+/** Подтверждает default alias по декларации Browser в source либо готовой поставке. */
+async function browserRootDeclaration(symbol: TypeScriptSymbol, project: Project): Promise<string | null> {
+  for (const handle of symbol.declarations) {
+    const owner = (await project.program.getSourceFileMetadata(handle.path))?.packageJsonDirectory
+    if (!owner) continue
+    let manifest: {name?: string, exports?: Record<string, {source?: string, types?: string}>}
+    try { manifest = JSON.parse(readFileSync(resolve(owner, "package.json"), "utf8")) }
+    catch { continue }
+    const exportPath = manifest.name === "@zavx0z/immersive-browser" ? "."
+      : manifest.name === "@zavx0z/immersive" ? "./browser" : undefined
+    if (exportPath === undefined) continue
+    const entry = manifest.exports?.[exportPath]
+    const source = typeof entry?.source === "string" ? resolve(owner, entry.source) : undefined
+    const types = typeof entry?.types === "string" ? resolve(owner, entry.types) : undefined
+    const canonical = source !== undefined && sameRegularFile(source, handle.path) ||
+      types !== undefined && (sameRegularFile(types, handle.path) || forwardsBrowserDeclaration(owner, types, handle.path))
+    if (!canonical) continue
+    const declaration = await handle.resolve(project)
+    if (declaration && isFunctionDeclaration(declaration) && declaration.name?.text === "createRoot") return handle.path
+  }
+  return null
+}
+
+/** Следует только default-ребру готового Repo entry, объявленного в exports. */
+function forwardsBrowserDeclaration(owner: string, entry: string, declaration: string): boolean {
+  if (relative(owner, entry).startsWith("..")) return false
+  try {
+    const source = readFileSync(entry, "utf8")
+    const forwarded = /^export \{default\} from "(\.{1,2}\/[^"\n]+\.js)"\s*$/mu.exec(source)?.[1]
+    if (!forwarded) return false
+    const target = resolve(dirname(entry), forwarded.replace(/\.js$/u, ".d.ts"))
+    return !relative(owner, target).startsWith("..") && sameRegularFile(target, declaration)
+  } catch { return false }
 }
 
 /** Раскрывает слоты импортированного компонента и memo через исходник их владельца. */

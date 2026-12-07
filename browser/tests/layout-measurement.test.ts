@@ -6,12 +6,11 @@ import {acquireDocumentAuthorStyleSheetOwner, Element as SemanticElement} from "
 import JsxCompilerSession from "@zavx0z/immersive-jsx-compiler-session"
 import {Raycaster, Space, TrueTypeFont, ViewPoint} from "@zavx0z/immersive-engine"
 import type {Renderer} from "@zavx0z/immersive-webgpu"
-import type {DocumentNativeInputHost} from "../src/native-input-host.ts"
-import {createDocumentSpaceRuntimeWithSeams} from "../src/space-runtime.ts"
-import {createDocumentPlaneRuntime} from "../src/plane-runtime.ts"
-import {createDocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import {createRootWithSeams} from "../create-root.ts"
-import {inspectRoot} from "../diagnostics.ts"
+import type {DocumentNativeInputHost} from "../document/src/native-input-host.ts"
+import {createDocumentSpaceRuntimeWithSeams} from "../document/src/space-runtime.ts"
+import {createDocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
+import {createDocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import {createRootWithSeams} from "./fixture/application-root.ts"
 import type {MeasurementControls} from "./layout-measurement.fixture.tsx"
 
 const workspace = resolve(import.meta.dir, "../..")
@@ -96,7 +95,7 @@ test.each([
   let runtime: Awaited<ReturnType<typeof createDocumentSpaceRuntimeWithSeams>> | null = null
   const template = MeasurementApp
   root.render({type: template, props: {controls, kind}})
-  const presentation = await inspectRoot(root).whenReady()
+  const presentation = await root.whenReady()
   const styleOwner = acquireDocumentAuthorStyleSheetOwner(presentation.document)
   try {
     expect(controls.initial).toBeNull()

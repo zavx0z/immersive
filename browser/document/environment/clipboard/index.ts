@@ -1,3 +1,16 @@
+/**
+Команды буфера обмена, наблюдаемое состояние меню и обработка native events
+для одного semantic Document существующего Browser Experience.
+
+@packageDocumentation
+*/
+import type {ImmersiveBrowserDocumentEnvironmentClipboard} from "./contract"
+export type {ImmersiveBrowserDocumentEnvironmentClipboard} from "./contract"
+
+type DocumentClipboardController = ImmersiveBrowserDocumentEnvironmentClipboard.Output
+type ClipboardMenuState = ReturnType<DocumentClipboardController["getSnapshot"]>
+type ClipboardResult = Awaited<ReturnType<DocumentClipboardController["copy"]>>
+
 import {
   ClipboardEvent,
   DataTransfer,
@@ -14,26 +27,6 @@ import {
   type Range,
   type Node,
 } from "@zavx0z/immersive-dom"
-
-export type ClipboardResult = Readonly<{
-  status: "copied" | "pasted" | "empty" | "cancelled" | "stale" | "unavailable" | "error"
-  message?: string
-}>
-
-export type ClipboardMenuState = Readonly<{
-  open: boolean
-  x: number
-  y: number
-  canCopy: boolean
-  canPaste: boolean
-  pending: boolean
-  error: string | null
-}>
-
-export type ClipboardAccess = Readonly<{
-  readText(): Promise<string>
-  writeText(text: string): Promise<void>
-}>
 
 type TextControl = HTMLInputElement | HTMLTextAreaElement
 type SelectionBoundary = Readonly<{anchorNode: Node | null; anchorOffset: number; focusNode: Node | null; focusOffset: number}>
@@ -52,34 +45,17 @@ type Target = Readonly<{
   additional: readonly SelectionBoundary[]
 }>
 
-export type DocumentClipboardController = Readonly<{
-  document: Document
-  getSnapshot(): ClipboardMenuState
-  subscribe(listener: () => void): () => void
-  configure(readSelectionText: () => string, synchronize: () => void, menuPoint?: (target: Element | null) => Readonly<{x: number; y: number}>): void
-  openContextMenu(target: Element | null, point?: Readonly<{x: number; y: number}>): boolean
-  close(): void
-  copy(): Promise<ClipboardResult>
-  paste(): Promise<ClipboardResult>
-  handleNative(event: globalThis.ClipboardEvent, target?: Element | null): boolean
-  dispose(): void
-}>
 const documentControllers = new WeakMap<Document, DocumentClipboardController>()
 
 /** Reads the existing Experience command owner; never creates another controller. */
-export function getDocumentClipboardController(document: Document): DocumentClipboardController | null {
+function getDocumentClipboardController(document: Document): DocumentClipboardController | null {
   return documentControllers.get(document) ?? null
 }
 
 /** One command owner for native clipboard events, keyboard and a caller-owned menu. */
-export function createDocumentClipboardController(
-  document: Document,
-  options: Readonly<{
-    access?: ClipboardAccess
-    readSelectionText?: () => string
-    requestFrame?: () => void
-    synchronizeInput?: () => void
-  }> = {},
+function createDocumentClipboardController(
+  document: ImmersiveBrowserDocumentEnvironmentClipboard.Input[0],
+  options: NonNullable<ImmersiveBrowserDocumentEnvironmentClipboard.Input[1]> = {},
 ): DocumentClipboardController {
   if (documentControllers.has(document)) throw new Error("Document already has a clipboard controller")
   const listeners = new Set<() => void>()
@@ -426,3 +402,6 @@ function canPasteInto(element: Element): boolean {
   if (isTextControl(element)) return !element.disabled && !element.readOnly
   return isEditable(element)
 }
+
+/** Создаёт controller; forDocument читает эту же регистрацию без создания. */
+export default Object.assign(createDocumentClipboardController, {forDocument: getDocumentClipboardController})

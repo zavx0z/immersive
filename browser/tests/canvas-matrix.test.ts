@@ -4,8 +4,8 @@ import {Space, TrueTypeFont, ViewPoint} from "@zavx0z/immersive-engine"
 import {createDocumentInteractionController, createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
 import {RendererWebGpuBackend, type Renderer} from "@zavx0z/immersive-webgpu"
 import RendererWebGpuScreenOverlay from "@zavx0z/immersive-renderer-screen-overlay"
-import type {DocumentNativeInputHost} from "../src/native-input-host.ts"
-import {createDocumentCanvasRuntimeWithSeams} from "../src/runtime.ts"
+import type {DocumentNativeInputHost} from "../document/src/native-input-host.ts"
+import {createDocumentCanvasRuntimeWithSeams} from "../document/src/runtime.ts"
 
 test("isolated Canvas runtime delegates matrix synchronization to the rendering boundary", async () => {
   const document = createDocument()

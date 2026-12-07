@@ -21,13 +21,16 @@ export function emitDomImports(prefix: string, publicRuntime: boolean, needsEnvi
   const spatial = ["SpaceElement", "ViewPointElement", "DisplayElement", "HUDElement"]
   const imports = [`import {${[...entries, ...(publicRuntime ? spatial.map(name => `${name} as ${prefix}${name}`) : [])].join(", ")}} from ${JSON.stringify(source)}`]
   if (!publicRuntime) for (const [name, subpath] of [["SpaceElement", "space"], ["ViewPointElement", "viewpoint"], ["DisplayElement", "display"], ["HUDElement", "hud"]]) imports.push(`import {${name} as ${prefix}${name}} from "@zavx0z/immersive-dom/${subpath}"`)
-  if (needsEnvironment) imports.push(`import {documentEnvironment as ${prefix}GetEnvironment} from ${JSON.stringify(publicRuntime ? "@zavx0z/immersive" : "@zavx0z/immersive-browser")}`)
+  if (needsEnvironment) imports.push(publicRuntime
+    ? `import {documentEnvironment as ${prefix}GetEnvironment} from "@zavx0z/immersive"`
+    : `import {default as ${prefix}BrowserEnvironment} from "@zavx0z/immersive-browser-document-environment"`)
+  const readEnvironment = publicRuntime ? `${prefix}GetEnvironment` : `${prefix}BrowserEnvironment.forDocument`
   return [...imports,
     `const ${prefix}SlotsKey = Symbol.for("@zavx0z/immersive-template/slot-contents")`,
     `const ${prefix}InstanceConstructor = Symbol()`,
     `const ${prefix}SameDeps = (a, b) => a !== undefined && b !== undefined && a.length === b.length && a.every((value, index) => Object.is(value, b[index]))`,
     `const ${prefix}ReadContext = (frame, context) => { for (; frame; frame = frame.parent) if (frame.context === context) return frame.value; return context.defaultValue }`,
-    ...(needsEnvironment ? [`const ${prefix}Environment = document => { const value = ${prefix}GetEnvironment(document); if (value === null) throw new Error("Browser hooks require a connected Document"); return value }`] : []),
+    ...(needsEnvironment ? [`const ${prefix}Environment = document => { const value = ${readEnvironment}(document); if (value === null) throw new Error("Browser hooks require a connected Document"); return value }`] : []),
     `const ${prefix}MergeContext = (parent, own) => own ? {context: own.context, value: own.value, parent: ${prefix}MergeContext(parent, own.parent)} : parent`,
     `const ${prefix}Component = (type, props, key = null, content) => ({type, props, key, content})`,
     `const ${prefix}CreateContext = defaultValue => Object.freeze({defaultValue})`,

@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
 import {createDocument, registerTextSourceRoot} from "@zavx0z/immersive-dom"
 import {createDocumentRenderer, readRenderedSelectionText} from "@zavx0z/immersive-renderer-html"
-import {createDocumentClipboardController} from "../clipboard.ts"
+import createDocumentClipboardController from "@zavx0z/immersive-browser-document-environment-clipboard"
 
 test("Browser copy и native copy используют точный source root через Renderer reader", async () => {
   const document = createDocument()

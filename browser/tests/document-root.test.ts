@@ -1,8 +1,41 @@
 import {nativeComponents} from "./native-components.ts"
 import {expect, test} from "bun:test"
 import type {TrueTypeFont} from "@zavx0z/immersive-engine"
-import {createDocumentRootWithSeams, inspectDocumentRoot} from "../document/index.ts"
+import createDocumentRoot, {type ImmersiveBrowserDocument} from "@zavx0z/immersive-browser-document"
+import createEnvironment from "@zavx0z/immersive-browser-document-environment"
+import createClipboard from "@zavx0z/immersive-browser-document-environment-clipboard"
+import {createDocumentRootWithSeams} from "../document/src/lifecycle.ts"
 import {createFakeRuntime, createFakeRuntimeState, presentFakeFrame} from "./experience.fixture.ts"
+
+test.each([false, true])("ошибка setup освобождает native owner при сопутствующей ошибке cleanup=%s", cleanupFails => {
+  const ownerDocument = {}
+  const canvas = () => ({ownerDocument, getContext() {return null},
+    getBoundingClientRect() {return {left: 0, top: 0, width: 800, height: 600}},
+  } as unknown as HTMLCanvasElement)
+  const first = canvas()
+  const samePage = canvas()
+  const failure = new Error("Ошибка наполнения Document")
+  let captured: ImmersiveBrowserDocument.Output["document"] | undefined
+  let caught: unknown
+  try {
+    createDocumentRoot(first, {}, {content(document) {
+      captured = document
+      document.querySelector("body")!.append("Незавершённое содержимое")
+      document.querySelector("head")!.append(document.createElement("link"))
+      if (cleanupFails) document.removeEventListener = () => {throw new Error("Ошибка удаления подписки")}
+      throw failure
+    }})
+  } catch (error) {caught = error}
+  expect(caught).toBe(failure)
+  expect(captured?.querySelector("body")?.childNodes).toHaveLength(0)
+  expect(captured?.querySelector("head")?.childNodes).toHaveLength(0)
+  expect(createEnvironment.forDocument(captured!)).toBeNull()
+  expect(createClipboard.forDocument(captured!)).toBeNull()
+  const retry = createDocumentRoot(first)
+  retry.unmount()
+  const next = createDocumentRoot(samePage)
+  next.unmount()
+})
 
 test("императивный DOM использует один runtime, ввод, проекции и очистку без ComponentRoot", async () => {
   const state = createFakeRuntimeState()
@@ -30,14 +63,14 @@ test("императивный DOM использует один runtime, вво
     space.append(viewpoint, hud)
     document.querySelector("body")!.append(space)
     root.render()
-    const presentation = await inspectDocumentRoot(root).whenReady()
+    const presentation = await root.whenReady()
     expect(presentation.document).toBe(document)
     expect(presentation.space).toBe(space)
     expect(presentation.viewPoint).toBe(viewpoint)
     expect(state.factoryCalls).toBe(1)
     button.textContent = "Второй"
     root.render()
-    await inspectDocumentRoot(root).whenReady()
+    await root.whenReady()
     expect(document.querySelector("button")).toBe(button)
     expect(button.textContent).toBe("Второй")
     expect(state.factoryCalls).toBe(1)
@@ -56,6 +89,7 @@ test("поставка императивного подключения не с
   const build = await Bun.build({
     entrypoints: [`${import.meta.dir}/../document/index.ts`],
     target: "browser",
+    conditions: ["source"],
     format: "esm",
     loader: {".wgsl": "text"},
     metafile: true,

@@ -3,10 +3,10 @@ import {afterEach, expect, test} from "bun:test"
 import {acquireDocumentAuthorStyleSheetOwner, createDocument, DragEvent, KeyboardEvent as SemanticKeyboardEvent, type DataTransfer, type HTMLElement} from "@zavx0z/immersive-dom"
 import {Object3D, Raycaster, Space, TrueTypeFont, Vector3, ViewPoint} from "@zavx0z/immersive-engine"
 import type {RenderComposition, Renderer, RenderOverlay} from "@zavx0z/immersive-webgpu"
-import {createDocumentOverlayRuntime} from "../src/overlay-runtime.ts"
-import {createDocumentPlaneRuntime} from "../src/plane-runtime.ts"
-import type {DocumentNativeInputHost} from "../src/native-input-host.ts"
-import {createDocumentSpaceRuntimeWithSeams, type DocumentSpaceRuntime, type CreateDocumentSpaceRuntimeOptions} from "../src/space-runtime.ts"
+import {createDocumentOverlayRuntime} from "../document/src/overlay-runtime.ts"
+import {createDocumentPlaneRuntime} from "../document/src/plane-runtime.ts"
+import type {DocumentNativeInputHost} from "../document/src/native-input-host.ts"
+import {createDocumentSpaceRuntimeWithSeams, type DocumentSpaceRuntime, type CreateDocumentSpaceRuntimeOptions} from "../document/src/space-runtime.ts"
 
 const runtimes: DocumentSpaceRuntime[] = []
 afterEach(() => {

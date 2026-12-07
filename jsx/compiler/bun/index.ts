@@ -85,7 +85,7 @@ export default function createJsxBunPlugin(
         const contents = options.sourceTransform ? await options.sourceTransform(path, source) : source
         if (typeof contents !== "string") throw new TypeError("sourceTransform must return a string")
         if (!/\.[cm]?[jt]sx$/.test(path) &&
-          !/from\s*["']@zavx0z\/immersive(?:-component(?:\/authoring)?|-browser\/authoring|\/XReact(?:\/browser)?)["']/.test(contents) &&
+          !/from\s*["']@zavx0z\/immersive(?:-component(?:\/authoring)?|\/XReact(?:\/browser)?)["']/.test(contents) &&
           !/\bfunction\s+use[A-Z0-9]/.test(contents)) return {contents, loader: sourceLoader(extname(path))}
         await refresh
         const result = await session.compileFile(path, contents === source ? undefined : contents)

@@ -4,7 +4,7 @@ import {createDocument, MouseEvent, readDocumentTextHighlights, type HTMLElement
 import {createDomRoot as createRoot} from "@zavx0z/immersive-dom"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
-import {createDocumentClipboardController} from "../../../browser/clipboard.ts"
+import createDocumentClipboardController from "@zavx0z/immersive-browser-document-environment-clipboard"
 
 const workspace = resolve(import.meta.dir, "../../..")
 Bun.plugin(createJsxBunPlugin({cwd: workspace, persistent: true, sourceRoots: [resolve(workspace, "ui")]}))
