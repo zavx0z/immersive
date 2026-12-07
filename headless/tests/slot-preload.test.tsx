@@ -71,7 +71,13 @@ describe("Headless preload со скомпилированными слотам�
       const source = join(directory, "invalid.tsx")
       await Bun.write(join(directory, "tsconfig.json"), JSON.stringify({extends: resolve(import.meta.dir, "../tsconfig.json"), files: ["invalid.tsx"], include: [], exclude: []}))
       await Bun.write(source, 'import {SlotPanel, SlotText} from "../fixtures/slot-panel.tsx"\nexport function Invalid() { return <SlotPanel><SlotText slot="missing" text="Неизвестный" /></SlotPanel> }')
-      await expect(compiler.compileFile(source)).rejects.toThrow("unknown slot")
+      const error: unknown = await compiler.compileFile(source).then(() => null, error => error)
+      expect(error, "Компиляция отклоняет неизвестный слот").toBeInstanceOf(Error)
+      expect(error, "Диагностика указывает неизвестный слот в проверяемом исходнике").toMatchObject({
+        name: "JsxCompileError",
+        sourcePath: source,
+        message: expect.stringContaining('unknown slot "missing"'),
+      })
     } finally {
       await compiler.close()
       await rm(directory, {recursive: true, force: true})
