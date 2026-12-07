@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import {Event} from "@zavx0z/immersive-dom"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import {EmptyFragment, FragmentCounter, SingleFragment, TextFragment} from "./fixtures/fragments.tsx"
 
 test("Headless показывает stateful фрагмент в существующем host без лишнего корня компонента", async () => {

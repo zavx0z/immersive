@@ -1,6 +1,6 @@
 /** Mermaid монтирует семантическую область диаграммы в Document хоста. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Mermaid from "@zavx0z/immersive-markdown-mermaid"
 
 describe.each([

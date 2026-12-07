@@ -1,6 +1,6 @@
 /** Пользовательское содержимое сохраняется в слоте при подключении параметра. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import type {HTMLInputElement} from "@zavx0z/immersive-dom"
 import ParameterLayout from "@zavx0z/immersive-nodes-parameter-shared-layout"
 import TextField from "@zavx0z/immersive-ui-component-field-text"

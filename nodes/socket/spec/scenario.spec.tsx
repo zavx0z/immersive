@@ -1,6 +1,6 @@
 /** Все виды сокетов используют один адресуемый семантический элемент. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Socket from "@zavx0z/immersive-nodes-socket"
 import kinds from "@zavx0z/immersive-nodes-model-socket-kinds"
 

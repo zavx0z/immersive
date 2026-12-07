@@ -1,6 +1,6 @@
 /** Виджеты составляют одну панель в Document принимающего приложения. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Panel from "@zavx0z/immersive-ui-component-surface-panel"
 import {Editor, Inspector, Settings, Terminal, Tree, WidgetHeader} from "@zavx0z/immersive-ui-component-widget"
 

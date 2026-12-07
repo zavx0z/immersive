@@ -1,7 +1,7 @@
 import Typography from "@zavx0z/immersive-ui-component-typography"
 /** SurfaceOwner показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import SurfaceOwner from "@zavx0z/immersive-ui-component-surface-chrome-owner"
 
 describe.each([{name: "Основное представление", props: {label: "Поверхность"}}])("$name", async ({props}) => {

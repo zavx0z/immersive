@@ -1,5 +1,5 @@
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import TypeDoc, {type ImmersiveTypedocView as Contract} from "@zavx0z/immersive-typedoc-view"
 
 /** Минимальный готовый справочник с TypeScript-исходником и описанием Markdown. */

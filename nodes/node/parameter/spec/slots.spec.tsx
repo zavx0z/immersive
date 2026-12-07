@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import {InputEvent, MouseEvent, type HTMLInputElement} from "@zavx0z/immersive-dom"
 import AuthoredParameterNode from "./slots.fixture"
 

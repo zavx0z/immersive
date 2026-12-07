@@ -1,6 +1,6 @@
 /** CollectionField показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import CollectionField from "@zavx0z/immersive-ui-component-field-collection"
 
 describe.each([{name: "Основное представление", props: {items: [{id: "a", label: "Первый"}], selectedId: "a"}}])("$name", async ({props}) => {

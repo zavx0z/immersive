@@ -1,4 +1,10 @@
 /// <reference path="./assets.d.ts" />
+/**
+Подключает один нативный Document и WebGPU Canvas для отрисовки компонентов
+в Bun. Host сохраняет живые элементы и снимает их кадры до освобождения.
+
+@packageDocumentation
+*/
 import {createGPUInstance, globalConstructors} from "bun-webgpu"
 import {createDocument, createDomRoot, isDOMComponentConstructor, HTMLImageElement, type DOMConstruction, type Element, Node} from "@zavx0z/immersive-dom"
 import {createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
@@ -12,12 +18,10 @@ import {installExternalImageCopy} from "./external-image.ts"
 import {registerHeadlessCompiler, repositoryRoot} from "./compiler.ts"
 import defaultFontSource from "@zavx0z/immersive-engine/fonts/inter-regular.ttf" with {type: "file"}
 import defaultStyleSheetSource from "@zavx0z/immersive-ui-component/theme/theme.css" with {type: "file"}
-import type {HeadlessOptions} from "./contract/input.ts"
-import type {Headless} from "./contract/output.ts"
+import type {ImmersiveHeadless as Contract} from "./contract"
 import waitForTexture from "./wait-for-texture.ts"
 
-export type {HeadlessOptions} from "./contract/input.ts"
-export type {Headless} from "./contract/output.ts"
+export type {ImmersiveHeadless} from "./contract"
 
 let gpuOperations: Promise<unknown> = Promise.resolve()
 function exclusive<Result>(operation: () => Promise<Result>): Promise<Result> {
@@ -53,7 +57,7 @@ await Bun.write("typography.png", await headless.screenshot(element))
 await headless.dispose()
 ```
 */
-export function createHeadless(options: HeadlessOptions = {}): Headless {
+export default function createHeadless(options: Contract.Input = {}): Contract.Output {
   registerHeadlessCompiler(options.projectRoot ?? repositoryRoot(process.cwd()))
   const width = options.width ?? 1024
   const height = options.height ?? 768

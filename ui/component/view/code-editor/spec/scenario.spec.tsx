@@ -1,6 +1,6 @@
 /** Публичный редактор применяет один протокол меток к отладке и диагностике. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import {MouseEvent} from "@zavx0z/immersive-dom"
 import CodeEditor from "@zavx0z/immersive-ui-component-view-code-editor"
 

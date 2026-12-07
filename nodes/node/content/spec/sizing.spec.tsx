@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import ContentNode from "@zavx0z/immersive-nodes-node-content"
 
 test("CSS ширина ContentNode определяет квадрат без внешнего плана", async () => {

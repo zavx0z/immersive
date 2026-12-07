@@ -1,6 +1,6 @@
 /** Готовые поля и пользовательская композиция разделяют адрес, сокеты и состояние подключения. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import ParameterNode from "@zavx0z/immersive-nodes-node-parameter"
 import Socket from "@zavx0z/immersive-nodes-socket"
 import TextField from "@zavx0z/immersive-ui-component-field-text"

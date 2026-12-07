@@ -1,7 +1,7 @@
 import runIcon from "@zavx0z/immersive-ui-theme-icon-run"
 /** IconButton показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import IconButton from "@zavx0z/immersive-ui-component-button-icon"
 
 describe.each([{name: "Основное представление", props: {label: "Действие", iconSrc: runIcon}}])("$name", async ({props}) => {

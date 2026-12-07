@@ -1,6 +1,6 @@
 /** CheckboxField показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import CheckboxField from "@zavx0z/immersive-ui-component-field-checkbox"
 
 describe.each([{name: "Основное представление", props: {checked: true, label: "Параметр"}}])("$name", async ({props}) => {

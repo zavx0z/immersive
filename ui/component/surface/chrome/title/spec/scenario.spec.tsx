@@ -1,6 +1,6 @@
 /** SurfaceTitle показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import SurfaceTitle from "@zavx0z/immersive-ui-component-surface-chrome-title"
 
 describe.each([{name: "Основное представление", props: {text: "Название"}}])("$name", async ({props}) => {

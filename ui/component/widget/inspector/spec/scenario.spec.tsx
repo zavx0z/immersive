@@ -2,7 +2,7 @@ import Typography from "@zavx0z/immersive-ui-component-typography"
 import runIcon from "@zavx0z/immersive-ui-theme-icon-run"
 /** Inspector показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Inspector from "@zavx0z/immersive-ui-component-widget-inspector"
 
 describe.each([

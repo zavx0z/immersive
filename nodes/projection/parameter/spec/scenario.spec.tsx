@@ -1,6 +1,6 @@
 /** Проекция использует настоящий внешний Store и сохраняет Element при обновлении значения. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import type {HTMLInputElement} from "@zavx0z/immersive-dom"
 import ParameterProjection from "@zavx0z/immersive-nodes-projection-parameter"
 import ParameterStore from "@zavx0z/immersive-nodes-model-parameter-store"

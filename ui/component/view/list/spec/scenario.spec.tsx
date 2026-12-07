@@ -1,6 +1,6 @@
 /** List показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import List from "@zavx0z/immersive-ui-component-view-list"
 
 describe.each([{name: "Основное представление", props: {items: [{key: "a", label: "Первый"}]}}])("$name", async ({props}) => {

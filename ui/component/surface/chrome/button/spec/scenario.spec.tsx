@@ -1,6 +1,6 @@
 /** SurfaceButton показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import SurfaceButton from "@zavx0z/immersive-ui-component-surface-chrome-button"
 
 describe.each([{name: "Основное представление", props: {label: "Действие"}}])("$name", async ({props}) => {

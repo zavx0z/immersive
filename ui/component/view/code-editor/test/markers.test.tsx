@@ -1,6 +1,6 @@
 /** Независимые метки и номер строки применимы к отладчику и диагностике. */
 import {describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import {MouseEvent} from "@zavx0z/immersive-dom"
 import CodeEditor, {type ImmersiveUiComponentViewCodeEditor} from "@zavx0z/immersive-ui-component-view-code-editor"
 

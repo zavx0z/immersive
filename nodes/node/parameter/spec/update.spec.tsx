@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import ParameterNode from "@zavx0z/immersive-nodes-node-parameter"
 import {parameters, sockets} from "../../spec/fixture/parameters"
 

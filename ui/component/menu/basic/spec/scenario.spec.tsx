@@ -1,6 +1,6 @@
 /** Menu показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Menu from "@zavx0z/immersive-ui-component-menu-basic"
 
 describe.each([{name: "Основное представление", props: {open: true, x: 0, y: 0, items: [{key: "a", label: "Действие", onSelect() {}}], onClose() {}}}])("$name", async ({props}) => {

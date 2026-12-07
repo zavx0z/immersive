@@ -1,6 +1,6 @@
 /** Table показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Table from "@zavx0z/immersive-ui-component-view-table"
 
 describe.each([{name: "Основное представление", props: {columns: [{key: "name", label: "Название"}], rows: [{key: "a", cells: {name: "Первый"}}]}}])("$name", async ({props}) => {

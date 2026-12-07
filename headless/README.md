@@ -27,7 +27,7 @@ Preload регистрирует JSX compiler от Git-корня текущег
 
 ```tsx
 import {afterAll, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Typography from "@zavx0z/immersive-ui-component-typography"
 
 const headless = createHeadless({width: 320, height: 180})
@@ -53,7 +53,8 @@ Headless не владеет отдельным JSX runtime. Штатный pers
 в пределах тестового процесса. Production-модули используют её общий кэш и
 последовательную обработку; новый запуск Bun получает собственную сессию.
 Для программной передачи компонента и props отдельно используется
-[`renderComponent`](contract/output.ts). Сценарии компонентов следуют
+[`renderComponent`](contract/index.ts). Параметры фабрики и пять операций host
+описаны в `ImmersiveHeadless.Input` и `ImmersiveHeadless.Output`. Сценарии компонентов следуют
 [правилу render](../../storybook/specs/scenarios/spec/scenario.spec.ts).
 
 Один host сохраняет Document, DOM root, Canvas, Renderer, Space

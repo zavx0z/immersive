@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {createHeadless} from "../../headless/index.ts"
+import createHeadless from "../../headless/index.ts"
 
 const probes = [
   [48, 3, [255, 0, 0]], [92, 40, [0, 255, 0]],

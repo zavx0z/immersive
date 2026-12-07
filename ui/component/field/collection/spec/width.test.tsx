@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import CollectionField from "@zavx0z/immersive-ui-component-field-collection"
 
 test("содержимое помещается в заданную ширину независимо от подписи", async () => {

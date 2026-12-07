@@ -1,6 +1,6 @@
 /** Typography показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Typography from "@zavx0z/immersive-ui-component-typography"
 
 describe.each([{name: "Основное представление", props: {text: "Заголовок"}}])("$name", async ({props}) => {

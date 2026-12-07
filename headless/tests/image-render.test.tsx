@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {createHeadless} from "../index.ts"
+import createHeadless from "../index.ts"
 import {ImageBox} from "../fixtures/elements.tsx"
 
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="4"><rect width="4" height="4" fill="red"/><rect x="4" width="4" height="4" fill="blue"/></svg>'

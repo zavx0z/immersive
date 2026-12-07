@@ -1,6 +1,6 @@
 /** Представление сохраняет семантику заголовка и общий адресный разбор Markdown. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import Markdown from "@zavx0z/immersive-markdown-view"
 
 describe.each([

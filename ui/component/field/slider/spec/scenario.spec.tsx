@@ -1,6 +1,6 @@
 /** SliderField показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import SliderField from "@zavx0z/immersive-ui-component-field-slider"
 
 describe.each([{name: "Основное представление", props: {value: 5, min: 0, max: 10, label: "Параметр"}}])("$name", async ({props}) => {

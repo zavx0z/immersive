@@ -1,5 +1,6 @@
 import {imageFromRgba} from "./image.ts"
 import {globalConstructors} from "bun-webgpu"
+import type {ImmersiveHeadless} from "./contract"
 
 const {GPUBufferUsage, GPUTextureUsage, GPUMapMode} = globalConstructors
 
@@ -7,7 +8,7 @@ const {GPUBufferUsage, GPUTextureUsage, GPUMapMode} = globalConstructors
 export type NativeCanvasClip = Readonly<{x: number, y: number, width: number, height: number}>
 
 /** RGBA8 и PNG одного и того же кадра после чтения GPU-текстуры. */
-export type CapturedFrame = Readonly<{width: number, height: number, rgba: Uint8Array, png: Buffer}>
+export type CapturedFrame = Awaited<ReturnType<ImmersiveHeadless.Output["capture"]>>
 
 /**
 Оконная поверхность для нативного spec: поддерживает только `getContext("webgpu")`.

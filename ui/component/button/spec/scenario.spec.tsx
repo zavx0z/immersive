@@ -1,6 +1,6 @@
 /** Общий протокол кнопок сохраняется при разных способах выполнения действия. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import type {ImmersiveUiComponentButton} from "@zavx0z/immersive-ui-component-button"
 import ButtonExamples from "./fixture"
 

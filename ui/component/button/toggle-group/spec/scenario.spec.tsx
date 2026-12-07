@@ -1,6 +1,6 @@
 /** ToggleButtonGroup показывает публичное использование своего владельца. */
 import {afterAll, describe, expect, test} from "bun:test"
-import {createHeadless} from "@zavx0z/immersive-headless"
+import createHeadless from "@zavx0z/immersive-headless"
 import ToggleButtonGroup from "@zavx0z/immersive-ui-component-button-toggle-group"
 
 describe.each([{name: "Основное представление", props: {value: "a", options: [{key: "a", value: "a", label: "Первый"}]}}])("$name", async ({props}) => {

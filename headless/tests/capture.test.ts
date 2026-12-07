@@ -1,7 +1,7 @@
 import {afterAll, expect, test} from "bun:test"
 import {mkdir} from "node:fs/promises"
 import {resolve} from "node:path"
-import {createHeadless} from "../index.ts"
+import createHeadless from "../index.ts"
 import {imageFromRgba} from "../image.ts"
 
 const headless = createHeadless({width: 320, height: 180, styleSheetSources: []})
