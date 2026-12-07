@@ -25,9 +25,14 @@
   "dependencies": {
     "@zavx0z/immersive-jsx-runtime": "workspace:*",
     "@zavx0z/immersive-jsx-development": "workspace:*",
-    "@zavx0z/immersive-jsx-slot": "workspace:*",
     "@zavx0z/immersive-jsx-event": "workspace:*",
-    "@zavx0z/immersive-jsx-compiler": "workspace:*"
+    "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-error": "workspace:*",
+    "@zavx0z/immersive-jsx-slot-plan": "workspace:*",
+    "@zavx0z/immersive-jsx-slot-child": "workspace:*",
+    "@zavx0z/immersive-jsx-slot-authoring": "workspace:*",
+    "@zavx0z/immersive-jsx-slot-contract": "workspace:*"
   },
   "scripts": {
     "typecheck": "tsc --project tsconfig.json --pretty false",
@@ -36,9 +41,6 @@
   },
   "devDependencies": {
     "@zavx0z/immersive-jsx-runtime-create": "workspace:*",
-    "@zavx0z/immersive-jsx-runtime-fragment": "workspace:*",
-    "@zavx0z/immersive-jsx-slot-plan": "workspace:*",
-    "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
-    "@zavx0z/immersive-jsx-compiler-bun": "workspace:*"
+    "@zavx0z/immersive-jsx-runtime-fragment": "workspace:*"
   }
 }

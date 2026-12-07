@@ -1,14 +1,8 @@
 /**
-Домен компиляции JSX: сессия преобразования, подключение Bun и диагностика.
-Серверный API назначает имена компонентам и раскрывает их контракты.
+Область компиляции JSX: сессия преобразования, подключение Bun и диагностика.
+Каждый вложенный владелец предоставляет собственный публичный вход.
+Серверный вход JSX обращается к этим реализациям напрямую.
 
 @packageDocumentation
 */
-export {default as JsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
-export type {ImmersiveJsxCompilerSession} from "@zavx0z/immersive-jsx-compiler-session"
-export {default as createJsxBunPlugin} from "@zavx0z/immersive-jsx-compiler-bun"
-export type {ImmersiveJsxCompilerBun} from "@zavx0z/immersive-jsx-compiler-bun"
-export {default as JsxCompileError} from "@zavx0z/immersive-jsx-compiler-error"
-export type {ImmersiveJsxCompilerError} from "@zavx0z/immersive-jsx-compiler-error"
-
-export type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
+export {}
