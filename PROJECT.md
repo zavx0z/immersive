@@ -276,7 +276,6 @@ Nodes.
 | `jsx/compiler/session` | `@zavx0z/immersive-jsx-compiler-session` | Контракт авторского JSX и семантическая компиляция TSX/hooks в самостоятельные DOM-компоненты |
 | `jsx/compiler/bun` | `@zavx0z/immersive-jsx-compiler-bun` | Штатная интеграция JSX compiler со сборкой Bun |
 | `component` | `@zavx0z/immersive-component` | Авторские контракты hooks, состояния, контекста и композиции |
-| `renderer` | `@zavx0z/immersive-renderer` | Семейство рендереров документов |
 | `renderer/html` | `@zavx0z/immersive-renderer-html` | CSS, размеры, раскладка, прокрутка, список рисования и определение попаданий без GPU |
 | `renderer/document-plane` | `@zavx0z/immersive-renderer-document-plane` | Логическая область документа в мировых координатах |
 | `renderer/screen-overlay` | `@zavx0z/immersive-renderer-screen-overlay` | Экранная проекция корня HUD относительно общего ViewPoint |

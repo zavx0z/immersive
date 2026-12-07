@@ -1132,10 +1132,6 @@
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
       },
     },
-    "renderer": {
-      "name": "@zavx0z/immersive-renderer",
-      "version": "0.0.0",
-    },
     "renderer/document-plane": {
       "name": "@zavx0z/immersive-renderer-document-plane",
       "version": "0.0.0",
@@ -3545,8 +3541,6 @@
     "@zavx0z/immersive-nodes-socket": ["@zavx0z/immersive-nodes-socket@workspace:nodes/socket"],
 
     "@zavx0z/immersive-nodes-tree": ["@zavx0z/immersive-nodes-tree@workspace:nodes/tree"],
-
-    "@zavx0z/immersive-renderer": ["@zavx0z/immersive-renderer@workspace:renderer"],
 
     "@zavx0z/immersive-renderer-document-plane": ["@zavx0z/immersive-renderer-document-plane@workspace:renderer/document-plane"],
 
