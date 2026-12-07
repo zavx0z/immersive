@@ -57,7 +57,7 @@ Compound размещает соседей в компактных строка�
 и перебора вариантов по форме viewport.
 
 ```ts
-import {layoutCompound} from "@zavx0z/immersive-nodes-layout/compound"
+import layoutCompound from "@zavx0z/immersive-nodes-layout-algorithm-compound"
 import {createRectangleIndex} from "@zavx0z/immersive-nodes-layout/rectangle-index"
 
 const result = layoutCompound({

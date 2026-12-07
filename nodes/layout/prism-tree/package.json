@@ -15,7 +15,8 @@
     }
   },
   "dependencies": {
-    "@zavx0z/immersive-nodes-layout": "workspace:*"
+    "@zavx0z/immersive-nodes-layout-algorithm-compound": "workspace:*",
+    "@zavx0z/immersive-nodes-layout-algorithm-compound-error": "workspace:*"
   },
   "scripts": {
     "typecheck": "tsc --project tsconfig.json --pretty false",

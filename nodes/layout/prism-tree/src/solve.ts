@@ -1,7 +1,8 @@
 import type {ImmersiveNodesLayoutPrismTree as Contract} from "../contract/index.ts"
 import type {Rectangle} from "../contract/rectangle.ts"
 import {finite, PrismTreeLayoutError} from "./error.ts"
-import {layoutCompound, CompoundLayoutError} from "@zavx0z/immersive-nodes-layout/compound"
+import layoutCompound from "@zavx0z/immersive-nodes-layout-algorithm-compound"
+import CompoundLayoutError from "@zavx0z/immersive-nodes-layout-algorithm-compound-error"
 
 interface Node {
   readonly index: number

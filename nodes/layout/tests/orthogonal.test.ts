@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import {routeOrthogonal, type OrthogonalRoutingInput} from "@zavx0z/immersive-nodes-layout/orthogonal"
-import {layoutCompound} from "@zavx0z/immersive-nodes-layout/compound"
+import layoutCompound from "@zavx0z/immersive-nodes-layout-algorithm-compound"
 
 test("пустой вход и отсутствие связей сохраняют bounds размещённых карточек", () => {
   expect(routeOrthogonal({nodes: [], edges: []})).toEqual({edges: [], failures: [], bounds: {x: 0, y: 0, width: 0, height: 0}, fallbackAttempts: 0, gridPoints: 0, searchSteps: 0})

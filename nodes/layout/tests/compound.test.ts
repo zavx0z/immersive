@@ -1,9 +1,8 @@
 import {expect, test} from "bun:test"
-import {
-  CompoundLayoutError,
-  layoutCompound,
-  type CompoundLayoutInput,
-} from "@zavx0z/immersive-nodes-layout/compound"
+import layoutCompound, {type ImmersiveNodesLayoutAlgorithmCompound} from "@zavx0z/immersive-nodes-layout-algorithm-compound"
+import CompoundLayoutError from "@zavx0z/immersive-nodes-layout-algorithm-compound-error"
+
+type CompoundLayoutInput = ImmersiveNodesLayoutAlgorithmCompound.Input
 
 test("пустой набор и одиночная измеренная карточка имеют точные bounds", () => {
   expect(layoutCompound({nodes: [], options: {outerPadding: 20}})).toEqual({
