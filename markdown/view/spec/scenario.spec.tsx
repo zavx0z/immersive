@@ -9,7 +9,12 @@ describe.each([
 ])("$name", async ({props, href}) => {
   const headless = createHeadless({width: 520, height: 260})
   afterAll(() => headless.dispose())
-  const element = await headless.render(<Markdown {...props} />)
+  const element = await headless.render(
+    <Markdown
+      source={props.source}
+      baseUrl={props.baseUrl}
+    />,
+  )
   test("Документ и ссылка", () => {
     expect(element.localName, "Весь Markdown размещается в одном article").toBe("article")
     expect(element.querySelector("h1")?.textContent, "Заголовок сохраняет уровень и содержание").toBe("Документ")
