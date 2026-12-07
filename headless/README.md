@@ -6,7 +6,8 @@
 `@zavx0z/immersive-headless` монтирует компоненты пакетов проекта через настоящий
 JSX compiler, готовые DOM constructors, HTML Renderer и нативный WebGPU/Dawn.
 `render` возвращает живой элемент для чтения и снимка, `screenshot` — PNG
-по его актуальному border-box без внешних полей. По умолчанию `screenshot`
+по его актуальному border-box без внешних полей. Округлённая область должна иметь
+положительные размеры и лежать внутри Canvas. По умолчанию `screenshot`
 возвращает `Buffer`; второй аргумент `"image"` возвращает `Bun.Image` того же снимка.
 
 PNG кодирует нативный `Bun.Image`. Его API не принимает сырые RGBA-пиксели,
