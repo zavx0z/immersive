@@ -30,6 +30,7 @@
         "@zavx0z/immersive-nodes-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-socket": "workspace:*",
         "@zavx0z/immersive-nodes-tree": "workspace:*",
+        "@zavx0z/immersive-renderer-display-plane": "workspace:*",
         "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
         "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
@@ -91,6 +92,7 @@
         "@zavx0z/immersive-browser-document-environment": "workspace:*",
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-renderer-display-plane": "workspace:*",
         "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
         "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
@@ -149,6 +151,7 @@
       "devDependencies": {
         "@zavx0z/immersive-jsx": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-renderer-display-plane": "workspace:*",
       },
       "peerDependencies": {
         "typescript": "7.0.2",
@@ -170,6 +173,9 @@
       "version": "0.0.0",
       "dependencies": {
         "bun-webgpu": "^0.1.7",
+      },
+      "devDependencies": {
+        "@zavx0z/immersive-renderer-display-plane": "workspace:*",
       },
       "peerDependencies": {
         "@zavx0z/immersive-component": "workspace:*",
@@ -201,27 +207,20 @@
       "name": "@zavx0z/immersive-jsx",
       "version": "0.0.0",
       "dependencies": {
-        "@zavx0z/immersive-jsx-compiler": "workspace:*",
-        "@zavx0z/immersive-jsx-development": "workspace:*",
-        "@zavx0z/immersive-jsx-event": "workspace:*",
-        "@zavx0z/immersive-jsx-runtime": "workspace:*",
-        "@zavx0z/immersive-jsx-slot": "workspace:*",
-      },
-      "devDependencies": {
-        "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
-        "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
-        "@zavx0z/immersive-jsx-runtime-create": "workspace:*",
-        "@zavx0z/immersive-jsx-runtime-fragment": "workspace:*",
-        "@zavx0z/immersive-jsx-slot-plan": "workspace:*",
-      },
-    },
-    "jsx/compiler": {
-      "name": "@zavx0z/immersive-jsx-compiler",
-      "version": "0.0.0",
-      "dependencies": {
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-error": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+        "@zavx0z/immersive-jsx-development": "workspace:*",
+        "@zavx0z/immersive-jsx-event": "workspace:*",
+        "@zavx0z/immersive-jsx-runtime": "workspace:*",
+        "@zavx0z/immersive-jsx-slot-authoring": "workspace:*",
+        "@zavx0z/immersive-jsx-slot-child": "workspace:*",
+        "@zavx0z/immersive-jsx-slot-contract": "workspace:*",
+        "@zavx0z/immersive-jsx-slot-plan": "workspace:*",
+      },
+      "devDependencies": {
+        "@zavx0z/immersive-jsx-runtime-create": "workspace:*",
+        "@zavx0z/immersive-jsx-runtime-fragment": "workspace:*",
       },
     },
     "jsx/compiler/authoring": {
@@ -334,16 +333,6 @@
     "jsx/runtime/fragment": {
       "name": "@zavx0z/immersive-jsx-runtime-fragment",
       "version": "0.0.0",
-    },
-    "jsx/slot": {
-      "name": "@zavx0z/immersive-jsx-slot",
-      "version": "0.0.0",
-      "dependencies": {
-        "@zavx0z/immersive-jsx-slot-authoring": "workspace:*",
-        "@zavx0z/immersive-jsx-slot-child": "workspace:*",
-        "@zavx0z/immersive-jsx-slot-contract": "workspace:*",
-        "@zavx0z/immersive-jsx-slot-plan": "workspace:*",
-      },
     },
     "jsx/slot/authoring": {
       "name": "@zavx0z/immersive-jsx-slot-authoring",
@@ -608,12 +597,29 @@
         "@dagrejs/dagre": "^3.1.1",
         "d3-dag": "^0.9.1",
       },
+      "devDependencies": {
+        "@zavx0z/immersive-nodes-layout-algorithm-compound": "workspace:*",
+        "@zavx0z/immersive-nodes-layout-algorithm-compound-error": "workspace:*",
+      },
+    },
+    "nodes/layout/algorithm/compound": {
+      "name": "@zavx0z/immersive-nodes-layout-algorithm-compound",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-layout": "workspace:*",
+        "@zavx0z/immersive-nodes-layout-algorithm-compound-error": "workspace:*",
+      },
+    },
+    "nodes/layout/algorithm/compound/error": {
+      "name": "@zavx0z/immersive-nodes-layout-algorithm-compound-error",
+      "version": "0.0.0",
     },
     "nodes/layout/prism-tree": {
       "name": "@zavx0z/immersive-nodes-layout-prism-tree",
       "version": "0.0.0",
       "dependencies": {
-        "@zavx0z/immersive-nodes-layout": "workspace:*",
+        "@zavx0z/immersive-nodes-layout-algorithm-compound": "workspace:*",
+        "@zavx0z/immersive-nodes-layout-algorithm-compound-error": "workspace:*",
       },
     },
     "nodes/model/parameter/store": {
@@ -1130,6 +1136,15 @@
         "@zavx0z/immersive-tech-json-pointer-token": "workspace:*",
         "@zavx0z/immersive-tech-json-value-equal": "workspace:*",
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
+      },
+    },
+    "renderer/display-plane": {
+      "name": "@zavx0z/immersive-renderer-display-plane",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-renderer-document-plane": "workspace:*",
+        "@zavx0z/immersive-renderer-html": "workspace:*",
       },
     },
     "renderer/document-plane": {
@@ -3219,23 +3234,25 @@
     "webgpu": {
       "name": "@zavx0z/immersive-webgpu",
       "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-renderer-display-plane": "workspace:*",
+      },
       "devDependencies": {
         "@webgpu/types": "^0.1.72",
         "@zavx0z/immersive-component": "workspace:*",
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
         "@zavx0z/immersive-template": "workspace:*",
         "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
       },
       "peerDependencies": {
         "@zavx0z/immersive-engine": "workspace:*",
-        "@zavx0z/immersive-renderer-document-plane": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
       },
       "optionalPeers": [
         "@zavx0z/immersive-engine",
-        "@zavx0z/immersive-renderer-document-plane",
         "@zavx0z/immersive-renderer-html",
       ],
     },
@@ -3402,8 +3419,6 @@
 
     "@zavx0z/immersive-jsx": ["@zavx0z/immersive-jsx@workspace:jsx"],
 
-    "@zavx0z/immersive-jsx-compiler": ["@zavx0z/immersive-jsx-compiler@workspace:jsx/compiler"],
-
     "@zavx0z/immersive-jsx-compiler-authoring": ["@zavx0z/immersive-jsx-compiler-authoring@workspace:jsx/compiler/authoring"],
 
     "@zavx0z/immersive-jsx-compiler-authoring-return": ["@zavx0z/immersive-jsx-compiler-authoring-return@workspace:jsx/compiler/authoring/return"],
@@ -3427,8 +3442,6 @@
     "@zavx0z/immersive-jsx-runtime-create": ["@zavx0z/immersive-jsx-runtime-create@workspace:jsx/runtime/create"],
 
     "@zavx0z/immersive-jsx-runtime-fragment": ["@zavx0z/immersive-jsx-runtime-fragment@workspace:jsx/runtime/fragment"],
-
-    "@zavx0z/immersive-jsx-slot": ["@zavx0z/immersive-jsx-slot@workspace:jsx/slot"],
 
     "@zavx0z/immersive-jsx-slot-authoring": ["@zavx0z/immersive-jsx-slot-authoring@workspace:jsx/slot/authoring"],
 
@@ -3467,6 +3480,10 @@
     "@zavx0z/immersive-nodes-geometry-parameter": ["@zavx0z/immersive-nodes-geometry-parameter@workspace:nodes/geometry/parameter"],
 
     "@zavx0z/immersive-nodes-layout": ["@zavx0z/immersive-nodes-layout@workspace:nodes/layout"],
+
+    "@zavx0z/immersive-nodes-layout-algorithm-compound": ["@zavx0z/immersive-nodes-layout-algorithm-compound@workspace:nodes/layout/algorithm/compound"],
+
+    "@zavx0z/immersive-nodes-layout-algorithm-compound-error": ["@zavx0z/immersive-nodes-layout-algorithm-compound-error@workspace:nodes/layout/algorithm/compound/error"],
 
     "@zavx0z/immersive-nodes-layout-prism-tree": ["@zavx0z/immersive-nodes-layout-prism-tree@workspace:nodes/layout/prism-tree"],
 
@@ -3541,6 +3558,8 @@
     "@zavx0z/immersive-nodes-socket": ["@zavx0z/immersive-nodes-socket@workspace:nodes/socket"],
 
     "@zavx0z/immersive-nodes-tree": ["@zavx0z/immersive-nodes-tree@workspace:nodes/tree"],
+
+    "@zavx0z/immersive-renderer-display-plane": ["@zavx0z/immersive-renderer-display-plane@workspace:renderer/display-plane"],
 
     "@zavx0z/immersive-renderer-document-plane": ["@zavx0z/immersive-renderer-document-plane@workspace:renderer/document-plane"],
 

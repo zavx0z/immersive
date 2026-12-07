@@ -13,6 +13,7 @@ const basePackages = Object.freeze([
   ["component", "@zavx0z/immersive-component", "Авторские JSX hooks и композиция, компилируемые в конкретные DOM компоненты"],
   ["renderer/html", "@zavx0z/immersive-renderer-html", "CSS, размеры, раскладка, прокрутка, список рисования и проверка попаданий без GPU"],
   ["renderer/document-plane", "@zavx0z/immersive-renderer-document-plane", "Мировая плоскость логической области документа"],
+  ["renderer/display-plane", "@zavx0z/immersive-renderer-display-plane", "Пространственная плоскость дисплея с ленивой растровой поверхностью"],
   ["renderer/screen-overlay", "@zavx0z/immersive-renderer-screen-overlay", "Экранная проекция корня HUD относительно общего ViewPoint"],
   ["markdown/view", "@zavx0z/immersive-markdown-view", "Показывает Markdown и его вложения в одном документе через готовые компоненты"],
   ["markdown/parser", "@zavx0z/immersive-markdown-parser", "Нормализует CommonMark и допустимую HTML-проекцию в неизменяемую модель документа"],
@@ -33,6 +34,9 @@ const basePackages = Object.freeze([
   ["nodes", "@zavx0z/immersive-nodes", "Общее представление GraphView, GraphEditor, Frame и Link"],
   ["nodes/tree", "@zavx0z/immersive-nodes-tree", "Живая модель NodeTree, хранилища параметров, снимки и сохранение"],
   ["nodes/layout", "@zavx0z/immersive-nodes-layout", "Алгоритмы расположения нод и Worker"],
+  ["nodes/layout/prism-tree", "@zavx0z/immersive-nodes-layout-prism-tree", "Послойная 3D-раскладка измеренных дисплеев и непересекающихся прямоугольных ветвей"],
+  ["nodes/layout/algorithm/compound", "@zavx0z/immersive-nodes-layout-algorithm-compound", "Числовая упаковка измеренных карточек и вложенных контейнеров"],
+  ["nodes/layout/algorithm/compound/error", "@zavx0z/immersive-nodes-layout-algorithm-compound-error", "Причина отказа упаковки карточек с исходным свидетельством"],
   ["nodes/parameter", "@zavx0z/immersive-nodes-parameter", "Самостоятельные параметры с общим адресом, подписью, сокетами и внешним состоянием"],
   ["nodes/socket", "@zavx0z/immersive-nodes-socket", "Адресуемый визуальный сокет с внешним состоянием и обработчиком активации"],
   ["nodes/node", "@zavx0z/immersive-nodes-node", "Представления нод с общим протоколом адреса, выбора, видимости и активации"],
@@ -44,10 +48,8 @@ const basePackages = Object.freeze([
   ["jsx/runtime/create", "@zavx0z/immersive-jsx-runtime-create", "Типовой automatic JSX protocol и диагностика пропущенной компиляции"],
   ["jsx/development", "@zavx0z/immersive-jsx-development", "Отладочный automatic JSX protocol"],
   ["jsx/development/create", "@zavx0z/immersive-jsx-development-create", "Development protocol JSX с общей Fragment identity"],
-  ["jsx/slot", "@zavx0z/immersive-jsx-slot", "Авторство, контракты и распределение содержимого JSX-слотов"],
   ["jsx/slot/plan", "@zavx0z/immersive-jsx-slot-plan", "Распределение JSX содержимого по точкам вставки"],
   ["jsx/event", "@zavx0z/immersive-jsx-event", "Соответствие JSX event props и нативных DOM событий"],
-  ["jsx/compiler", "@zavx0z/immersive-jsx-compiler", "Сессия компиляции, интеграция Bun и диагностика JSX"],
   ["jsx/compiler/authoring", "@zavx0z/immersive-jsx-compiler-authoring", "Профиль авторских компонентов, hooks и импортов JSX-модуля"],
   ["jsx/compiler/filesystem", "@zavx0z/immersive-jsx-compiler-filesystem", "Файловое представление проекта для отдельной компиляции TypeScript"],
   ["jsx/compiler/session", "@zavx0z/immersive-jsx-compiler-session", "Семантическая компиляция JSX в самостоятельные DOM constructors"],
@@ -118,7 +120,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

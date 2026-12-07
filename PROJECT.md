@@ -278,6 +278,7 @@ Nodes.
 | `component` | `@zavx0z/immersive-component` | Авторские контракты hooks, состояния, контекста и композиции |
 | `renderer/html` | `@zavx0z/immersive-renderer-html` | CSS, размеры, раскладка, прокрутка, список рисования и определение попаданий без GPU |
 | `renderer/document-plane` | `@zavx0z/immersive-renderer-document-plane` | Логическая область документа в мировых координатах |
+| `renderer/display-plane` | `@zavx0z/immersive-renderer-display-plane` | Пространственная плоскость Display с ленивой растровой поверхностью |
 | `renderer/screen-overlay` | `@zavx0z/immersive-renderer-screen-overlay` | Экранная проекция корня HUD относительно общего ViewPoint |
 | `markdown/view` | `@zavx0z/immersive-markdown-view` | Компонент документа |
 | `markdown/parser` | `@zavx0z/immersive-markdown-parser` | Нормализованная модель Markdown |
@@ -299,6 +300,8 @@ Nodes.
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |
 | `nodes/layout` | `@zavx0z/immersive-nodes-layout` | Алгоритмы расположения нод и Worker |
+| `nodes/layout/algorithm/compound` | `@zavx0z/immersive-nodes-layout-algorithm-compound` | Числовая упаковка измеренных карточек и вложенных контейнеров |
+| `nodes/layout/algorithm/compound/error` | `@zavx0z/immersive-nodes-layout-algorithm-compound-error` | Причина отказа упаковки и исходное свидетельство нарушения |
 | `nodes/parameter` | `@zavx0z/immersive-nodes-parameter` | Представления параметров и проекция внешнего Parameter Store |
 | `nodes/socket` | `@zavx0z/immersive-nodes-socket` | Адресуемый Socket и его визуальные предустановки |
 | `nodes/node` | `@zavx0z/immersive-nodes-node` | DiagramNode, ParameterNode и ContentNode на основе Pane |
