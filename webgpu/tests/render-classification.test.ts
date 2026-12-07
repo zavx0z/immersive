@@ -9,7 +9,7 @@ import {
   Object3D,
   Matrix4,
 } from "@zavx0z/immersive-engine"
-import {RendererWebGpuDisplayPlane} from "../src/display-plane.ts"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import {classifyRenderItems, type RenderItem} from "../src/renderer/utils/render-list.ts"
 
 function mesh(glass = false): RenderItem {

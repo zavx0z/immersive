@@ -37,8 +37,8 @@ import {
 import type {ImmersiveRendererDocumentPlane} from "@zavx0z/immersive-renderer-document-plane"
 import {
   Renderer as EngineRenderer,
-  RendererWebGpuDisplayPlane,
 } from "@zavx0z/immersive-webgpu"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import {
   createDocumentPlaneRuntime,
   type CreateDocumentPlaneRuntimeOptions,

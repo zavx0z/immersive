@@ -27,6 +27,7 @@
     "@zavx0z/immersive-renderer-html": "workspace:*",
     "@zavx0z/immersive-renderer-screen-overlay": "workspace:*",
     "@zavx0z/immersive-space": "workspace:*",
-    "@zavx0z/immersive-webgpu": "workspace:*"
+    "@zavx0z/immersive-webgpu": "workspace:*",
+    "@zavx0z/immersive-renderer-display-plane": "workspace:*"
   }
 }

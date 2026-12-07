@@ -34,9 +34,9 @@ import {
 import RendererWebGpuDocumentPlane, {type ImmersiveRendererDocumentPlane} from "@zavx0z/immersive-renderer-document-plane"
 import {
   RendererWebGpuBackend,
-  RendererWebGpuDisplayPlane,
   type RendererWebGpuBackendOptions,
 } from "@zavx0z/immersive-webgpu"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 
 export type CreateDocumentPlaneRuntimeOptions = Readonly<{
   projectClientPoint?: CreateDocumentRendererOptions["projectClientPoint"]

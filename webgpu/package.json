@@ -24,17 +24,13 @@
   },
   "peerDependencies": {
     "@zavx0z/immersive-engine": "workspace:*",
-    "@zavx0z/immersive-renderer-html": "workspace:*",
-    "@zavx0z/immersive-renderer-document-plane": "workspace:*"
+    "@zavx0z/immersive-renderer-html": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@zavx0z/immersive-engine": {
       "optional": true
     },
     "@zavx0z/immersive-renderer-html": {
-      "optional": true
-    },
-    "@zavx0z/immersive-renderer-document-plane": {
       "optional": true
     }
   },
@@ -45,8 +41,11 @@
     "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
     "@zavx0z/immersive-dom": "workspace:*",
     "@zavx0z/immersive-component": "workspace:*",
-    "@zavx0z/immersive-template": "workspace:*"
+    "@zavx0z/immersive-template": "workspace:*",
+    "@zavx0z/immersive-renderer-document-plane": "workspace:*"
   },
   "license": "MIT",
-  "dependencies": {}
+  "dependencies": {
+    "@zavx0z/immersive-renderer-display-plane": "workspace:*"
+  }
 }

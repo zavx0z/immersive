@@ -23,6 +23,5 @@ export type {
   RendererWebGpuBackendOptions,
   RendererFontFace,
 } from "./webgpu-backend.ts"
-export {RendererWebGpuDisplayPlane} from "./display-plane.ts"
 
 export {parseDisplayColor} from "./webgpu-backend.ts"

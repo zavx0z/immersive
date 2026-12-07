@@ -1,0 +1,27 @@
+{
+  "name": "@zavx0z/immersive-renderer-display-plane",
+  "label": "Плоскость дисплея",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Пространственная плоскость дисплея с ленивой растровой поверхностью",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-engine": "workspace:*",
+    "@zavx0z/immersive-renderer-html": "workspace:*",
+    "@zavx0z/immersive-renderer-document-plane": "workspace:*"
+  }
+}

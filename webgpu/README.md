@@ -22,8 +22,9 @@
 ## Публичный API
 
 Вход `@zavx0z/immersive-webgpu` экспортирует `Renderer`, `RendererWebGpuBackend`,
-`TextureLoader` и `RendererWebGpuDisplayPlane`.
-Display использует [DocumentPlane](../renderer/document-plane/index.ts) для преобразования логических координат.
+`TextureLoader` и преобразование цвета. [DisplayPlane](../renderer/display-plane/index.ts)
+предоставляет существующую поверхность и материал. Renderer выделяет, переиспользует
+и освобождает GPU-цели, связанные с этим материалом.
 Типы композиции описывают общий кадр, ограниченные виды и overlays.
 Конкретные требования к ресурсам и их освобождению находятся в исходниках API.
 

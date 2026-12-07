@@ -1,6 +1,7 @@
 import {createGPUInstance, globalConstructors} from "bun-webgpu"
 import {Color, DirectionalLight, GlassMaterial, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, Space, ViewPoint} from "@zavx0z/immersive-engine"
-import {Renderer, RendererWebGpuBackend, RendererWebGpuDisplayPlane} from "@zavx0z/immersive-webgpu"
+import {Renderer, RendererWebGpuBackend} from "@zavx0z/immersive-webgpu"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import RendererWebGpuScreenOverlay from "@zavx0z/immersive-renderer-screen-overlay"
 import {createDocument} from "@zavx0z/immersive-dom"
 import {createDocumentRenderer} from "@zavx0z/immersive-renderer-html"

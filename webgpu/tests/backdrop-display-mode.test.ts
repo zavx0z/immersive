@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
 import {Mesh, Object3D, PlaneGeometry, RoundedRectMaterial, Space, ViewPoint} from "@zavx0z/immersive-engine"
 import {Renderer} from "../src/renderer/index.ts"
-import {RendererWebGpuDisplayPlane} from "../src/display-plane.ts"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import {setBackdrop} from "../src/backdrop.ts"
 
 /** Проверяет выбранную ветвь до GPU, а не факт прежнего выделения rasterSurface. */

@@ -4,7 +4,7 @@ import {Renderer} from "../src/renderer/index"
 import {classifyRenderItems, type RenderItem} from "../src/renderer/utils/render-list"
 import {createGlassTargets, glassTargetBytes, type GlassTargets} from "../src/renderer/glass-targets"
 import type {RenderCommandEncoder} from "../src/renderer/render-bundle-cache"
-import type {RendererWebGpuDisplayPlane} from "../src/display-plane"
+import type RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 
 type Texture = GPUTexture & {label: string, destroys: number}
 type Prepared = {root: Object3D, layer: ReturnType<typeof classifyRenderItems>, resources: {globalBindGroup: GPUBindGroup}, viewport: {x: number, y: number, width: number, height: number}, paintBackground: boolean}

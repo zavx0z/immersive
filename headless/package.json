@@ -65,5 +65,8 @@
     "@zavx0z/immersive-webgpu": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-renderer-display-plane": "workspace:*"
   }
 }

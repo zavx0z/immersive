@@ -12,7 +12,7 @@ import {GlassMaterial} from "@zavx0z/immersive-engine"
 import { SkinnedMesh } from "@zavx0z/immersive-engine"
 import { WireframeInstancedMesh } from "@zavx0z/immersive-engine";
 import { Matrix4, Frustum, Sphere, Vector3 } from "@zavx0z/immersive-engine";
-import {RendererWebGpuDisplayPlane} from "../../display-plane.ts"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 
 const _sphere = new Sphere();
 

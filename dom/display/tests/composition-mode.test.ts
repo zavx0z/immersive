@@ -11,7 +11,7 @@ import {
   TrueTypeFont,
   ViewPoint,
 } from "../../../engine/src/index.ts"
-import {RendererWebGpuDisplayPlane} from "../../../webgpu/src/display-plane.ts"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import {Renderer, type RenderComposition} from "../../../webgpu/src/renderer/index.ts"
 import type {RenderItem} from "../../../webgpu/src/renderer/utils/render-list.ts"
 

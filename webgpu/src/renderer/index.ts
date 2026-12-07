@@ -2,7 +2,7 @@ import {FrameInputState, type FrameInputs} from "./frame-input-state"
 import {uiAttachmentAccess} from "./ui-attachment-access"
 import {BackdropFilter, backdropCompositeShader} from "./backdrop-filter"
 import {readBackdrop, requiresSceneBackdrop} from "../backdrop"
-import {RendererWebGpuDisplayPlane, DisplayRasterMaterial} from "../display-plane.ts"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import {selectDisplayRaster} from "../display-render-mode.ts"
 import {Space} from "@zavx0z/immersive-engine"
 import {ViewPoint} from "@zavx0z/immersive-engine"
@@ -366,7 +366,7 @@ export class Renderer {
     for (const item of items) {
       const object = item.object
       const material = object instanceof Mesh ? (Array.isArray(object.material) ? object.material[0] : object.material) : undefined
-      if (material instanceof ImageMaterial && !(material instanceof DisplayRasterMaterial)) {
+      if (material instanceof ImageMaterial && !RendererWebGpuDisplayPlane.isRasterMaterial(material)) {
         retained.add(material)
         this.imageEntry(material)
       }
@@ -2348,7 +2348,7 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
       if (material instanceof GlassMaterial) references.push(material.tintColor.a, material.thickness)
       if (material instanceof ImageMaterial) {
         references.push(material.src, this.imageMaterialEpochs.get(material))
-        if (material instanceof DisplayRasterMaterial) references.push(this.displayRasterImages.get(material))
+        if (RendererWebGpuDisplayPlane.isRasterMaterial(material)) references.push(this.displayRasterImages.get(material))
         else {
           const entry = this.imageEntry(material)
           if (entry.status !== "ready" || entry.externalTextureSource !== undefined || entry.pendingBitmap || entry.pendingExternalSource) return null
@@ -3190,7 +3190,7 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
         offsetFloats + 44,
         clamp01(material.opacity),
         Math.max(0.0001, material.boxAspect),
-        material instanceof DisplayRasterMaterial ? -1 : material.fit === "contain" ? 1 : 0,
+        RendererWebGpuDisplayPlane.isRasterMaterial(material) ? -1 : material.fit === "contain" ? 1 : 0,
         sourceAspect,
       )
     } else if (material instanceof GlassMaterial) {
@@ -3976,7 +3976,7 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     this.displayRasterTargets.delete(plane)
     const surface = plane.rasterSurface
     if (surface) {
-      this.displayRasterImages.delete(surface.material as DisplayRasterMaterial)
+      this.displayRasterImages.delete(surface.material as ImageMaterial)
       this.invalidateGeometry(surface.geometry)
     }
   }
@@ -4020,7 +4020,7 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
       throw new Error("Image pipeline is not initialized")
     }
     const raster = this.displayRasterImages.get(material)
-    if (material instanceof DisplayRasterMaterial && !raster) throw new Error("Display raster is not allocated")
+    if (RendererWebGpuDisplayPlane.isRasterMaterial(material) && !raster) throw new Error("Display raster is not allocated")
     const entry = raster ? undefined : this.imageEntry(material)
     const texture = raster ?? (entry?.status === "ready" && entry.texture ? entry.texture : TextureLoader.fallback(this.device))
     const cached = this.imageBindGroupCache.get(texture)

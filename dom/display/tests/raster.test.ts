@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import {Object3D, Vector3} from "../../../engine/src/index.ts"
-import {RendererWebGpuDisplayPlane} from "../../../webgpu/src/display-plane.ts"
+import RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 import {Renderer} from "../../../webgpu/src/renderer/index.ts"
 
 function surface() {
@@ -56,6 +56,9 @@ test("Рендерер сохраняет ресурсы матрицы, выб�
     renderer.imageBindGroupLayout = {} as GPUBindGroupLayout
     renderer.imageSampler = {} as GPUSampler
     const plane = surface()
+    expect(() => renderer.getImageBindGroup(plane.rasterMaterial), "Материал матрицы распознаётся до появления её GPU-цели")
+      .toThrow("Display raster is not allocated")
+    expect(created, "До установки растровой цели нет GPU-выделений").toHaveLength(0)
     const first = renderer.ensureDisplayRasterTarget(plane)
     expect(created, "Для матрицы должны создаваться три текстуры: цвет, сглаживание и глубина").toHaveLength(3)
     expect(created[0]!.descriptor.size, "Начальная цветовая текстура должна иметь размер 100 × 50").toEqual([100, 50])

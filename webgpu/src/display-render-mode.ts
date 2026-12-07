@@ -1,5 +1,5 @@
 import {Matrix4, type ViewPoint} from "@zavx0z/immersive-engine"
-import type {RendererWebGpuDisplayPlane} from "./display-plane.ts"
+import type RendererWebGpuDisplayPlane from "@zavx0z/immersive-renderer-display-plane"
 
 /**
 Выбирает растровую матрицу только для различимых пикселей дисплея ниже 96 dpi.

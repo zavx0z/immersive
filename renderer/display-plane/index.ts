@@ -1,9 +1,17 @@
+/**
+Пространственная плоскость дисплея с ленивой растровой поверхностью Engine.
+Renderer выделяет и освобождает GPU-цели, используя созданный здесь материал.
+
+@packageDocumentation
+*/
 import {ImageMaterial, Matrix4, Mesh, TexturedPlaneGeometry} from "@zavx0z/immersive-engine"
 import type {RenderViewport} from "@zavx0z/immersive-renderer-html"
-import RendererWebGpuDocumentPlane, {type ImmersiveRendererDocumentPlane} from "@zavx0z/immersive-renderer-document-plane"
+import RendererWebGpuDocumentPlane from "@zavx0z/immersive-renderer-document-plane"
+import type {ImmersiveRendererDisplayPlane} from "./contract"
+export type {ImmersiveRendererDisplayPlane} from "./contract"
 
 /** Internal texture source, resolved by the owning Renderer without a URL or image loader. */
-export class DisplayRasterMaterial extends ImageMaterial {
+class DisplayRasterMaterial extends ImageMaterial {
   constructor() { super({src: "", fit: "cover"}) }
 }
 
@@ -14,11 +22,16 @@ export class DisplayRasterMaterial extends ImageMaterial {
 Backdrop blur требует внешней сцены: Renderer выбирает для такого содержимого
 прямое рисование в общий кадр, сохраняя размер и тот же граф содержимого.
 */
-export class RendererWebGpuDisplayPlane extends RendererWebGpuDocumentPlane {
+export default class RendererWebGpuDisplayPlane extends RendererWebGpuDocumentPlane implements ImmersiveRendererDisplayPlane.Output {
   #surface: Mesh | null = null
   #rasterSize: RenderViewport
 
-  constructor(options: ImmersiveRendererDocumentPlane.Input & {rasterSize: RenderViewport}) {
+  /** Отличает собственный источник растровой матрицы от изображения с обычным URL. */
+  static isRasterMaterial(value: unknown): boolean {
+    return value instanceof DisplayRasterMaterial
+  }
+
+  constructor(options: ImmersiveRendererDisplayPlane.Input) {
     super(options)
     this.#rasterSize = validateRasterSize(options.rasterSize)
   }
@@ -34,7 +47,7 @@ export class RendererWebGpuDisplayPlane extends RendererWebGpuDocumentPlane {
     }
     return this.#surface
   }
-  get rasterMaterial(): DisplayRasterMaterial { return this.surface.material as DisplayRasterMaterial }
+  get rasterMaterial(): ImageMaterial { return this.surface.material as DisplayRasterMaterial }
   get rasterSize(): RenderViewport { return this.#rasterSize }
   setRasterSize(value: RenderViewport): void { this.#rasterSize = validateRasterSize(value) }
 

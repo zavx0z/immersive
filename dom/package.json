@@ -390,7 +390,8 @@
   },
   "devDependencies": {
     "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
-    "@zavx0z/immersive-jsx": "workspace:*"
+    "@zavx0z/immersive-jsx": "workspace:*",
+    "@zavx0z/immersive-renderer-display-plane": "workspace:*"
   },
   "dependencies": {
     "@zavx0z/immersive-dom-html-syntax": "workspace:*",
