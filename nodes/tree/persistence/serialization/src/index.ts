@@ -7,11 +7,11 @@
 @packageDocumentation
 */
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+import createValidatedParameter from "@zavx0z/immersive-nodes-model-parameter-validated"
 import applyJsonPatch from "@zavx0z/immersive-tech-json-patch"
 import type {NodeJsonValue, NodeTree, Ordered} from "../../../model/node-tree/src/index.ts"
 import {
   createNodeTree,
-  createValidatedParameter,
   type FoundationNodeTreeOptions,
 } from "../../../shared/foundation.ts"
 import {

@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
+import createValidatedParameter from "@zavx0z/immersive-nodes-model-parameter-validated"
 import {
   createNodeTree,
-  createValidatedParameter,
   hydrateNodeTree,
   instantiateGraphTemplate,
   instantiateNodeTemplate,

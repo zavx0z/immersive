@@ -636,6 +636,15 @@
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
       },
     },
+    "nodes/model/parameter/validated": {
+      "name": "@zavx0z/immersive-nodes-model-parameter-validated",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
+        "@zavx0z/immersive-tech-json-value-own": "workspace:*",
+      },
+    },
     "nodes/model/parameter/value-type": {
       "name": "@zavx0z/immersive-nodes-model-parameter-value-type",
       "version": "0.0.0",
@@ -1153,6 +1162,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
         "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
         "@zavx0z/immersive-tech-json-patch": "workspace:*",
         "@zavx0z/immersive-tech-json-value-equal": "workspace:*",
@@ -3514,6 +3524,8 @@
     "@zavx0z/immersive-nodes-layout-prism-tree": ["@zavx0z/immersive-nodes-layout-prism-tree@workspace:nodes/layout/prism-tree"],
 
     "@zavx0z/immersive-nodes-model-parameter-store": ["@zavx0z/immersive-nodes-model-parameter-store@workspace:nodes/model/parameter/store"],
+
+    "@zavx0z/immersive-nodes-model-parameter-validated": ["@zavx0z/immersive-nodes-model-parameter-validated@workspace:nodes/model/parameter/validated"],
 
     "@zavx0z/immersive-nodes-model-parameter-value-type": ["@zavx0z/immersive-nodes-model-parameter-value-type@workspace:nodes/model/parameter/value-type"],
 

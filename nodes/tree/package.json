@@ -24,6 +24,7 @@
     "@zavx0z/immersive-tech-json-value-equal": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+    "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
     "@zavx0z/immersive-tech-json-patch": "workspace:*"
   },
   "devDependencies": {

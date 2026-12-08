@@ -1,4 +1,3 @@
-import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
 import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import {
@@ -33,53 +32,6 @@ export type FoundationNodeTreeOptions = Readonly<{
   compatibleSocketTypes?(source: NodeValueType, target: NodeValueType): boolean
   validateParameterValue?(valueType: NodeValueType, value: NodeJsonValue): boolean
 }>
-
-/** Creates one canonical Parameter whose runtime writes retain the supplied schema policy. */
-export function createValidatedParameter<
-  TValue extends NodeJsonValue,
-  TPresentation extends NodeJsonValue = null,
->(
-  id: string,
-  initialValue: TValue,
-  presentation: TPresentation,
-  valueType: NodeValueType,
-  validate: NonNullable<FoundationNodeTreeOptions["validateParameterValue"]>,
-): Parameter<TValue, TPresentation> {
-  if (typeof validate !== "function") throw new TypeError("Parameter value validator must be a function")
-  const ownedType = ownNodeValueType(valueType, `Parameter type: ${id}`)
-  const ownedValue = ownNodeJsonValue(initialValue, `Parameter value: ${id}`)
-  if (validate(ownedType, ownedValue) !== true) {
-    throw new TypeError(`Parameter value does not satisfy its value type: ${id}/${ownedType.id}`)
-  }
-  return new RuntimeValidatedParameter(id, ownedValue, presentation, ownedType, validate)
-}
-
-class RuntimeValidatedParameter<
-  TValue extends NodeJsonValue,
-  TPresentation extends NodeJsonValue,
-> extends Parameter<TValue, TPresentation> {
-  readonly #validate: NonNullable<FoundationNodeTreeOptions["validateParameterValue"]>
-
-  constructor(
-    id: string,
-    initialValue: TValue,
-    presentation: TPresentation,
-    valueType: NodeValueType,
-    validate: NonNullable<FoundationNodeTreeOptions["validateParameterValue"]>,
-  ) {
-    super(id, initialValue, presentation, valueType)
-    this.#validate = validate
-  }
-
-  override set(value: TValue): boolean {
-    const owned = ownNodeJsonValue(value, `Parameter value: ${this.id}`)
-    const valueType = this.valueType!
-    if (this.#validate(valueType, owned) !== true) {
-      throw new TypeError(`Parameter value does not satisfy its value type: ${this.id}/${valueType.id}`)
-    }
-    return super.set(owned)
-  }
-}
 
 export type TemplateInstanceIdentity = Readonly<{
   id: string
