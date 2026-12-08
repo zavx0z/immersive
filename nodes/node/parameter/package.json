@@ -15,6 +15,8 @@
     }
   },
   "dependencies": {
+    "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
+    "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-metrics": "workspace:*",
     "@zavx0z/immersive-ui-component-button-basic": "workspace:*",
@@ -37,7 +39,6 @@
     "@zavx0z/immersive-nodes-layout": "workspace:*",
     "@zavx0z/immersive-headless": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
-    "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-ui-component-typography": "workspace:*",
     "@zavx0z/immersive-nodes-parameter-text": "workspace:*",
     "@zavx0z/immersive-nodes-parameter-numeric-number": "workspace:*",

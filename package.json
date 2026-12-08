@@ -228,6 +228,12 @@
       "browser": "./dist/nodes/tree/index.js",
       "default": "./dist/nodes/tree/index.js"
     },
+    "./nodes/model/tree/external-store": {
+      "source": "./nodes/model/tree/external-store/index.ts",
+      "types": "./dist/nodes/model/tree/external-store/index.d.ts",
+      "browser": "./dist/nodes/model/tree/external-store/index.js",
+      "default": "./dist/nodes/model/tree/external-store/index.js"
+    },
     "./nodes/view": {
       "source": "./nodes/view/index.tsx",
       "types": "./dist/nodes/view/index.d.ts",
@@ -771,6 +777,7 @@
     "@zavx0z/immersive-nodes-socket": "workspace:*",
     "@zavx0z/immersive-nodes-layout": "workspace:*",
     "@zavx0z/immersive-nodes-tree": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-tech-svg-encode": "workspace:*",
     "@zavx0z/immersive-ui-theme-icon": "workspace:*",
     "@zavx0z/immersive-jsx-slot-child": "workspace:*",

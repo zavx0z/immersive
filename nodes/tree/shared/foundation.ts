@@ -12,8 +12,6 @@ import {
   type NodeTreeEntityAddress,
   type NodeTreeTopLevelEntityKind,
   type NodeTreeTopologyDelta,
-  type NodeTreeSnapshot,
-  type NodeTreeParameterSnapshot,
   type Socket,
 } from "../model/node-tree/src/index.ts"
 import {
@@ -84,26 +82,6 @@ class RuntimeValidatedParameter<
     return super.set(owned)
   }
 }
-
-export type ExternalStore<TSnapshot> = Readonly<{
-  subscribe(listener: () => void): () => void
-  getSnapshot(): TSnapshot
-}>
-
-export type NodeTreeTopologyUpdate<TSnapshot> =
-  | Readonly<{mode: "initial"; snapshot: TSnapshot; delta: null}>
-  | Readonly<{
-      mode: "append-node" | "full"
-      snapshot: TSnapshot
-      delta: NodeTreeTopologyDelta
-    }>
-
-export type NodeTreeExternalStore<TSnapshot, TParameterSnapshot> = ExternalStore<TSnapshot> & Readonly<{
-  subscribeTopology(listener: () => void): () => void
-  getTopologySnapshot(): TSnapshot
-  getTopologyUpdate(): NodeTreeTopologyUpdate<TSnapshot>
-  parameter(nodeId: string, parameterId: string): ExternalStore<TParameterSnapshot>
-}>
 
 export type TemplateInstanceIdentity = Readonly<{
   id: string
@@ -188,150 +166,6 @@ function instanceReference(
     templateVersion: template.version,
     localId: identity.localId,
   })
-}
-
-/** Stable callback pair accepted directly by useSyncExternalStore-like hooks. */
-export function createNodeTreeExternalStore<
-  TParameter extends ParameterReference,
-  TFrameMetadata extends NodeJsonValue,
-  TNodeMetadata extends NodeJsonValue,
-  TSocketMetadata extends NodeJsonValue,
-  TLinkMetadata extends NodeJsonValue,
->(tree: NodeTree<
-  TParameter,
-  TFrameMetadata,
-  TNodeMetadata,
-  TSocketMetadata,
-  TLinkMetadata
->): NodeTreeExternalStore<NodeTreeSnapshot<
-  TParameter,
-  TFrameMetadata,
-  TNodeMetadata,
-  TSocketMetadata,
-  TLinkMetadata
->, NodeTreeParameterSnapshot<TParameter>> {
-  type ParameterStore = ExternalStore<NodeTreeParameterSnapshot<TParameter>>
-  type ParameterStoreRecord = Readonly<{
-    nodeId: string
-    parameterId: string
-    parameter: TParameter
-    store: ParameterStore
-  }>
-  let topologyUpdate: NodeTreeTopologyUpdate<NodeTreeSnapshot<
-    TParameter,
-    TFrameMetadata,
-    TNodeMetadata,
-    TSocketMetadata,
-    TLinkMetadata
-  >> = Object.freeze({
-    mode: "initial",
-    snapshot: tree.getSnapshot(),
-    delta: null,
-  })
-  const parameterStores = new Map<string, ParameterStoreRecord>()
-  const topologyListeners = new Set<() => void>()
-  const parameter = (nodeId: string, parameterId: string): ParameterStore => {
-    const key = JSON.stringify([nodeId, parameterId])
-    const current = tree.parameter(nodeId, parameterId)
-    const retained = parameterStores.get(key)
-    if (retained?.parameter === current) return retained.store
-    let snapshot = current.snapshot() as NodeTreeParameterSnapshot<TParameter>
-    const store = Object.freeze({
-      subscribe(listener: () => void) {
-        return current.subscribe(() => {
-          snapshot = current.snapshot() as NodeTreeParameterSnapshot<TParameter>
-          listener()
-        })
-      },
-      getSnapshot() { return snapshot },
-    }) satisfies ParameterStore
-    parameterStores.set(key, Object.freeze({nodeId, parameterId, parameter: current, store}))
-    return store
-  }
-  const pruneParameterStores = (): void => {
-    for (const [key, record] of parameterStores) {
-      try {
-        if (tree.parameter(record.nodeId, record.parameterId) !== record.parameter) parameterStores.delete(key)
-      } catch {
-        parameterStores.delete(key)
-      }
-    }
-  }
-  tree.subscribeDelta(delta => {
-    if (delta.kind !== "topology") return
-    const appended = appendTopologySnapshot(topologyUpdate.snapshot, tree, delta)
-    if (appended === null) pruneParameterStores()
-    topologyUpdate = Object.freeze({
-      mode: appended === null ? "full" : "append-node",
-      snapshot: appended ?? tree.getSnapshot(),
-      delta,
-    })
-    const errors: unknown[] = []
-    for (const listener of [...topologyListeners]) {
-      try { listener() } catch (error) { errors.push(error) }
-    }
-    if (errors.length > 0) throw new AggregateError(errors, "NodeTree topology store listener failure")
-  })
-  return Object.freeze({
-    subscribe: (listener: () => void) => tree.subscribe(listener),
-    getSnapshot: () => tree.getSnapshot(),
-    subscribeTopology(listener: () => void) {
-      topologyListeners.add(listener)
-      let subscribed = true
-      return () => {
-        if (!subscribed) return
-        subscribed = false
-        topologyListeners.delete(listener)
-      }
-    },
-    getTopologySnapshot: () => topologyUpdate.snapshot,
-    getTopologyUpdate: () => topologyUpdate,
-    parameter,
-  })
-}
-
-function appendTopologySnapshot<
-  TParameter extends ParameterReference,
-  TFrameMetadata extends NodeJsonValue,
-  TNodeMetadata extends NodeJsonValue,
-  TSocketMetadata extends NodeJsonValue,
-  TLinkMetadata extends NodeJsonValue,
->(
-  previous: NodeTreeSnapshot<
-    TParameter,
-    TFrameMetadata,
-    TNodeMetadata,
-    TSocketMetadata,
-    TLinkMetadata
-  >,
-  tree: NodeTree<TParameter, TFrameMetadata, TNodeMetadata, TSocketMetadata, TLinkMetadata>,
-  delta: NodeTreeTopologyDelta,
-): NodeTreeSnapshot<TParameter, TFrameMetadata, TNodeMetadata, TSocketMetadata, TLinkMetadata> | null {
-  if (delta.removed.length !== 0 || delta.updated.length !== 0 ||
-    tree.nodes.length !== previous.nodes.length + 1) return null
-  const addedNodes = delta.added.filter(address => address.kind === "node")
-  if (addedNodes.length !== 1) return null
-  const addedId = addedNodes[0]!.id
-  if (delta.added.some(address => address.kind !== "node" &&
-    (!("nodeId" in address) || address.nodeId !== addedId))) return null
-  const node = tree.nodes[tree.nodes.length - 1]
-  if (node === undefined || node.id !== addedId) return null
-  const snapshotNode = Object.freeze({
-    id: node.id,
-    ...(node.frameId === undefined ? {} : {frameId: node.frameId}),
-    ...(node.scopeId === undefined ? {} : {scopeId: node.scopeId}),
-    ...(node.groupId === undefined ? {} : {groupId: node.groupId}),
-    ...(node.instance === undefined ? {} : {instance: node.instance}),
-    parameters: Object.freeze((node.parameters ?? []).map(parameter => parameter.snapshot())),
-    sockets: node.sockets ?? Object.freeze([]),
-    ...(node.metadata === undefined ? {} : {metadata: node.metadata}),
-  })
-  return Object.freeze({
-    ...previous,
-    revision: delta.revision,
-    topologyRevision: delta.topologyRevision,
-    nodes: Object.freeze([...previous.nodes, snapshotNode]),
-  }) as NodeTreeSnapshot<TParameter, TFrameMetadata, TNodeMetadata, TSocketMetadata, TLinkMetadata>
 }
 
 /**

@@ -1,9 +1,11 @@
-import type {ExternalStore} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes-model-tree-external-store"
 import type {ImmersiveNodesModelSocketKinds} from "@zavx0z/immersive-nodes-model-socket-kinds"
 type SocketKind = ImmersiveNodesModelSocketKinds.Output[number]
 import type {MarkerComponent} from "../../shared/marker/contracts.ts"
 import type {LinkMarkerGeometry, LinkRoute} from "../../shared/routing/link-path.ts"
 import type {LinkDefinition, LinkEndpoint} from "../types/link.ts"
+
+type LinkStore = Pick<ImmersiveNodesModelTreeExternalStore.Output<LinkDefinition>, "subscribe" | "getSnapshot">
 
 /**
 Входные данные одной связи, отображаемой семантическим `vector-path`.
@@ -50,7 +52,7 @@ export interface LinkProps {
   readonly selected?: boolean | undefined
   readonly disabled?: boolean | undefined
   readonly hidden?: boolean | undefined
-  readonly store?: ExternalStore<LinkDefinition> | undefined
+  readonly store?: LinkStore | undefined
   readonly style?: CssStyle | undefined
   readonly onActivate?: ((event: Event) => void) | undefined
 }

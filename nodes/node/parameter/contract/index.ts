@@ -1,11 +1,13 @@
 import type {
-  ExternalStore,
   NodeJsonValue,
   NodeTreeNodeSnapshot,
+  NodeTreeSnapshot,
   ParameterReference,
   ParameterSnapshot,
   Socket,
 } from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes-model-tree-external-store"
+type ParameterStore = ReturnType<ImmersiveNodesModelTreeExternalStore.Output<NodeTreeSnapshot, ParameterSnapshot>["parameter"]>
 import type {ImmersiveNodesProjectionParameter} from "@zavx0z/immersive-nodes-projection-parameter"
 type ParameterInput = Parameters<NonNullable<ImmersiveNodesProjectionParameter.Input["onInput"]>>[0]
 
@@ -104,7 +106,7 @@ export declare namespace ImmersiveNodesNodeParameter {
     readonly actions?: readonly NodeAction[] | undefined
     readonly parameters?: NodeTreeNodeSnapshot<ParameterReference, NodeJsonValue, NodeJsonValue>["parameters"] | undefined
     readonly sockets?: readonly Socket[] | undefined
-    readonly parameterStore?: ((parameterId: string) => ExternalStore<ParameterSnapshot>) | undefined
+    readonly parameterStore?: ((parameterId: string) => ParameterStore) | undefined
     readonly connectedSocketKeys?: ReadonlySet<string> | undefined
     readonly resolvedSocketSides?: ReadonlyMap<string, "left" | "right"> | undefined
     readonly onCollapseChange?: ((collapsed: boolean, event: Event) => void) | undefined

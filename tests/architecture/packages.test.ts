@@ -33,6 +33,7 @@ const basePackages = Object.freeze([
   ["space", "@zavx0z/immersive-space", "Объекты сцены, ресурсы, группы, сетки, линии, текст, свет, анимация, геометрия и материалы"],
   ["nodes", "@zavx0z/immersive-nodes", "Общее представление GraphView, GraphEditor, Frame и Link"],
   ["nodes/tree", "@zavx0z/immersive-nodes-tree", "Живая модель NodeTree, хранилища параметров, снимки и сохранение"],
+  ["nodes/model/tree/external-store", "@zavx0z/immersive-nodes-model-tree-external-store", "Предоставляет снимки и подписки заимствованного NodeTree"],
   ["nodes/layout", "@zavx0z/immersive-nodes-layout", "Алгоритмы расположения нод и Worker"],
   ["nodes/layout/prism-tree", "@zavx0z/immersive-nodes-layout-prism-tree", "Послойная 3D-раскладка измеренных дисплеев и непересекающихся прямоугольных ветвей"],
   ["nodes/layout/algorithm/compound", "@zavx0z/immersive-nodes-layout-algorithm-compound", "Числовая упаковка измеренных карточек и вложенных контейнеров"],
@@ -120,7 +121,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/model/tree/external-store", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

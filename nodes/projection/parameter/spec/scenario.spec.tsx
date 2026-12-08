@@ -4,7 +4,8 @@ import createHeadless from "@zavx0z/immersive-headless"
 import type {HTMLButtonElement, HTMLInputElement} from "@zavx0z/immersive-dom"
 import ParameterProjection from "@zavx0z/immersive-nodes-projection-parameter"
 import ParameterStore from "@zavx0z/immersive-nodes-model-parameter-store"
-import {createNodeTree, createNodeTreeExternalStore} from "@zavx0z/immersive-nodes-tree"
+import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 import Button from "@zavx0z/immersive-ui-component-button-basic"
 
 describe.each([

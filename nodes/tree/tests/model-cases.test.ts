@@ -12,7 +12,7 @@ test("[NODETREE-CASES-002] topology, nested ownership and snapshot cases reflect
   expect(await run("lifecycle")).toMatchObject({notifications: 1, storeStillOwnedByCaller: 3, disposedTreeRevision: 1, reconcile: {name: "Error"}})
 })
 
-test("[NODETREE-CASES-003] Parameter cases prove no-op, rejected aliasing, JSON ownership and scoped subscriptions", async () => {
+test("[NODETREE-CASES-003] Parameter cases prove no-op, rejected aliasing, JSON ownership and validation", async () => {
   expect(await run("updates")).toMatchObject({equalWrite: false, changedWrite: true, notifications: 1, revision: 2, snapshot: {value: {amount: 3}}})
   expect(await run("shared")).toEqual({
     aliasingRejected: {name: "Error", message: "Parameter is shared by multiple Nodes: value"},
@@ -23,11 +23,9 @@ test("[NODETREE-CASES-003] Parameter cases prove no-op, rejected aliasing, JSON 
   })
   expect(await run("ownership")).toMatchObject({owned: {nested: {value: 1}, list: [1, 2]}, stored: {nested: {value: 1}, list: [1, 2]}, deeplyFrozen: true, distinctReference: true, structuralEquality: true, nonFiniteRejected: {name: "TypeError"}})
   expect(await run("valueValidation")).toMatchObject({afterInvalid: {value: 1, revision: 0}, changed: true, noOp: false, notifications: 1, current: {value: 4, revision: 1}, invalid: {name: "TypeError"}})
-  expect(await run("subscriptions")).toEqual({afterSource: {tree: 1, target: 0}, afterTarget: {tree: 2, target: 1}, afterUnsubscribe: {tree: 2, target: 1}, targetSnapshot: {id: "value", value: 4, revision: 1, presentation: null}, stableStore: true})
 })
 
-test("[NODETREE-CASES-004] change cases exercise append/full, preserved identity, rejected revisions and entity deltas", async () => {
-  expect(await run("topologyUpdates")).toMatchObject({modes: ["initial", "append-node", "full"], afterValueWrite: 0, topologyNotifications: 2, finalNodes: ["source", "target"], appendDelta: {added: [{kind: "node", id: "appended"}], removed: [], updated: []}})
+test("[NODETREE-CASES-004] reconciliation cases preserve identity, reject stale revisions and report entity deltas", async () => {
   expect(await run("reconcileIdentity")).toMatchObject({append: {changed: true}, remove: {changed: true}, noOp: {changed: false, revision: 2}, exactStorePreserved: true, value: 8, revision: 3, topologyRevision: 2})
   expect(await run("reconcileConflict")).toMatchObject({stale: {name: "NodeTreeRevisionConflictError"}, replacement: {name: "Error"}, exactStorePreserved: true, value: 2, revision: 1, topologyRevision: 0})
   expect(await run("deltas")).toMatchObject({eventCount: 2, events: [

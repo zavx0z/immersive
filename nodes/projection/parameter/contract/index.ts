@@ -1,6 +1,9 @@
-import type {ExternalStore, ParameterSnapshot, Socket as CoreSocket} from "@zavx0z/immersive-nodes-tree"
+import type {NodeTreeSnapshot, ParameterSnapshot, Socket as CoreSocket} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes-model-tree-external-store"
 import type {ParameterInput} from "./types"
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
+
+type ParameterStore = ReturnType<ImmersiveNodesModelTreeExternalStore.Output<NodeTreeSnapshot, ParameterSnapshot>["parameter"]>
 
 /** Проекция заимствованного снимка или Store в готовые параметры того же Document. */
 export declare namespace ImmersiveNodesProjectionParameter {
@@ -8,7 +11,7 @@ export declare namespace ImmersiveNodesProjectionParameter {
     nodeId: string
     snapshot: ParameterSnapshot
     sockets: readonly CoreSocket[]
-    store?: ExternalStore<ParameterSnapshot> | undefined
+    store?: ParameterStore | undefined
     connectedSocketKeys?: ReadonlySet<string> | undefined
     resolvedSocketSides?: ReadonlyMap<string, "left" | "right"> | undefined
     spacingBefore?: "small" | "medium" | undefined

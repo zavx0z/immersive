@@ -15,6 +15,8 @@
     }
   },
   "dependencies": {
+    "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
+    "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-nodes-parameter": "workspace:*",
     "@zavx0z/immersive-tech-json-metadata": "workspace:*",
     "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",
@@ -27,7 +29,6 @@
     "@zavx0z/immersive-nodes-socket": "workspace:*"
   },
   "devDependencies": {
-    "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-tech-json-value-own": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
     "@zavx0z/immersive-headless": "workspace:*",

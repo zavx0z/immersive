@@ -3,7 +3,6 @@ import {dirname, resolve} from "node:path"
 import {
   Parameter,
   createNodeTree,
-  createNodeTreeExternalStore,
   hydrateNodeTree,
   serializeNodeTreeDocument,
   type NodeTreeChange,
@@ -37,38 +36,6 @@ test("[NODETREE-001] один NodeTree владеет topology и exact Paramete
       parameterId: "value",
       parameterRevision: 1,
     }])
-  } finally {
-    tree.dispose()
-  }
-})
-
-test("[NODETREE-002] external snapshots and subscriptions project the same Store", () => {
-  const {tree, sourceValue} = createFixture()
-  try {
-    const store = createNodeTreeExternalStore(tree)
-    const before = store.getSnapshot()
-    expect(store.getSnapshot()).toBe(before)
-    expect(store.getSnapshot()).toBe(tree.getSnapshot())
-
-    const parameterStore = store.parameter("source", "value")
-    expect(store.parameter("source", "value")).toBe(parameterStore)
-    expect(parameterStore.getSnapshot()).toEqual(sourceValue.snapshot())
-    let treeNotifications = 0
-    let parameterNotifications = 0
-    const unsubscribeTree = store.subscribe(() => treeNotifications += 1)
-    const unsubscribeParameter = parameterStore.subscribe(() => parameterNotifications += 1)
-
-    sourceValue.set(3)
-    const after = store.getSnapshot()
-    expect(after).not.toBe(before)
-    expect(before.nodes[0]?.parameters[0]?.value).toBe(1)
-    expect(after.nodes[0]?.parameters[0]?.value).toBe(3)
-    expect(parameterStore.getSnapshot()).toEqual(sourceValue.snapshot())
-    expect(treeNotifications).toBe(1)
-    expect(parameterNotifications).toBe(1)
-
-    unsubscribeTree()
-    unsubscribeParameter()
   } finally {
     tree.dispose()
   }

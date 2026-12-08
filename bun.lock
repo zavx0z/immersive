@@ -25,6 +25,7 @@
         "@zavx0z/immersive-markdown-view": "workspace:*",
         "@zavx0z/immersive-nodes": "workspace:*",
         "@zavx0z/immersive-nodes-layout": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-node": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
         "@zavx0z/immersive-nodes-parameter": "workspace:*",
@@ -452,6 +453,7 @@
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-node-content": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
         "@zavx0z/immersive-nodes-node-parameter": "workspace:*",
@@ -694,6 +696,13 @@
         "@zavx0z/immersive-nodes-tree": "workspace:*",
       },
     },
+    "nodes/model/tree/external-store": {
+      "name": "@zavx0z/immersive-nodes-model-tree-external-store",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+      },
+    },
     "nodes/node": {
       "name": "@zavx0z/immersive-nodes-node",
       "version": "0.0.0",
@@ -713,6 +722,7 @@
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",
         "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
@@ -726,7 +736,9 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-node-parameter": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-ui-component-surface-pane": "workspace:*",
         "@zavx0z/immersive-ui-theme-icon-visibility-on": "workspace:*",
       },
@@ -736,7 +748,6 @@
         "@zavx0z/immersive-nodes-layout": "workspace:*",
         "@zavx0z/immersive-nodes-node": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
-        "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-ui-component-typography": "workspace:*",
       },
     },
@@ -768,8 +779,10 @@
         "@zavx0z/immersive-nodes-model-socket-metrics": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-resolve-kind": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-resolve-shape": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-socket": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-tech-json-metadata": "workspace:*",
         "@zavx0z/immersive-ui-component-button-basic": "workspace:*",
         "@zavx0z/immersive-ui-component-button-icon": "workspace:*",
@@ -785,7 +798,6 @@
         "@zavx0z/immersive-nodes-parameter-boolean-checkbox": "workspace:*",
         "@zavx0z/immersive-nodes-parameter-numeric-number": "workspace:*",
         "@zavx0z/immersive-nodes-parameter-text": "workspace:*",
-        "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-ui-component-typography": "workspace:*",
       },
     },
@@ -1068,9 +1080,11 @@
         "@zavx0z/immersive-nodes-model-socket-resolve-kind": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-resolve-shape": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-side": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",
         "@zavx0z/immersive-nodes-socket": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-tech-json-metadata": "workspace:*",
       },
       "devDependencies": {
@@ -1078,7 +1092,6 @@
         "@zavx0z/immersive-headless": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
         "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
-        "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
         "@zavx0z/immersive-ui-component-button-basic": "workspace:*",
       },
@@ -3509,6 +3522,8 @@
     "@zavx0z/immersive-nodes-model-socket-shapes": ["@zavx0z/immersive-nodes-model-socket-shapes@workspace:nodes/model/socket/shapes"],
 
     "@zavx0z/immersive-nodes-model-socket-side": ["@zavx0z/immersive-nodes-model-socket-side@workspace:nodes/model/socket/side"],
+
+    "@zavx0z/immersive-nodes-model-tree-external-store": ["@zavx0z/immersive-nodes-model-tree-external-store@workspace:nodes/model/tree/external-store"],
 
     "@zavx0z/immersive-nodes-node": ["@zavx0z/immersive-nodes-node@workspace:nodes/node"],
 

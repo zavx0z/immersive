@@ -4,6 +4,8 @@
 Parameter Store, областями графа, группами, ссылками шаблонов, изменениями,
 проекциями и переносимым документом. Модель работает без DOM, Layout и Renderer.
 Визуальное представление модели принадлежит `@zavx0z/immersive-nodes`.
+Снимки и адресные подписки для внешнего представления предоставляет
+[адаптер дерева](../model/tree/external-store/README.md).
 
 ## Модель и значения
 
@@ -42,8 +44,8 @@ Store сохраняет переданную identity Parameter. Значени
 | Категория | Предметы и сценарии |
 | --- | --- |
 | Модель | Топология и endpoint; вложенные Scope; группы и Frame; снимки; dispose |
-| Параметры | set/revision/no-op; единственный владелец и независимые Stores; владение JSON; тип и валидация; адресные подписки |
-| Изменения | Initial/append/full; reconcile с сохранением Stores; конфликт revision; added/removed/updated и Parameter delta |
+| Параметры | set/revision/no-op; единственный владелец и независимые Stores; владение JSON; тип и валидация |
+| Изменения | reconcile с сохранением Stores; конфликт revision; added/removed/updated и Parameter delta |
 | Проекции | Кэш, previous и очистка; единственный pending на поколение; stale async-результат |
 | Шаблоны и экземпляры | Ссылка готовой ноды на NodeTemplate; ссылка Scope на graph template |
 | Сохранение | Typed v2 round trip; неверный формат и order/byId; add/replace/remove/test; атомарный отказ и лимиты JSON Patch |
@@ -65,7 +67,7 @@ Scope и не создаёт тело подграфа. Поэтому шабл�
 
 ## Проверки и границы
 
-- [Базовый контракт](./tests/contract.test.ts): identity, внешние Stores, сохранение
+- [Базовый контракт](./tests/contract.test.ts): identity, сохранение
   и отсутствие графических зависимостей в production.
 - [Основа шаблонов](./tests/template-foundation.test.ts): typed Stores, references,
   round trip и сохранение identity при reconcile.

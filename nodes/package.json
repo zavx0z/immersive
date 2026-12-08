@@ -173,6 +173,7 @@
     "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*"
   },
   "dependencies": {
+    "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",

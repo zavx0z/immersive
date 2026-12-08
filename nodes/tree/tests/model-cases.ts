@@ -4,7 +4,6 @@ import {
   JsonPatchError,
   applyJsonPatch,
   createNodeTree,
-  createNodeTreeExternalStore,
   createValidatedParameter,
   encodeJsonPointerToken,
   equalNodeJsonValue,
@@ -262,58 +261,6 @@ function valueValidation(): StorybookAppWebPagePackageScenarioResult {
   } finally { unsubscribe() }
 }
 
-function subscriptions(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
-  const store = createNodeTreeExternalStore(tree)
-  const target = store.parameter("target", "value")
-  let treeNotifications = 0
-  let targetNotifications = 0
-  const unsubscribeTree = store.subscribe(() => treeNotifications += 1)
-  const unsubscribeTarget = target.subscribe(() => targetNotifications += 1)
-  try {
-    tree.parameter("source", "value").set(2)
-    const afterSource = {tree: treeNotifications, target: targetNotifications}
-    tree.parameter("target", "value").set(4)
-    const afterTarget = {tree: treeNotifications, target: targetNotifications}
-    const targetSnapshot = target.getSnapshot()
-    unsubscribeTarget()
-    unsubscribeTree()
-    tree.parameter("target", "value").set(6)
-    return {
-      input: {subscriptions: ["tree", "target/value"], writes: ["source=2", "target=4", "unsubscribe", "target=6"]},
-      result: {afterSource, afterTarget, afterUnsubscribe: {tree: treeNotifications, target: targetNotifications}, targetSnapshot, stableStore: target === store.parameter("target", "value")},
-    }
-  } finally {
-    unsubscribeTarget()
-    unsubscribeTree()
-    tree.dispose()
-  }
-}
-
-function topologyUpdates(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
-  const store = createNodeTreeExternalStore(tree)
-  const modes = [store.getTopologyUpdate().mode]
-  let notifications = 0
-  const unsubscribe = store.subscribeTopology(() => notifications += 1)
-  try {
-    tree.parameter("source", "value").set(2)
-    const afterValueWrite = notifications
-    tree.reconcile({expectedRevision: tree.revision, definition: {...tree.definition(), nodes: [...tree.nodes, {id: "appended"}]}})
-    modes.push(store.getTopologyUpdate().mode)
-    const appendDelta = store.getTopologyUpdate().delta
-    tree.reconcile({expectedRevision: tree.revision, definition: {...tree.definition(), nodes: tree.nodes.filter(node => node.id !== "appended")}})
-    modes.push(store.getTopologyUpdate().mode)
-    return {
-      input: {steps: ["value write", "append node", "remove node"]},
-      result: {modes, afterValueWrite, topologyNotifications: notifications, appendDelta, finalNodes: store.getTopologySnapshot().nodes.map(node => node.id)},
-    }
-  } finally {
-    unsubscribe()
-    tree.dispose()
-  }
-}
-
 function reconcileIdentity(): StorybookAppWebPagePackageScenarioResult {
   const tree = createNodeTree(basicDefinition())
   const value = tree.parameter("source", "value")
@@ -569,8 +516,6 @@ export const modelCases = {
   shared: shared,
   ownership: ownership,
   valueValidation: valueValidation,
-  subscriptions: subscriptions,
-  topologyUpdates: topologyUpdates,
   reconcileIdentity: reconcileIdentity,
   reconcileConflict: reconcileConflict,
   deltas: deltas,

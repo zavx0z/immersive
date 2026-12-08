@@ -299,6 +299,7 @@ Nodes.
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |
+| `nodes/model/tree/external-store` | `@zavx0z/immersive-nodes-model-tree-external-store` | Снимки и подписки заимствованного NodeTree |
 | `nodes/layout` | `@zavx0z/immersive-nodes-layout` | Алгоритмы расположения нод и Worker |
 | `nodes/layout/algorithm/compound` | `@zavx0z/immersive-nodes-layout-algorithm-compound` | Числовая упаковка измеренных карточек и вложенных контейнеров |
 | `nodes/layout/algorithm/compound/error` | `@zavx0z/immersive-nodes-layout-algorithm-compound-error` | Причина отказа упаковки и исходное свидетельство нарушения |
