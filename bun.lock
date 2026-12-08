@@ -1080,6 +1080,7 @@
         "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
         "@zavx0z/immersive-nodes-tree": "workspace:*",
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
+        "@zavx0z/immersive-ui-component-button-basic": "workspace:*",
       },
     },
     "nodes/projection/parameter/presentation": {
