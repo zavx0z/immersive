@@ -246,12 +246,6 @@
       "browser": "./dist/nodes/spatial/tree/index.js",
       "default": "./dist/nodes/spatial/tree/index.js"
     },
-    "./nodes/routing": {
-      "source": "./nodes/shared/routing/index.ts",
-      "types": "./dist/nodes/shared/routing/index.d.ts",
-      "browser": "./dist/nodes/shared/routing/index.js",
-      "default": "./dist/nodes/shared/routing/index.js"
-    },
     "./compiler": {
       "source": "./compiler/index.ts",
       "types": "./dist/compiler/index.d.ts",
