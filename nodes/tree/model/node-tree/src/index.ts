@@ -6,15 +6,10 @@
 
 @packageDocumentation
 */
-import {
-  equalNodeJsonValue,
-  ownNodeJsonValue,
-  ownNodeValueType,
-  type NodeJsonValue,
-  type NodeValueType,
-  type ParameterReference,
-  type ParameterSnapshot,
-} from "../../parameter/src/index.ts"
+import equalNodeJsonValue from "@zavx0z/immersive-tech-json-value-equal"
+import ownNodeJsonValue, {type ImmersiveTechJsonValueOwn} from "@zavx0z/immersive-tech-json-value-own"
+import ownNodeValueType, {type ImmersiveNodesModelParameterValueType} from "@zavx0z/immersive-nodes-model-parameter-value-type"
+import type {ImmersiveNodesModelParameterStore} from "@zavx0z/immersive-nodes-model-parameter-store"
 import type {
   NodeTreeProjectionRequest,
   NodeTreeProjector,
@@ -32,6 +27,21 @@ export {
 } from "./document.ts"
 
 const MAX_GENERATION_CAPTURE_ATTEMPTS = 25
+
+/** Неизменяемые JSON-данные графа. */
+export type NodeJsonValue = ImmersiveTechJsonValueOwn.Input[0]
+
+/** JSON-объект со строковыми ключами для адресуемых данных графа. */
+export type NodeJsonObject = Extract<NodeJsonValue, Readonly<{[key: string]: NodeJsonValue}>>
+
+/** Переносимая идентичность типа параметра или сокета. */
+export type NodeValueType = ImmersiveNodesModelParameterValueType.Output
+
+/** Снимок значения и представления одного параметра. */
+export type ParameterSnapshot<T extends NodeJsonValue = NodeJsonValue, TPresentation extends NodeJsonValue = NodeJsonValue> = ReturnType<ImmersiveNodesModelParameterStore.Output<T, TPresentation>["snapshot"]>
+
+/** Заимствованная ссылка, которую дерево читает и наблюдает по подписке. */
+export type ParameterReference<T extends NodeJsonValue = NodeJsonValue, TPresentation extends NodeJsonValue = NodeJsonValue> = Pick<ImmersiveNodesModelParameterStore.Output<T, TPresentation>, "id" | "revision" | "value" | "presentation" | "valueType" | "snapshot" | "subscribe">
 
 export type Frame<TMetadata extends NodeJsonValue = NodeJsonValue> = Readonly<{
   id: string

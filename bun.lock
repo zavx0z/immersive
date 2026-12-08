@@ -25,6 +25,7 @@
         "@zavx0z/immersive-markdown-view": "workspace:*",
         "@zavx0z/immersive-nodes": "workspace:*",
         "@zavx0z/immersive-nodes-layout": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-node": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
@@ -467,6 +468,7 @@
         "@zavx0z/immersive-markdown-view": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",
         "@zavx0z/immersive-renderer-html": "workspace:*",
@@ -702,6 +704,9 @@
       "dependencies": {
         "@zavx0z/immersive-nodes-tree": "workspace:*",
       },
+      "devDependencies": {
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+      },
     },
     "nodes/node": {
       "name": "@zavx0z/immersive-nodes-node",
@@ -721,6 +726,7 @@
         "@zavx0z/immersive-nodes-geometry-node-plan": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",
@@ -828,6 +834,7 @@
         "@zavx0z/immersive-dom": "workspace:*",
         "@zavx0z/immersive-headless": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
         "@zavx0z/immersive-nodes-node-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
@@ -1065,9 +1072,11 @@
       "devDependencies": {
         "@zavx0z/immersive-headless": "workspace:*",
         "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
         "@zavx0z/immersive-nodes-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-socket": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
       },
     },
     "nodes/projection/parameter": {

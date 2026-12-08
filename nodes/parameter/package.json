@@ -29,6 +29,7 @@
     "@zavx0z/immersive-nodes-node-parameter": "workspace:*",
     "@zavx0z/immersive-headless": "workspace:*",
     "@zavx0z/immersive-nodes-socket": "workspace:*",
+    "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
     "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
     "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",

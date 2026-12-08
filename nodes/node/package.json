@@ -38,6 +38,7 @@
     "@zavx0z/immersive-ui-component-typography": "workspace:*",
     "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
+    "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",

@@ -1,8 +1,9 @@
 # Дерево нодов
 
-`@zavx0z/immersive-nodes-tree` владеет живой моделью графа: Node, Socket, Link, Frame,
-Parameter Store, областями графа, группами, ссылками шаблонов, изменениями,
-проекциями и переносимым документом. Модель работает без DOM, Layout и Renderer.
+`@zavx0z/immersive-nodes-tree` владеет топологией графа, снимками, проекциями и
+переносимым документом. Значения нод принадлежат переданным
+[Parameter Store](../model/parameter/store/index.ts).
+Модель работает без DOM, Layout и Renderer.
 Визуальное представление модели принадлежит `@zavx0z/immersive-nodes`.
 Снимки и адресные подписки для внешнего представления предоставляет
 [адаптер дерева](../model/tree/external-store/README.md).
@@ -10,7 +11,8 @@ Parameter Store, областями графа, группами, ссылкам
 ## Модель и значения
 
 ```typescript
-import {Parameter, createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
 
 const value = new Parameter("value", 1)
 const tree = createNodeTree({

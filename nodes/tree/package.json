@@ -13,7 +13,6 @@
       "browser": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./parameter": "./model/parameter/index.ts",
     "./node-tree": "./model/node-tree/index.ts",
     "./projection-types": {
       "source": "./model/projection/index.ts",

@@ -1,6 +1,7 @@
 import {expect, test} from "bun:test"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
-import {createNodeTree, Parameter} from "@zavx0z/immersive-nodes-tree"
+import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 
 test("Общие и адресные снимки используют исходное дерево", () => {
   const {tree, sourceValue} = createFixture("labels")

@@ -8,7 +8,8 @@ import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
 import type {GraphViewProps, GraphMeasuredLayout, GraphMeasurement} from "@zavx0z/immersive-nodes/view"
 import type {NodeTreeStore} from "@zavx0z/immersive-nodes/view/tree"
-import {createNodeTree, Parameter} from "@zavx0z/immersive-nodes-tree"
+import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 
 const root = resolve(import.meta.dir, "../../..")

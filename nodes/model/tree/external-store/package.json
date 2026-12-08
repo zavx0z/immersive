@@ -21,5 +21,8 @@
   },
   "dependencies": {
     "@zavx0z/immersive-nodes-tree": "workspace:*"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*"
   }
 }

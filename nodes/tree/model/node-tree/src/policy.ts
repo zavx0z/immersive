@@ -1,9 +1,11 @@
 import type {
   Node,
+  NodeJsonValue,
   NodeTreeDefinition,
   NodeTreeTopologyDelta,
+  NodeValueType,
+  ParameterReference,
 } from "./index.ts"
-import type {NodeJsonValue, NodeValueType, ParameterReference} from "../../parameter/src/index.ts"
 
 export type InternalNodeAppendPlan = Readonly<{
   delta: NodeTreeTopologyDelta

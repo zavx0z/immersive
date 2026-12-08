@@ -1,17 +1,17 @@
+import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+import equalNodeJsonValue from "@zavx0z/immersive-tech-json-value-equal"
+import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
+import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import {
-  Parameter,
   JSON_PATCH_LIMITS,
   JsonPatchError,
   applyJsonPatch,
   createNodeTree,
   createValidatedParameter,
   encodeJsonPointerToken,
-  equalNodeJsonValue,
   hydrateNodeTree,
   instantiateGraphTemplate,
   instantiateNodeTemplate,
-  ownNodeJsonValue,
-  ownNodeValueType,
   serializeNodeTreeDocument,
   type NodeJsonValue,
   type NodeTemplate,

@@ -1,3 +1,6 @@
+import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
+import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import {
   FoundationNodeTree,
   NodeTree,
@@ -7,21 +10,16 @@ import {
   type Node,
   type NodeGroup,
   type NodeInstanceReference,
+  type NodeJsonValue,
   type NodeTemplate,
   type NodeTreeDefinition,
   type NodeTreeEntityAddress,
   type NodeTreeTopLevelEntityKind,
   type NodeTreeTopologyDelta,
-  type Socket,
-} from "../model/node-tree/src/index.ts"
-import {
-  Parameter,
-  ownNodeJsonValue,
-  ownNodeValueType,
-  type NodeJsonValue,
   type NodeValueType,
   type ParameterReference,
-} from "../model/parameter/src/index.ts"
+  type Socket,
+} from "../model/node-tree/src/index.ts"
 import {
   cancelNodeTreePolicy,
   stageNodeTreePolicy,

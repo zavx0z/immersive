@@ -299,6 +299,7 @@ Nodes.
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |
+| `nodes/model/parameter/store` | `@zavx0z/immersive-nodes-model-parameter-store` | Значение Parameter, его снимки и подписки |
 | `nodes/model/tree/external-store` | `@zavx0z/immersive-nodes-model-tree-external-store` | Снимки и подписки заимствованного NodeTree |
 | `nodes/layout` | `@zavx0z/immersive-nodes-layout` | Алгоритмы расположения нод и Worker |
 | `nodes/layout/algorithm/compound` | `@zavx0z/immersive-nodes-layout-algorithm-compound` | Числовая упаковка измеренных карточек и вложенных контейнеров |
@@ -421,10 +422,12 @@ nodes/
 │   └── shared/                # Общие типы, геометрия и правила представления
 ├── link/src/
 ├── shared/
+├── model/
+│   ├── parameter/store/       # @zavx0z/immersive-nodes-model-parameter-store
+│   └── tree/external-store/    # @zavx0z/immersive-nodes-model-tree-external-store
 ├── tree/                      # @zavx0z/immersive-nodes-tree
 │   ├── model/
 │   │   ├── node-tree/src/
-│   │   ├── parameter/src/
 │   │   └── projection/src/
 │   ├── persistence/
 │   │   ├── serialization/src/

@@ -1,6 +1,5 @@
-import type {NodeTreeDocument} from "./index.ts"
-import type {Parameter} from "../../parameter/src/index.ts"
-import type {NodeJsonObject, NodeJsonValue} from "../../parameter/src/index.ts"
+import type Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+import type {NodeJsonObject, NodeJsonValue, NodeTreeDocument} from "./index.ts"
 
 export const NODE_TREE_DOCUMENT_FORMAT_VERSION = 2 as const
 

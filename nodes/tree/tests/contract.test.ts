@@ -1,7 +1,7 @@
 import {expect, test} from "bun:test"
 import {dirname, resolve} from "node:path"
+import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import {
-  Parameter,
   createNodeTree,
   hydrateNodeTree,
   serializeNodeTreeDocument,
