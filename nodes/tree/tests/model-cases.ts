@@ -2,13 +2,13 @@ import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import equalNodeJsonValue from "@zavx0z/immersive-tech-json-value-equal"
 import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
 import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
+import applyJsonPatch from "@zavx0z/immersive-tech-json-patch"
+import JsonPatchError from "@zavx0z/immersive-tech-json-patch-error"
+import JSON_PATCH_LIMITS from "@zavx0z/immersive-tech-json-patch-limits"
+import encodeJsonPointerToken from "@zavx0z/immersive-tech-json-pointer-token"
 import {
-  JSON_PATCH_LIMITS,
-  JsonPatchError,
-  applyJsonPatch,
   createNodeTree,
   createValidatedParameter,
-  encodeJsonPointerToken,
   hydrateNodeTree,
   instantiateGraphTemplate,
   instantiateNodeTemplate,

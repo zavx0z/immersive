@@ -307,6 +307,7 @@ Nodes.
 | `nodes/parameter` | `@zavx0z/immersive-nodes-parameter` | Представления параметров и проекция внешнего Parameter Store |
 | `nodes/socket` | `@zavx0z/immersive-nodes-socket` | Адресуемый Socket и его визуальные предустановки |
 | `nodes/node` | `@zavx0z/immersive-nodes-node` | DiagramNode, ParameterNode и ContentNode на основе Pane |
+| `tech/json/pointer/token` | `@zavx0z/immersive-tech-json-pointer-token` | Кодирование части JSON Pointer |
 | `headless` | `@zavx0z/immersive-headless` | Нативная отрисовка компонентов в живой DOM и PNG без браузера |
 | `devtool` | `@zavx0z/immersive-devtool` | Диагностика Document, состояния элементов и результатов Renderer |
 
@@ -430,8 +431,7 @@ nodes/
 │   │   ├── node-tree/src/
 │   │   └── projection/src/
 │   ├── persistence/
-│   │   ├── serialization/src/
-│   │   └── json-patch/src/
+│   │   └── serialization/src/
 │   ├── shared/
 │   └── tests/
 ├── layout/                    # @zavx0z/immersive-nodes-layout

@@ -90,6 +90,12 @@
       "browser": "./dist/tech/svg/encode/index.js",
       "default": "./dist/tech/svg/encode/index.js"
     },
+    "./tech/json/pointer/token": {
+      "source": "./tech/json/pointer/token/index.ts",
+      "types": "./dist/tech/json/pointer/token/index.d.ts",
+      "browser": "./dist/tech/json/pointer/token/index.js",
+      "default": "./dist/tech/json/pointer/token/index.js"
+    },
     "./ui/icons": {
       "source": "./ui/theme/icon/index.ts",
       "types": "./dist/ui/theme/icon/index.d.ts",
@@ -785,6 +791,7 @@
     "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
+    "@zavx0z/immersive-tech-json-pointer-token": "workspace:*",
     "@zavx0z/immersive-tech-svg-encode": "workspace:*",
     "@zavx0z/immersive-ui-theme-icon": "workspace:*",
     "@zavx0z/immersive-jsx-slot-child": "workspace:*",

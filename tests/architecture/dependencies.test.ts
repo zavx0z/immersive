@@ -58,6 +58,7 @@ const basePackageDirectories = Object.freeze({
   "@zavx0z/immersive-nodes-layout-algorithm-compound": "nodes/layout/algorithm/compound",
   "@zavx0z/immersive-nodes-layout-algorithm-compound-error": "nodes/layout/algorithm/compound/error",
   "@zavx0z/immersive-nodes": "nodes",
+  "@zavx0z/immersive-tech-json-pointer-token": "tech/json/pointer/token",
   "@zavx0z/immersive-devtool": "devtool",
 } as const)
 
@@ -144,6 +145,7 @@ const baseAllowedInternalDependencies: Readonly<Record<StorybookPackageName, rea
     "@zavx0z/immersive-nodes-layout-prism-tree": ["@zavx0z/immersive-nodes-layout-algorithm-compound", "@zavx0z/immersive-nodes-layout-algorithm-compound-error"],
     "@zavx0z/immersive-nodes-layout-algorithm-compound": ["@zavx0z/immersive-nodes-layout", "@zavx0z/immersive-nodes-layout-algorithm-compound-error"],
     "@zavx0z/immersive-nodes-layout-algorithm-compound-error": [],
+    "@zavx0z/immersive-tech-json-pointer-token": [],
     "@zavx0z/immersive-nodes": [
       "@zavx0z/immersive-space",
       "@zavx0z/immersive-engine",
