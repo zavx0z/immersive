@@ -113,33 +113,6 @@ export function requirePortableNodeTreeDocument(value: NodeJsonValue): PortableN
   return value as unknown as PortableNodeTreeDocument
 }
 
-/** Computes the canonical document version from its actual entity fields. */
-export function requiredNodeTreeDocumentFormatVersion(document: NodeJsonObject): 1 | 2 {
-  const frames = document["frames"]
-  const nodes = document["nodes"]
-  if (!isOrdered(frames) || !isOrdered(nodes)) return 1
-  if (orderedSize(document["scopes"]) > 0 || orderedSize(document["groups"]) > 0 ||
-    orderedSize(document["templates"]) > 0) return 2
-  const frameValues = Object.values(frames["byId"] as NodeJsonObject)
-  if (frameValues.some((frame) => isObject(frame) &&
-    (frame["scopeId"] !== undefined || frame["groupId"] !== undefined))) return 2
-  const nodeValues = Object.values(nodes["byId"] as NodeJsonObject)
-  return nodeValues.some((node) => isObject(node) && (
-    node["scopeId"] !== undefined || node["groupId"] !== undefined || node["instance"] !== undefined ||
-    orderedContainsValueType(node["parameters"]) || orderedContainsValueType(node["sockets"])
-  )) ? 2 : 1
-}
-
-function orderedSize(value: NodeJsonValue | undefined): number {
-  return isOrdered(value) ? Object.keys(value["byId"]).length : 0
-}
-
-function orderedContainsValueType(value: NodeJsonValue | undefined): boolean {
-  if (!isOrdered(value)) return false
-  return Object.values(value["byId"] as NodeJsonObject).some((entry) =>
-    isObject(entry) && entry["valueType"] !== undefined)
-}
-
 function validateOrdered(
   value: NodeJsonValue | undefined,
   label: string,
