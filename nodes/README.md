@@ -7,8 +7,8 @@ GraphEditor использует тот же GraphView и добавляет у�
 ## Состав
 
 Пакеты сокетов и параметров владеют своими production-компонентами и проверками.
-DiagramNode, ParameterNode и ContentNode принадлежат `@zavx0z/immersive-nodes-node`. Frame, Link
-и GraphView показывают переданную сцену; GraphEditor связывает просмотр со Store
+DiagramNode, ParameterNode и ContentNode принадлежат `@zavx0z/immersive-nodes-node`.
+[Frame](frame/README.md) показывает рамку из готовой геометрии. Link и GraphView показывают переданную сцену; GraphEditor связывает просмотр со Store
 и числовой раскладкой.
 Публичные TSX и их стили служат источником для принадлежащих компонентам
 сценариев и проверок. Path и Collection передают действия вызывающему

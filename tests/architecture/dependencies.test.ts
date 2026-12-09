@@ -46,6 +46,7 @@ const basePackageDirectories = Object.freeze({
   "@zavx0z/immersive-audio": "audio",
   "@zavx0z/immersive-space": "space",
   "@zavx0z/immersive-ui-component": "ui/component",
+  "@zavx0z/immersive-nodes-frame": "nodes/frame",
   "@zavx0z/immersive-nodes-node": "nodes/node",
   "@zavx0z/immersive-headless": "headless",
   "@zavx0z/immersive-nodes-parameter": "nodes/parameter",
@@ -166,7 +167,9 @@ const baseAllowedInternalDependencies: Readonly<Record<StorybookPackageName, rea
     "@zavx0z/immersive-nodes-layout-algorithm-compound": ["@zavx0z/immersive-nodes-layout", "@zavx0z/immersive-nodes-layout-algorithm-compound-error"],
     "@zavx0z/immersive-nodes-layout-algorithm-compound-error": [],
     "@zavx0z/immersive-tech-json-pointer-token": [],
+    "@zavx0z/immersive-nodes-frame": ["@zavx0z/immersive-jsx-compiler-session", "@zavx0z/immersive-nodes-layout", "@zavx0z/immersive-template"],
     "@zavx0z/immersive-nodes": [
+      "@zavx0z/immersive-nodes-frame",
       "@zavx0z/immersive-space",
       "@zavx0z/immersive-engine",
       "@zavx0z/immersive-browser",

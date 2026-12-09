@@ -298,6 +298,7 @@ Nodes.
 | `space` | `@zavx0z/immersive-space` | `Object`, `Asset`, `Group`, `Mesh`, `Line`, `Text`, `Light`, `Animation`, `Geometry`, `Material` |
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
+| `nodes/frame` | `@zavx0z/immersive-nodes-frame` | Показывает рамку группы по готовой геометрии Layout |
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |
 | `nodes/model/parameter/store` | `@zavx0z/immersive-nodes-model-parameter-store` | Значение Parameter, его снимки и подписки |
 | `nodes/model/tree/external-store` | `@zavx0z/immersive-nodes-model-tree-external-store` | Снимки и подписки заимствованного NodeTree |

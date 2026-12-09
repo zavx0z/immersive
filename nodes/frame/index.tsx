@@ -5,9 +5,9 @@ Frame отображает границы и подпись группы из г
 @packageDocumentation
 */
 
-import type {FrameProps} from "./contract/input.ts"
+import type {ImmersiveNodesFrame as Contract} from "./contract"
 
-export type {FrameProps} from "./contract/input.ts"
+export type {ImmersiveNodesFrame} from "./contract"
 
 /**
 Представление группы в общей проекции дерева.
@@ -16,7 +16,7 @@ export type {FrameProps} from "./contract/input.ts"
 
 @property [parentFrameId] - Отношение к другой Frame в модели; не создаёт отдельный жизненный цикл.
 */
-export function Frame(props: FrameProps) {
+export default function Frame(props: Contract.Input): Contract.Output {
   if (props.id.trim().length === 0) throw new TypeError("Frame id must be non-empty")
   if (props.label.trim().length === 0) throw new TypeError(`Frame ${props.id} label must be non-empty`)
   return <section

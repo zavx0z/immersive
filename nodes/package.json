@@ -49,18 +49,6 @@
       "browser": "./dist/editor/contract/input.js",
       "default": "./dist/editor/contract/input.js"
     },
-    "./frame": {
-      "source": "./frame/index.tsx",
-      "types": "./dist/frame/index.d.ts",
-      "browser": "./dist/frame/index.js",
-      "default": "./dist/frame/index.js"
-    },
-    "./frame/contract/input": {
-      "source": "./frame/contract/input.ts",
-      "types": "./dist/frame/contract/input.d.ts",
-      "browser": "./dist/frame/contract/input.js",
-      "default": "./dist/frame/contract/input.js"
-    },
     "./link": {
       "source": "./link/index.tsx",
       "types": "./dist/link/index.d.ts",
@@ -112,7 +100,7 @@
   },
   "scripts": {
     "typecheck": "tsc --project tsconfig.json --pretty false",
-    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./tests ./spatial/tests ./frame/tests ./view/tests ./frame/spec ./marker/arrow/spec && BUN_OPTIONS=--conditions=source bun test --parallel ./spatial/tree/tests",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./tests ./spatial/tests ./view/tests ./marker/arrow/spec && BUN_OPTIONS=--conditions=source bun test --parallel ./spatial/tree/tests",
     "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
   },
   "peerDependencies": {
@@ -174,6 +162,7 @@
     "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*"
   },
   "dependencies": {
+    "@zavx0z/immersive-nodes-frame": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*",

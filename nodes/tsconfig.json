@@ -8,8 +8,6 @@
     "spatial/**/*.ts",
     "spatial/**/*.tsx",
     "index.ts",
-    "frame/**/*.ts",
-    "frame/**/*.tsx",
     "link/**/*.ts",
     "link/**/*.tsx",
     "view/**/*.ts",

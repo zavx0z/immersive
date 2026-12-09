@@ -1,0 +1,34 @@
+{
+  "name": "@zavx0z/immersive-nodes-frame",
+  "label": "Frame",
+  "version": "0.0.0",
+  "description": "Показывает рамку группы по готовой геометрии Layout",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.tsx",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel --preload @zavx0z/immersive-headless/preload ./spec && BUN_OPTIONS=--conditions=source bun test --parallel ./tests",
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+    "@zavx0z/immersive-nodes-layout": "workspace:*",
+    "@zavx0z/immersive-template": "workspace:*"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-dom": "workspace:*",
+    "@zavx0z/immersive-headless": "workspace:*",
+    "@zavx0z/immersive-jsx": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+    "@zavx0z/immersive-ui-component-typography": "workspace:*"
+  }
+}

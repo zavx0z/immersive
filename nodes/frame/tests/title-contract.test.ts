@@ -12,7 +12,7 @@ Bun.plugin(createJsxBunPlugin({
   sourceRoots: [resolve(root, "nodes/projection/parameter"), resolve(root, "nodes"), resolve(root, "ui")],
 }))
 
-const {Frame} = await import("@zavx0z/immersive-nodes/frame")
+const {default: Frame} = await import("@zavx0z/immersive-nodes-frame")
 
 test("[NODES-TITLE-001-FRAME] Frame не распространяет tooltip на всю поверхность", () => {
   const frame = mount(Frame, {

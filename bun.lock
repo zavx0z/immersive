@@ -455,6 +455,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-engine": "workspace:*",
+        "@zavx0z/immersive-nodes-frame": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-layout-prism-tree": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
@@ -506,6 +507,22 @@
         "@zavx0z/immersive-template",
         "@zavx0z/immersive-ui-component",
       ],
+    },
+    "nodes/frame": {
+      "name": "@zavx0z/immersive-nodes-frame",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+        "@zavx0z/immersive-nodes-layout": "workspace:*",
+        "@zavx0z/immersive-template": "workspace:*",
+      },
+      "devDependencies": {
+        "@zavx0z/immersive-dom": "workspace:*",
+        "@zavx0z/immersive-headless": "workspace:*",
+        "@zavx0z/immersive-jsx": "workspace:*",
+        "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+        "@zavx0z/immersive-ui-component-typography": "workspace:*",
+      },
     },
     "nodes/geometry/node/field-height": {
       "name": "@zavx0z/immersive-nodes-geometry-node-field-height",
@@ -3578,6 +3595,8 @@
     "@zavx0z/immersive-markdown-view": ["@zavx0z/immersive-markdown-view@workspace:markdown/view"],
 
     "@zavx0z/immersive-nodes": ["@zavx0z/immersive-nodes@workspace:nodes"],
+
+    "@zavx0z/immersive-nodes-frame": ["@zavx0z/immersive-nodes-frame@workspace:nodes/frame"],
 
     "@zavx0z/immersive-nodes-geometry-node-field-height": ["@zavx0z/immersive-nodes-geometry-node-field-height@workspace:nodes/geometry/node/field-height"],
 

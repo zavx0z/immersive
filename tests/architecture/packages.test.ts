@@ -32,6 +32,7 @@ const basePackages = Object.freeze([
   ["audio", "@zavx0z/immersive-audio", "Воспроизведение аудиофайла в нативном документе приложения"],
   ["space", "@zavx0z/immersive-space", "Объекты сцены, ресурсы, группы, сетки, линии, текст, свет, анимация, геометрия и материалы"],
   ["nodes", "@zavx0z/immersive-nodes", "Общее представление GraphView, GraphEditor, Frame и Link"],
+  ["nodes/frame", "@zavx0z/immersive-nodes-frame", "Показывает рамку группы по готовой геометрии Layout"],
   ["nodes/tree", "@zavx0z/immersive-nodes-tree", "Живая модель NodeTree, хранилища параметров, снимки и сохранение"],
   ["nodes/model/parameter/store", "@zavx0z/immersive-nodes-model-parameter-store", "Хранит значение параметра, выпускает снимки и уведомляет подписчиков после изменения"],
   ["nodes/model/parameter/validated", "@zavx0z/immersive-nodes-model-parameter-validated", "Создаёт параметр с проверкой значения перед записью"],

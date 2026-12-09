@@ -3,7 +3,7 @@ import {useMemo, useSyncExternalStore} from "@zavx0z/immersive-component/authori
 import {composeSlot} from "@zavx0z/immersive-component/authoring"
 import {Grid} from "@zavx0z/immersive-space/gizmo/grid"
 import {SpatialVolumes, type SpatialVolumeMaterialDefaults} from "@zavx0z/immersive-space/shape/volumes"
-import {Frame} from "@zavx0z/immersive-nodes/frame"
+import Frame from "@zavx0z/immersive-nodes-frame"
 import type {SpatialTreeState, SpatialTreeSnapshot} from "../contract/controller.ts"
 import {SPATIAL_TREE_HEADER, type SpatialTreeDisplay} from "./scene.ts"
 
