@@ -10,6 +10,8 @@ import equalNodeJsonValue from "@zavx0z/immersive-tech-json-value-equal"
 import ownNodeJsonValue, {type ImmersiveTechJsonValueOwn} from "@zavx0z/immersive-tech-json-value-own"
 import ownNodeValueType, {type ImmersiveNodesModelParameterValueType} from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import type {ImmersiveNodesModelParameterStore} from "@zavx0z/immersive-nodes-model-parameter-store"
+import NodeTreeRevisionConflictError from "@zavx0z/immersive-nodes-model-tree-error-revision-conflict"
+import StaleNodeTreeProjectionError from "@zavx0z/immersive-nodes-model-tree-error-stale-projection"
 import type {
   NodeTreeProjectionRequest,
   NodeTreeProjector,
@@ -408,28 +410,6 @@ type CompletedProjection = Readonly<{
 type ProjectionCacheEntry = {
   completed?: CompletedProjection
   pending: Map<string, Promise<unknown>>
-}
-
-/** Projection finished after the live tree moved to a newer revision. */
-export class StaleNodeTreeProjectionError extends Error {
-  constructor(
-    readonly sourceRevision: number,
-    readonly currentRevision: number,
-  ) {
-    super(`Stale NodeTree projection: ${sourceRevision} < ${currentRevision}`)
-    this.name = "StaleNodeTreeProjectionError"
-  }
-}
-
-/** A structural authoring request was based on an older live tree revision. */
-export class NodeTreeRevisionConflictError extends Error {
-  constructor(
-    readonly expectedRevision: number,
-    readonly currentRevision: number,
-  ) {
-    super(`NodeTree revision conflict: expected ${expectedRevision}, current ${currentRevision}`)
-    this.name = "NodeTreeRevisionConflictError"
-  }
 }
 
 type ParameterSubscription<TParameter extends ParameterReference> = Readonly<{

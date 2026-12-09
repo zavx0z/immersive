@@ -1,6 +1,8 @@
 import {expect, test} from "bun:test"
 import {dirname, resolve} from "node:path"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+import NodeTreeRevisionConflictError from "@zavx0z/immersive-nodes-model-tree-error-revision-conflict"
+import StaleNodeTreeProjectionError from "@zavx0z/immersive-nodes-model-tree-error-stale-projection"
 import {
   createNodeTree,
   hydrateNodeTree,
@@ -57,6 +59,21 @@ test("[NODETREE-003] serialization preserves stable ids, values and relations", 
     expect(serializeNodeTreeDocument(hydrated.document())).toBe(serialized)
   } finally {
     hydrated.dispose()
+    tree.dispose()
+  }
+})
+
+test("Tree бросает ошибки из их публичных пакетов", async () => {
+  const {tree, sourceValue} = createFixture()
+  try {
+    const revision = tree.revision
+    const pending = tree.project({project: () => 1}, {cacheKey: "scoped-stale-error", context: null})
+    sourceValue.set(2)
+
+    await expect(pending).rejects.toBeInstanceOf(StaleNodeTreeProjectionError)
+    expect(() => tree.reconcile({expectedRevision: revision, definition: tree.definition()}))
+      .toThrow(NodeTreeRevisionConflictError)
+  } finally {
     tree.dispose()
   }
 })

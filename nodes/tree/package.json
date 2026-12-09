@@ -25,6 +25,8 @@
     "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-error-revision-conflict": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-error-stale-projection": "workspace:*",
     "@zavx0z/immersive-tech-json-patch": "workspace:*"
   },
   "devDependencies": {
