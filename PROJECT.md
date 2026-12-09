@@ -301,6 +301,7 @@ Nodes.
 | `nodes/marker/arrow` | `@zavx0z/immersive-nodes-marker-arrow` | Рисует открытый или заполненный наконечник в контексте конца связи |
 | `nodes/marker/geometry` | `@zavx0z/immersive-nodes-marker-geometry` | Вычисляет точки и контур наконечника готового маршрута |
 | `nodes/marker/slot` | `@zavx0z/immersive-nodes-marker-slot` | Размещает переданный маркер на конце готового маршрута |
+| `nodes/routing/link/path` | `@zavx0z/immersive-nodes-routing-link-path` | Проецирует маршрут связи и сохраняет касательные её концов |
 | `nodes/routing/cubic/trim` | `@zavx0z/immersive-nodes-routing-cubic-trim` | Обрезает кубическую цепочку на заданную длину с обоих концов |
 | `nodes/frame` | `@zavx0z/immersive-nodes-frame` | Показывает рамку группы по готовой геометрии Layout |
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |

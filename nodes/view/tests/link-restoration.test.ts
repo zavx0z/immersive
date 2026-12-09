@@ -12,7 +12,7 @@ import type {GraphViewProps, GraphLayoutComputer} from "@zavx0z/immersive-nodes/
 
 const workspace = resolve(import.meta.dir, "../../..")
 Bun.plugin(createJsxBunPlugin({cwd: workspace, persistent: true, sourceRoots: ["nodes", "ui"].map(path => resolve(workspace, path))}))
-const {createCubicLinkRoute} = await import("@zavx0z/immersive-nodes/routing/link-path")
+const {default: projectLinkRoute} = await import("@zavx0z/immersive-nodes-routing-link-path")
 const {GraphView} = await import("@zavx0z/immersive-nodes/view")
 const {graphInput} = await import("./measured.fixture.tsx")
 const font = new TrueTypeFont(await Bun.file(resolve(workspace, "engine/static/font/inter-regular.ttf")).arrayBuffer())
@@ -56,7 +56,7 @@ test("[GRAPH-LINK-RESTORATION] measured links возвращаются посл�
     return {bounds: {x: 0, y: 0, width: 8000, height: 500},
       nodes: nodes.map((node, index) => ({...node, x: index * 500, y: 10})),
       links: Array.from({length: 20}, (_, index) => ({id: `edge-${index}`, title: `Связь ${index}`,
-        route: createCubicLinkRoute([{startPoint: {x: index * 400, y: 150}, controlPoints: [{x: index * 400 + 100, y: 100}, {x: index * 400 + 200, y: 200}], endPoint: {x: index * 400 + 300, y: 150}}]),
+        route: projectLinkRoute.createCubicLinkRoute([{startPoint: {x: index * 400, y: 150}, controlPoints: [{x: index * 400 + 100, y: 100}, {x: index * 400 + 200, y: 200}], endPoint: {x: index * 400 + 300, y: 150}}]),
       })),
     }
   }

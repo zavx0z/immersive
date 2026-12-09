@@ -1,10 +1,10 @@
 import socketKey from "@zavx0z/immersive-nodes-model-socket-key"
 import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
-import {
-  projectLinkRoute,
-  type LinkRoute,
-} from "@zavx0z/immersive-nodes/routing/link-path"
+import projectLinkRoute, {type ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
+
+/** Маршрут ребра из Layout, сохраняемый в геометрии графа по идентификатору, из {@link ImmersiveNodesRoutingLinkPath.Input}. */
+type LinkRoute = ImmersiveNodesRoutingLinkPath.Input
 
 export type NodePoint = Readonly<{x: number; y: number}>
 import nodeSocketLayoutPortId from "@zavx0z/immersive-nodes-geometry-node-port-id"

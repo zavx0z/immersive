@@ -2,7 +2,7 @@ import nodeSocketLayoutPortId from "@zavx0z/immersive-nodes-geometry-node-port-i
 import DiagramNode from "@zavx0z/immersive-nodes-node-diagram"
 import type {GraphNodeProps, GraphInput, GraphLayoutComputer} from "@zavx0z/immersive-nodes/view"
 import {layoutTopDown} from "@zavx0z/immersive-nodes-layout/top-down"
-import {createCubicLinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+import projectLinkRoute from "@zavx0z/immersive-nodes-routing-link-path"
 import {GraphEditor, type GraphEditorProps} from "@zavx0z/immersive-nodes/editor"
 import type {NodeTreeStore} from "@zavx0z/immersive-nodes/view/tree"
 import {layoutFixed} from "@zavx0z/immersive-nodes-layout/fixed"
@@ -46,7 +46,7 @@ export const measuredLayout: GraphLayoutComputer = nodes => {
   return {
     bounds: result.bounds,
     nodes: result.nodes,
-    links: result.edges.map(edge => ({id: edge.id, title: edge.id, route: createCubicLinkRoute(edge.curves)})),
+    links: result.edges.map(edge => ({id: edge.id, title: edge.id, route: projectLinkRoute.createCubicLinkRoute(edge.curves)})),
   }
 }
 

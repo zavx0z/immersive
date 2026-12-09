@@ -6,16 +6,16 @@ import {createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
 import type {LinkProps} from "@zavx0z/immersive-nodes/link"
-import type {LinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+import type {ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
 
 const rootPath = resolve(import.meta.dir, "../..")
 Bun.plugin(createJsxBunPlugin({cwd: rootPath, persistent: true, sourceRoots: [resolve(rootPath, "nodes/projection/parameter"), resolve(rootPath, "nodes"), resolve(rootPath, "ui")]}))
 const {Link} = await import("@zavx0z/immersive-nodes/link")
-const {projectLinkMarkers} = await import("@zavx0z/immersive-nodes/routing/link-path")
+const {default: projectLinkRoute} = await import("@zavx0z/immersive-nodes-routing-link-path")
 const {default: Arrow} = await import("@zavx0z/immersive-nodes-marker-arrow")
 const {FilledMarker} = await import("./marker-slots.fixture.tsx")
 
-const route = (y: number): LinkRoute => ({kind: "orthogonal", points: [{x: 20, y}, {x: 180, y}]})
+const route = (y: number): ImmersiveNodesRoutingLinkPath.Input => ({kind: "orthogonal", points: [{x: 20, y}, {x: 180, y}]})
 
 test("[MARKER-SLOTS] смешанные компоненты, исходные концы и identity при изменении маршрута", () => {
   const document = createDocument()
@@ -42,7 +42,7 @@ test("[MARKER-SLOTS] смешанные компоненты, исходные �
     expect(owner.querySelector('[data-link-arrow="end"]')!.getAttribute("data-marker-variant")).toBe("open")
     render({markers: [], startMarker: Arrow, endMarker: FilledMarker})
     expect(owner.querySelectorAll("[data-link-arrow]")).toHaveLength(0)
-    const exact = projectLinkMarkers(route(20), {end: {length: 13, width: 9, offset: 3}})
+    const exact = projectLinkRoute.projectLinkMarkers(route(20), {end: {length: 13, width: 9, offset: 3}})
     render({markers: exact, endMarker: Arrow})
     const advanced = owner.querySelector('[data-link-arrow="end"]')!
     expect(advanced.getAttribute("d")).toBe(exact[0]!.d)

@@ -12,7 +12,10 @@ import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
 import type {ImmersiveNodesProjectionParameter} from "@zavx0z/immersive-nodes-projection-parameter"
 type ParameterInput = Parameters<NonNullable<ImmersiveNodesProjectionParameter.Input["onInput"]>>[0]
 import type {NodeGeometryIndex, NodeRect, NodeTreeTransform, NodeTreeViewport} from "../projection/geometry.ts"
-import type {LinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+import type {ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
+
+/** Маршрут связи в снимке видимой части графа по {@link ImmersiveNodesRoutingLinkPath.Input}. */
+type LinkRoute = ImmersiveNodesRoutingLinkPath.Input
 
 type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 type ParameterSnapshot = NodeTreeSnapshot["nodes"][number]["parameters"][number]

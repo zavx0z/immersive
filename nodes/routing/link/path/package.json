@@ -1,0 +1,27 @@
+{
+  "name": "@zavx0z/immersive-nodes-routing-link-path",
+  "label": "Путь связи",
+  "version": "0.0.0",
+  "description": "Проецирует маршрут связи и сохраняет касательные её концов",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec ./tests",
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-dom": "workspace:*",
+    "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
+    "@zavx0z/immersive-nodes-routing-cubic-trim": "workspace:*"
+  }
+}

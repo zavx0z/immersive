@@ -1,8 +1,13 @@
-import {createCubicLinkRoute, type LinkPathPoint, type LinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+import projectLinkRoute, {type ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
 import {layoutFixed} from "@zavx0z/immersive-nodes-layout/fixed"
 import {layoutTopDown} from "@zavx0z/immersive-nodes-layout/top-down"
 import type {MermaidGraph} from "../types/graph.ts"
 import type {GraphMeasurement} from "@zavx0z/immersive-nodes/view"
+
+/** Маршрут ребра Mermaid, передаваемый графу после преобразования координат по {@link ImmersiveNodesRoutingLinkPath.Input}. */
+type LinkRoute = ImmersiveNodesRoutingLinkPath.Input
+/** Точка плана Mermaid в локальных координатах графа при смене направления раскладки. */
+type LinkPathPoint = Extract<LinkRoute, {kind: "orthogonal"}>["points"][number]
 
 /**
 Строит план {@link @zavx0z/immersive-nodes/view#GraphView | GraphView} из разобранного графа и фактических измерений нод.
@@ -84,7 +89,7 @@ export function layoutMermaidGraph(graph: MermaidGraph, measurements: readonly G
   const routes = new Map(result.edges.map(edge => {
     let route: LinkRoute
     if ("curves" in edge) {
-      route = createCubicLinkRoute(edge.curves.map(curve => ({
+      route = projectLinkRoute.createCubicLinkRoute(edge.curves.map(curve => ({
         startPoint: point(curve.startPoint),
         controlPoints: [point(curve.controlPoints[0]), point(curve.controlPoints[1])] as const,
         endPoint: point(curve.endPoint),
@@ -103,6 +108,8 @@ export function layoutMermaidGraph(graph: MermaidGraph, measurements: readonly G
       const position = point({x: rect.x + (reverse && horizontal ? rect.width : 0), y: rect.y + (reverse && !horizontal ? rect.height : 0)})
       return {...node, rect: {...rect, ...position}}
     }),
-    edges: graph.edges.map(edge => ({...edge, route: routes.get(edge.id)!})),
+    edges: graph.edges.map((edge): {
+      -readonly [Key in keyof MermaidGraph["edges"][number]]: MermaidGraph["edges"][number][Key]
+    } & {route: LinkRoute} => ({...edge, route: routes.get(edge.id)!})),
   }
 }

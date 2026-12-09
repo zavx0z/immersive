@@ -14,7 +14,7 @@ const root = resolve(import.meta.dir, "../../..")
 Bun.plugin(createJsxBunPlugin({cwd: root, persistent: true, sourceRoots: ["markdown", "nodes", "ui"].map(path => resolve(root, path))}))
 const {default: Markdown} = await import("@zavx0z/immersive-markdown-view")
 const {layoutMermaidGraph} = await import("../src/layout.ts")
-const {projectLinkArrowheads, projectLinkRoute, projectLinkMarkers} = await import("@zavx0z/immersive-nodes/routing/link-path")
+const {default: projectLinkRoute} = await import("@zavx0z/immersive-nodes-routing-link-path")
 
 async function settled(owner: Element, renderer: ReturnType<typeof createDocumentRenderer>, component: ReturnType<typeof createRoot>) {
   const deadline = Date.now() + 8000
@@ -92,10 +92,10 @@ test("[MARKDOWN-MERMAID-DIRECTIONS] LR, RL, TB and BT use Layout geometry and re
     if (direction === "TB") expect(b.y).toBeGreaterThan(a.y)
     if (direction === "BT") expect(b.y).toBeLessThan(a.y)
     expect(a.height).toBe(a.width)
-    const arrow = projectLinkArrowheads(plan.edges[0]!.route, false, true)[0]!.d
+    const arrow = projectLinkRoute.projectLinkArrowheads(plan.edges[0]!.route, false, true)[0]!.d
     expect(arrow).toMatch(/^M /u)
     expect(arrow).not.toMatch(/NaN|Infinity/u)
-    expect(projectLinkArrowheads(plan.edges[0]!.route)).toEqual([])
+    expect(projectLinkRoute.projectLinkArrowheads(plan.edges[0]!.route)).toEqual([])
   }
 })
 
@@ -169,7 +169,7 @@ test("[MARKDOWN-MEASURED-REFERENCE] семь нод исходного обсу�
     // Проверены measured positions по upstream; это ещё не pixel acceptance Desktop.
     for (const edge of expected.edges) {
       const arrow = owner.querySelector(`[data-link-owner="${edge.id}"][data-link-arrow="end"]`)!
-      expect(arrow.getAttribute("d")).toBe(projectLinkMarkers(edge.route, {end: {length: 10.5, width: 14 * 10.5 / 11.5, offset: 4 * 10.5 / 11.5}})[0]!.d)
+      expect(arrow.getAttribute("d")).toBe(projectLinkRoute.projectLinkMarkers(edge.route, {end: {length: 10.5, width: 14 * 10.5 / 11.5, offset: 4 * 10.5 / 11.5}})[0]!.d)
       expect(renderer.flush().displayList.some(item => item.node === arrow)).toBe(true)
     }
   } finally {

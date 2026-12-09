@@ -15,7 +15,7 @@ import {
 } from "../projection/geometry.ts"
 import type {NodeTreeLayoutState} from "../projection/layout-state.ts"
 import {getNodeTreeLayoutStore} from "../projection/layout-state.ts"
-import {projectLinkRoute, type LinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+import projectLinkRoute, {type ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
 import type {NodePreview} from "../node/preview.ts"
 import type {
   NodeTreeActions,
@@ -29,6 +29,9 @@ import type {
   VisibleFrame,
   VisibleLink,
 } from "./contracts.ts"
+
+/** Маршрут связи, из которого вид получает границы отсечения, по {@link ImmersiveNodesRoutingLinkPath.Input}. */
+type LinkRoute = ImmersiveNodesRoutingLinkPath.Input
 
 type CoreLink = Tree.Output["links"][number]
 type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>

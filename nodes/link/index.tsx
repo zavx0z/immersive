@@ -11,10 +11,7 @@ import {
   useMemo,
   useSyncExternalStore,
 } from "@zavx0z/immersive-component/authoring"
-import {
-  projectLinkRoute,
-  projectLinkEndpoints,
-} from "@zavx0z/immersive-nodes/routing/link-path"
+import projectLinkRoute from "@zavx0z/immersive-nodes-routing-link-path"
 import socketPreset from "@zavx0z/immersive-nodes-model-socket-preset"
 import type {LinkProps} from "./contract/input.ts"
 import type {LinkDefinition} from "./types/link.ts"
@@ -70,7 +67,7 @@ export function Link(props: LinkProps) {
   validateLinkProps(definition)
   const projection = projectLinkRoute(definition.route)
   const color = definition.color ?? (definition.kind === undefined ? DEFAULT_LINK_COLOR : socketPreset(definition.kind).color)
-  const endpoints = projectLinkEndpoints(definition.route)
+  const endpoints = projectLinkRoute.projectLinkEndpoints(definition.route)
   const Start = definition.startMarker === undefined ? definition.startArrow ? Arrow : null : definition.startMarker
   const End = definition.endMarker === undefined ? definition.endArrow ? Arrow : null : definition.endMarker
   const context = (side: "start" | "end"): MarkerContext => ({

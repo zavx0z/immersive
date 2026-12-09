@@ -2,8 +2,14 @@ import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes
 import type {ImmersiveNodesModelSocketKinds} from "@zavx0z/immersive-nodes-model-socket-kinds"
 type SocketKind = ImmersiveNodesModelSocketKinds.Output[number]
 import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
-import type {LinkMarkerGeometry, LinkRoute} from "../../shared/routing/link-path.ts"
+import type projectLinkRoute from "@zavx0z/immersive-nodes-routing-link-path"
+import type {ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
 import type {LinkDefinition, LinkEndpoint} from "../types/link.ts"
+
+/** Маршрут связи, переданный компоненту для проекции по {@link ImmersiveNodesRoutingLinkPath.Input}. */
+type LinkRoute = ImmersiveNodesRoutingLinkPath.Input
+/** Готовый числовой контур одного маркера на конце связи из {@link projectLinkRoute.projectLinkMarkers}. */
+type LinkMarkerGeometry = ReturnType<typeof projectLinkRoute.projectLinkMarkers>[number]
 
 type MarkerComponent = ImmersiveNodesMarkerSlot.Input["marker"]
 

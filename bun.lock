@@ -409,6 +409,7 @@
         "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
         "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
+        "@zavx0z/immersive-nodes-routing-link-path": "workspace:*",
         "@zavx0z/immersive-ui-component-view-code-editor": "workspace:*",
         "mermaid": "^11.17.2",
         "parse5": "^8.0.1",
@@ -461,7 +462,6 @@
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-layout-prism-tree": "workspace:*",
         "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
-        "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
         "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
@@ -471,7 +471,7 @@
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
         "@zavx0z/immersive-nodes-node-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
-        "@zavx0z/immersive-nodes-routing-cubic-trim": "workspace:*",
+        "@zavx0z/immersive-nodes-routing-link-path": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
         "@zavx0z/immersive-tech-json-metadata": "workspace:*",
       },
@@ -1262,6 +1262,15 @@
     "nodes/routing/cubic/trim": {
       "name": "@zavx0z/immersive-nodes-routing-cubic-trim",
       "version": "0.0.0",
+    },
+    "nodes/routing/link/path": {
+      "name": "@zavx0z/immersive-nodes-routing-link-path",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-dom": "workspace:*",
+        "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
+        "@zavx0z/immersive-nodes-routing-cubic-trim": "workspace:*",
+      },
     },
     "nodes/socket": {
       "name": "@zavx0z/immersive-nodes-socket",
@@ -3762,6 +3771,8 @@
     "@zavx0z/immersive-nodes-projection-parameter-presentation": ["@zavx0z/immersive-nodes-projection-parameter-presentation@workspace:nodes/projection/parameter/presentation"],
 
     "@zavx0z/immersive-nodes-routing-cubic-trim": ["@zavx0z/immersive-nodes-routing-cubic-trim@workspace:nodes/routing/cubic/trim"],
+
+    "@zavx0z/immersive-nodes-routing-link-path": ["@zavx0z/immersive-nodes-routing-link-path@workspace:nodes/routing/link/path"],
 
     "@zavx0z/immersive-nodes-socket": ["@zavx0z/immersive-nodes-socket@workspace:nodes/socket"],
 

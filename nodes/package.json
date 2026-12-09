@@ -67,12 +67,6 @@
       "browser": "./dist/link/types/link.js",
       "default": "./dist/link/types/link.js"
     },
-    "./routing/link-path": {
-      "source": "./shared/routing/link-path.ts",
-      "types": "./dist/shared/routing/link-path.d.ts",
-      "browser": "./dist/shared/routing/link-path.js",
-      "default": "./dist/shared/routing/link-path.js"
-    },
     "./spatial/tree": {
       "source": "./spatial/tree/index.ts",
       "types": "./dist/spatial/tree/index.d.ts",
@@ -145,9 +139,8 @@
   },
   "dependencies": {
     "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
-    "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
     "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
-    "@zavx0z/immersive-nodes-routing-cubic-trim": "workspace:*",
+    "@zavx0z/immersive-nodes-routing-link-path": "workspace:*",
     "@zavx0z/immersive-nodes-frame": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",

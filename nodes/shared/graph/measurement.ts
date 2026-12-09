@@ -1,5 +1,5 @@
 import {observeElementLayout, readElementLayoutRect} from "@zavx0z/immersive-dom/geometry"
-import {normalizeLinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+import projectLinkRoute from "@zavx0z/immersive-nodes-routing-link-path"
 import type {GraphInput, GraphLayoutComputer, GraphMeasuredLayout, GraphMeasurement, GraphScene} from "./contracts.ts"
 
 export type MeasuredGraphState = Readonly<{scene: GraphScene | null; pending: boolean; error: Error | null; generation: number}>
@@ -54,7 +54,7 @@ export function createMeasuredGraph(input: GraphInput, layout: GraphLayoutComput
       links: Object.freeze(result.links.map(link => Object.freeze({...link,
         from: link.from === undefined ? undefined : Object.freeze({...link.from}),
         to: link.to === undefined ? undefined : Object.freeze({...link.to}),
-        route: normalizeLinkRoute(link.route),
+        route: projectLinkRoute.normalizeLinkRoute(link.route),
       }))),
       frames: Object.freeze((result.frames ?? []).map(frame => Object.freeze({...frame, rect: Object.freeze({...frame.rect})}))),
     })
