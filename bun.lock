@@ -26,6 +26,9 @@
         "@zavx0z/immersive-nodes": "workspace:*",
         "@zavx0z/immersive-nodes-layout": "workspace:*",
         "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-document-shape": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
         "@zavx0z/immersive-nodes-node": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
@@ -708,6 +711,31 @@
         "@zavx0z/immersive-nodes-tree": "workspace:*",
       },
     },
+    "nodes/model/tree/document/hydrate": {
+      "name": "@zavx0z/immersive-nodes-model-tree-document-hydrate",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+        "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+        "@zavx0z/immersive-tech-json-patch": "workspace:*",
+      },
+    },
+    "nodes/model/tree/document/serialize": {
+      "name": "@zavx0z/immersive-nodes-model-tree-document-serialize",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+      },
+    },
+    "nodes/model/tree/document/shape": {
+      "name": "@zavx0z/immersive-nodes-model-tree-document-shape",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+      },
+    },
     "nodes/model/tree/error/revision-conflict": {
       "name": "@zavx0z/immersive-nodes-model-tree-error-revision-conflict",
       "version": "0.0.0",
@@ -1170,15 +1198,17 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
-        "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
         "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-error-revision-conflict": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-error-stale-projection": "workspace:*",
-        "@zavx0z/immersive-tech-json-patch": "workspace:*",
         "@zavx0z/immersive-tech-json-value-equal": "workspace:*",
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
       },
       "devDependencies": {
+        "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
+        "@zavx0z/immersive-tech-json-patch": "workspace:*",
         "@zavx0z/immersive-tech-json-patch-error": "workspace:*",
         "@zavx0z/immersive-tech-json-patch-limits": "workspace:*",
         "@zavx0z/immersive-tech-json-pointer-token": "workspace:*",
@@ -3556,6 +3586,12 @@
     "@zavx0z/immersive-nodes-model-socket-shapes": ["@zavx0z/immersive-nodes-model-socket-shapes@workspace:nodes/model/socket/shapes"],
 
     "@zavx0z/immersive-nodes-model-socket-side": ["@zavx0z/immersive-nodes-model-socket-side@workspace:nodes/model/socket/side"],
+
+    "@zavx0z/immersive-nodes-model-tree-document-hydrate": ["@zavx0z/immersive-nodes-model-tree-document-hydrate@workspace:nodes/model/tree/document/hydrate"],
+
+    "@zavx0z/immersive-nodes-model-tree-document-serialize": ["@zavx0z/immersive-nodes-model-tree-document-serialize@workspace:nodes/model/tree/document/serialize"],
+
+    "@zavx0z/immersive-nodes-model-tree-document-shape": ["@zavx0z/immersive-nodes-model-tree-document-shape@workspace:nodes/model/tree/document/shape"],
 
     "@zavx0z/immersive-nodes-model-tree-error-revision-conflict": ["@zavx0z/immersive-nodes-model-tree-error-revision-conflict@workspace:nodes/model/tree/error/revision-conflict"],
 

@@ -1,95 +1,9 @@
 import type Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
-import type {NodeJsonObject, NodeJsonValue, NodeTreeDocument} from "./index.ts"
+import type {NodeJsonObject, NodeJsonValue, NodeTreeDocument} from "@zavx0z/immersive-nodes-tree"
 
 export const NODE_TREE_DOCUMENT_FORMAT_VERSION = 2 as const
 
-export type PortableNodeTreeDocument = NodeTreeDocument<Parameter<NodeJsonValue, NodeJsonValue>>
-
-/** Validates the exact Editor shape and returns its canonical document version. */
-export function requireNodeTreeDocumentShape(value: NodeJsonValue): 1 | 2 {
-  if (!isObject(value) || (value["formatVersion"] !== 1 && value["formatVersion"] !== 2)) shapeError()
-  shapeObject(value, 4, ["formatVersion", "frames", "nodes", "links", "scopes", "groups", "templates"])
-  let requiredVersion: 1 | 2 = 1
-  if (value["scopes"] !== undefined) {
-    if (shapeOrdered(value["scopes"], (entry) => {
-      const scope = shapeObject(entry, 1, ["kind", "parentScopeId", "instance", "metadata"])
-      if (scope["instance"] !== undefined) shapeInstance(scope["instance"])
-    }) > 0) requiredVersion = 2
-  }
-  if (value["groups"] !== undefined) {
-    if (shapeOrdered(value["groups"], (entry) => {
-      shapeObject(entry, 0, ["scopeId", "parentGroupId", "metadata"])
-    }) > 0) requiredVersion = 2
-  }
-  if (value["templates"] !== undefined) {
-    if (shapeOrdered(value["templates"], (entry) => {
-      shapeObject(entry, 2, ["version", "kind", "metadata"])
-    }) > 0) requiredVersion = 2
-  }
-  shapeOrdered(value["frames"], (entry) => {
-    const frame = shapeObject(entry, 0, ["parentFrameId", "scopeId", "groupId", "metadata"])
-    if (frame["scopeId"] !== undefined || frame["groupId"] !== undefined) requiredVersion = 2
-  })
-  shapeOrdered(value["nodes"], (entry) => {
-    const node = shapeObject(entry, 2,
-      ["parameters", "sockets", "frameId", "scopeId", "groupId", "instance", "metadata"])
-    if (node["scopeId"] !== undefined || node["groupId"] !== undefined || node["instance"] !== undefined) {
-      requiredVersion = 2
-    }
-    if (node["instance"] !== undefined) shapeInstance(node["instance"])
-    shapeOrdered(node["parameters"], (parameter) => {
-      const record = shapeObject(parameter, 2, ["value", "presentation", "valueType"])
-      if (record["valueType"] !== undefined) {
-        requiredVersion = 2
-        shapeObject(record["valueType"]!, 2, ["id", "version"])
-      }
-    })
-    shapeOrdered(node["sockets"], (socket) => {
-      const record = shapeObject(socket, 1, ["direction", "parameterId", "side", "valueType", "metadata"])
-      if (record["valueType"] !== undefined) {
-        requiredVersion = 2
-        shapeObject(record["valueType"]!, 2, ["id", "version"])
-      }
-    })
-  })
-  shapeOrdered(value["links"], (entry) => {
-    const link = shapeObject(entry, 2, ["from", "to", "metadata"])
-    shapeObject(link["from"]!, 2, ["nodeId", "socketId"])
-    shapeObject(link["to"]!, 2, ["nodeId", "socketId"])
-  })
-  return requiredVersion
-}
-
-function shapeInstance(value: NodeJsonValue): void {
-  shapeObject(value, 4, ["id", "templateId", "templateVersion", "localId"])
-}
-
-function shapeOrdered(value: NodeJsonValue | undefined, entry: (value: NodeJsonValue) => void): number {
-  const collection = shapeObject(value, 2, ["order", "byId"])
-  const order = collection["order"]
-  const byId = collection["byId"]
-  if (!Array.isArray(order) || !isObject(byId)) shapeError()
-  if (Object.keys(order).length !== order.length || order.length !== Object.keys(byId).length ||
-    new Set(order).size !== order.length ||
-    order.some((id) => typeof id !== "string" || !Object.hasOwn(byId, id))) shapeError()
-  for (const id of order) entry(byId[id as string]!)
-  return order.length
-}
-
-function shapeObject(
-  value: NodeJsonValue | undefined,
-  required: number,
-  members: readonly string[],
-): NodeJsonObject {
-  if (!isObject(value)) shapeError()
-  if (Object.keys(value).some((key) => !members.includes(key)) ||
-    members.slice(0, required).some((key) => !Object.hasOwn(value, key))) shapeError()
-  return value
-}
-
-function shapeError(): never {
-  throw new TypeError("Malformed NodeTree document")
-}
+type PortableNodeTreeDocument = NodeTreeDocument<Parameter<NodeJsonValue, NodeJsonValue>>
 
 /** Validates one exact v1/v2 document without normalizing malformed entities. */
 export function requirePortableNodeTreeDocument(value: NodeJsonValue): PortableNodeTreeDocument {

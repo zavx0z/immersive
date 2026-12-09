@@ -240,6 +240,24 @@
       "browser": "./dist/nodes/model/parameter/store/index.js",
       "default": "./dist/nodes/model/parameter/store/index.js"
     },
+    "./nodes/model/tree/document/hydrate": {
+      "source": "./nodes/model/tree/document/hydrate/index.ts",
+      "types": "./dist/nodes/model/tree/document/hydrate/index.d.ts",
+      "browser": "./dist/nodes/model/tree/document/hydrate/index.js",
+      "default": "./dist/nodes/model/tree/document/hydrate/index.js"
+    },
+    "./nodes/model/tree/document/serialize": {
+      "source": "./nodes/model/tree/document/serialize/index.ts",
+      "types": "./dist/nodes/model/tree/document/serialize/index.d.ts",
+      "browser": "./dist/nodes/model/tree/document/serialize/index.js",
+      "default": "./dist/nodes/model/tree/document/serialize/index.js"
+    },
+    "./nodes/model/tree/document/shape": {
+      "source": "./nodes/model/tree/document/shape/index.ts",
+      "types": "./dist/nodes/model/tree/document/shape/index.d.ts",
+      "browser": "./dist/nodes/model/tree/document/shape/index.js",
+      "default": "./dist/nodes/model/tree/document/shape/index.js"
+    },
     "./nodes/model/tree/external-store": {
       "source": "./nodes/model/tree/external-store/index.ts",
       "types": "./dist/nodes/model/tree/external-store/index.d.ts",
@@ -791,6 +809,9 @@
     "@zavx0z/immersive-nodes-tree": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-document-shape": "workspace:*",
     "@zavx0z/immersive-tech-json-pointer-token": "workspace:*",
     "@zavx0z/immersive-tech-svg-encode": "workspace:*",
     "@zavx0z/immersive-ui-theme-icon": "workspace:*",

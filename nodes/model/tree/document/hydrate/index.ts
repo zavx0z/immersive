@@ -1,50 +1,29 @@
 /**
-Проверка, сериализация и восстановление переносимого документа.
-
-Сериализуются order/byId и значения; подписки и вычисленные проекции не
-передаются. Hydration создаёт отдельный канонический Store после валидации.
+Переносимый документ восстанавливается в живое дерево с собственными параметрами.
+Исходные данные проверяются до создания модели. Проверка типизированных значений сохраняется для дальнейших записей.
 
 @packageDocumentation
 */
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createValidatedParameter from "@zavx0z/immersive-nodes-model-parameter-validated"
 import applyJsonPatch from "@zavx0z/immersive-tech-json-patch"
-import type {NodeJsonValue, NodeTree, Ordered} from "../../../model/node-tree/src/index.ts"
-import {
-  createNodeTree,
-  type FoundationNodeTreeOptions,
-} from "../../../shared/foundation.ts"
-import {
-  requirePortableNodeTreeDocument,
-  type PortableNodeTreeDocument,
-} from "../../../model/node-tree/src/document.ts"
+import {createNodeTree, type NodeJsonValue, type Ordered} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesModelTreeDocumentHydrate as Contract} from "./contract"
+import {NODE_TREE_DOCUMENT_FORMAT_VERSION, requirePortableNodeTreeDocument} from "./src/document.ts"
 
-export {
-  NODE_TREE_DOCUMENT_FORMAT_VERSION,
-} from "../../../model/node-tree/src/document.ts"
-
-export type PortableNodeTree = NodeTree<Parameter<NodeJsonValue, NodeJsonValue>>
-export type {PortableNodeTreeDocument} from "../../../model/node-tree/src/document.ts"
-
-/** Serializes only the ID-addressed authoring document, never runtime listeners or projections. */
-export function serializeNodeTreeDocument(
-  document: PortableNodeTreeDocument,
-  options: FoundationNodeTreeOptions = {},
-): string {
-  const tree = hydrateNodeTree(document as unknown as NodeJsonValue, options)
-  const canonical = tree.document()
-  tree.dispose()
-  return JSON.stringify(canonical)
-}
+export type {ImmersiveNodesModelTreeDocumentHydrate} from "./contract"
 
 /**
- * Hydrates the current exact format into the one canonical NodeTree store.
- * Unknown versions and malformed order/byId indexes fail before publication.
- */
-export function hydrateNodeTree(
-  source: string | NodeJsonValue,
-  options: FoundationNodeTreeOptions = {},
-): PortableNodeTree {
+Восстанавливает дерево из документа с точными индексами order/byId.
+
+@param source - Переносимый JSON-документ или его текст.
+@param options - Политики проверки дерева и типизированных значений.
+@returns Независимое дерево с новыми хранилищами параметров.
+*/
+function hydrateNodeTree(
+  source: Contract.Input[0],
+  options: NonNullable<Contract.Input[1]> = {},
+): Contract.Output {
   const value = applyJsonPatch(typeof source === "string" ? parseJson(source) : source, [])
   const document = requirePortableNodeTreeDocument(value)
   const scopes = document.scopes === undefined
@@ -115,4 +94,14 @@ function entries<T>(ordered: Ordered<T>, label: string): readonly (readonly [str
     if (!seen.has(id)) throw new Error(`${label} byId entry is missing from order: ${id}`)
   }
   return result
+}
+
+export default Object.defineProperty(hydrateNodeTree, "maxFormatVersion", {
+  value: NODE_TREE_DOCUMENT_FORMAT_VERSION,
+  enumerable: true,
+  writable: false,
+  configurable: false,
+}) as typeof hydrateNodeTree & {
+  /** Наибольшая версия переносимого документа, которую принимает восстановление. */
+  readonly maxFormatVersion: typeof NODE_TREE_DOCUMENT_FORMAT_VERSION
 }

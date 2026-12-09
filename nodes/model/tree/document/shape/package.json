@@ -1,0 +1,25 @@
+{
+  "name": "@zavx0z/immersive-nodes-model-tree-document-shape",
+  "label": "Форма документа дерева",
+  "version": "0.0.0",
+  "description": "Определяет требуемую версию по форме документа дерева",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-nodes-tree": "workspace:*"
+  }
+}

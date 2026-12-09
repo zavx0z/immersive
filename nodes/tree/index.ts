@@ -2,7 +2,7 @@
 Живая модель нодовой системы без графических зависимостей.
 
 `model` хранит топологию, ссылки на живые параметры и договор проекций.
-`persistence` сохраняет и восстанавливает развёрнутый документ.
+Живое дерево предоставляет развёрнутый документ для сохранения.
 Общая foundation-механика связывает существующие публичные операции,
 не материализуя будущие NodeType.
 
@@ -10,5 +10,4 @@
 */
 export * from "./model/node-tree/src/index.ts"
 export * from "./model/projection/src/index.ts"
-export * from "./persistence/serialization/src/index.ts"
 export * from "./shared/foundation.ts"

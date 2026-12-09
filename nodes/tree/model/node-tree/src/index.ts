@@ -24,10 +24,6 @@ import {
 
 const freeze = Object.freeze
 
-export {
-  requireNodeTreeDocumentShape,
-} from "./document.ts"
-
 const MAX_GENERATION_CAPTURE_ATTEMPTS = 25
 
 /** Неизменяемые JSON-данные графа. */

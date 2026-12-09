@@ -7,12 +7,12 @@ import applyJsonPatch from "@zavx0z/immersive-tech-json-patch"
 import JsonPatchError from "@zavx0z/immersive-tech-json-patch-error"
 import JSON_PATCH_LIMITS from "@zavx0z/immersive-tech-json-patch-limits"
 import encodeJsonPointerToken from "@zavx0z/immersive-tech-json-pointer-token"
+import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate"
+import serializeNodeTreeDocument from "@zavx0z/immersive-nodes-model-tree-document-serialize"
 import {
   createNodeTree,
-  hydrateNodeTree,
   instantiateGraphTemplate,
   instantiateNodeTemplate,
-  serializeNodeTreeDocument,
   type NodeJsonValue,
   type NodeTemplate,
   type NodeTreeDefinition,

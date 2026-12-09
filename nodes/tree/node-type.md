@@ -274,4 +274,4 @@ Defaults применяются только к новым Parameters. No-op с�
 - [Актуальное исследование](codex://threads/01a07cdb-80f5-73a1-a300-98d3756b4688):
   inventory, ограничения и согласованный порядок срезов.
 - [Parameter](../model/parameter/store/index.ts), [NodeTree](./model/node-tree/src/index.ts), [foundation](./shared/foundation.ts),
-  [serialization](./persistence/serialization/src/index.ts), [Nodes projection](../node-tree/src/node-tree.tsx).
+  [сериализация](../model/tree/document/serialize/index.ts), [восстановление](../model/tree/document/hydrate/index.ts), [Nodes projection](../node-tree/src/node-tree.tsx).

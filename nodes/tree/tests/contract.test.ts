@@ -3,10 +3,10 @@ import {dirname, resolve} from "node:path"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import NodeTreeRevisionConflictError from "@zavx0z/immersive-nodes-model-tree-error-revision-conflict"
 import StaleNodeTreeProjectionError from "@zavx0z/immersive-nodes-model-tree-error-stale-projection"
+import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate"
+import serializeNodeTreeDocument from "@zavx0z/immersive-nodes-model-tree-document-serialize"
 import {
   createNodeTree,
-  hydrateNodeTree,
-  serializeNodeTreeDocument,
   type NodeTreeChange,
 } from "@zavx0z/immersive-nodes-tree"
 

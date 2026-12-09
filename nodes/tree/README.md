@@ -54,9 +54,10 @@ Store сохраняет переданную identity Parameter. Значени
 | Валидация | Parameter/Socket equality и Link compatibility; allow/acyclic; направления, endpoints, повтор ID и неизвестная Frame |
 
 Результаты этих случаев проверяются в [тестах модели](tests/model-cases.test.ts)
-через публичные API NodeTree и [JSON Patch](../../tech/json/patch/index.ts).
-При восстановлении документа Tree проверяет и копирует исходный JSON вызовом
-JSON Patch с пустым набором операций, затем валидирует формат дерева.
+через публичный NodeTree, [восстановление документа](../model/tree/document/hydrate/README.md),
+[сериализацию](../model/tree/document/serialize/README.md) и [JSON Patch](../../tech/json/patch/index.ts).
+Восстановление проверяет и копирует исходный JSON вызовом JSON Patch с пустым
+набором операций, затем валидирует формат дерева. [Проверка формы](../model/tree/document/shape/README.md) определяет требуемую версию для документа редактора.
 
 ## Шаблоны и NodeType
 
