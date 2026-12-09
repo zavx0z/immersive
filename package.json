@@ -393,12 +393,6 @@
       "browser": "./dist/ui/theme/icons/index.js",
       "default": "./dist/ui/theme/icons/index.js"
     },
-    "./XReact/slot-presence": {
-      "source": "./XReact/slot/index.ts",
-      "types": "./dist/XReact/slot/index.d.ts",
-      "default": "./dist/XReact/slot/index.js",
-      "bun": "./dist/XReact/slot/index.js"
-    },
     "./ui/widget": {
       "source": "./ui/component/widget/index.ts",
       "types": "./dist/ui/component/widget/index.d.ts",

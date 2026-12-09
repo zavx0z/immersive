@@ -292,7 +292,7 @@ export function transformJsxSourceFile(
   const presenceAliases: string[] = []
   for (const statement of sourceFile.statements) {
     if (!isImportDeclaration(statement) || !isStringLiteral(statement.moduleSpecifier) ||
-      !["@zavx0z/immersive-component/slot-presence", "@zavx0z/immersive/XReact/slot-presence", "@zavx0z/immersive-component/authoring", "@zavx0z/immersive/XReact"].includes(statement.moduleSpecifier.text)) continue
+      !["@zavx0z/immersive-component/slot-presence", "@zavx0z/immersive-component/authoring", "@zavx0z/immersive/XReact"].includes(statement.moduleSpecifier.text)) continue
     const named = statement.importClause?.namedBindings
     if (statement.importClause?.phaseModifier !== SyntaxKind.TypeKeyword && statement.moduleSpecifier.text.endsWith("/slot-presence") && statement.importClause?.name) presenceAliases.push(statement.importClause.name.text)
     if (named && isNamedImports(named)) for (const specifier of named.elements) if (!specifier.isTypeOnly && (specifier.propertyName?.text ?? specifier.name.text) === "hasSlot") presenceAliases.push(specifier.name.text)
@@ -591,7 +591,7 @@ export function transformJsxSourceFile(
       continue
     }
     if (isImportDeclaration(statement) && isStringLiteral(statement.moduleSpecifier) &&
-      ["@zavx0z/immersive-component/slot", "@zavx0z/immersive/XReact/slot", "@zavx0z/immersive-component/slot-presence", "@zavx0z/immersive/XReact/slot-presence"].includes(statement.moduleSpecifier.text) && statement.importClause?.phaseModifier !== SyntaxKind.TypeKeyword) {
+      ["@zavx0z/immersive-component/slot", "@zavx0z/immersive/XReact/slot", "@zavx0z/immersive-component/slot-presence"].includes(statement.moduleSpecifier.text) && statement.importClause?.phaseModifier !== SyntaxKind.TypeKeyword) {
       const named = statement.importClause?.namedBindings
       const defaultName = statement.importClause?.name
       if (defaultName && statement.moduleSpecifier.text.endsWith("/slot")) edits.push({start: importInsertionOffset(source), end: importInsertionOffset(source), text: `const ${defaultName.text} = ${helper}Slot\n`})

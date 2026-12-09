@@ -156,6 +156,62 @@ export default Fake
   }
 }, 30000)
 
+
+test("именованный hasSlot из XReact читает безымянное и именованное содержимое", async () => {
+  const cwd = resolve(import.meta.dir, "../../../..")
+  const source = resolve(import.meta.dir, "published/slot-presence.fixture.tsx")
+  const temporary = await mkdtemp(join(import.meta.dir, "published/.presence-"))
+  const compiler = new JsxCompilerSession({cwd, sourceRoots: [source]})
+  try {
+    const result = await compiler.compileFile(source)
+    const executable = new Bun.Transpiler({loader: "ts"}).transformSync(result.code)
+    expect(executable, "Compile-time импорт hasSlot исчерпан преобразованием").not.toMatch(/from ["']@zavx0z\/immersive\/XReact["']/u)
+    await mkdir(join(temporary, "node_modules/@zavx0z"), {recursive: true})
+    await symlink(cwd, join(temporary, "node_modules/@zavx0z/immersive"))
+    await Bun.write(join(temporary, "presence.js"), executable)
+    const runtime = join(temporary, "runtime.ts")
+    await Bun.write(runtime, `
+import assert from "node:assert/strict"
+import {createDocument, createDomRoot} from "@zavx0z/immersive"
+import {SlotPresence} from "./presence.js"
+const document = createDocument()
+const host = document.createElement("main")
+document.append(host)
+const root = createDomRoot(host)
+try {
+  root.render(SlotPresence, {})
+  const article = host.firstElementChild
+  assert.equal(host.textContent, '{"body":false,"header":false}Резерв')
+  root.render(SlotPresence, {}, {content: {"": [0]}})
+  assert.equal(host.textContent, '{"body":true,"header":false}0')
+  root.render(SlotPresence, {}, {content: {header: ["Заголовок"]}})
+  assert.equal(host.textContent, '{"body":false,"header":true}РезервЗаголовок')
+  root.render(SlotPresence, {}, {content: {"": [0], header: ["Заголовок"]}})
+  assert.equal(host.textContent, '{"body":true,"header":true}0Заголовок')
+  assert.equal(host.firstElementChild, article)
+} finally { root.unmount() }
+`)
+    const process = Bun.spawn([Bun.which("bun")!, "--conditions=source", runtime], {
+      cwd: temporary,
+      stdout: "pipe",
+      stderr: "pipe",
+    })
+    const [status, errors] = await Promise.all([process.exited, new Response(process.stderr).text()])
+    expect(status, errors).toBe(0)
+  } finally {
+    await compiler.close()
+    await rm(temporary, {recursive: true, force: true})
+  }
+}, 30000)
+
+test("корневой XReact разрешает slot по каноническому адресу", () => {
+  const cwd = resolve(import.meta.dir, "../../../..")
+  const canonical = Bun.resolveSync("@zavx0z/immersive/XReact/slot", cwd)
+  expect([resolve(cwd, "XReact/slot/index.ts"), resolve(cwd, "dist/XReact/slot/index.js")]).toContain(canonical)
+  const retired = "@zavx0z/immersive/XReact/slot-presence"
+  expect(() => Bun.resolveSync(retired, cwd), "Снятый адрес больше не разрешается в корне пакета").toThrow()
+})
+
 async function expectRejected(result: Promise<unknown>, message: string): Promise<void> {
   const failure = await result.then(() => null, error => error)
   expect(failure).toBeInstanceOf(Error)
