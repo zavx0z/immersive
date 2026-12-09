@@ -1,5 +1,5 @@
 import arrowGeometry, {type ImmersiveNodesMarkerGeometry} from "@zavx0z/immersive-nodes-marker-geometry"
-import {trimCubicCurves} from "./trim-curves.ts"
+import trimCubicCurves, {type ImmersiveNodesRoutingCubicTrim} from "@zavx0z/immersive-nodes-routing-cubic-trim"
 import {VECTOR_PATH_COORDINATE_LIMIT} from "@zavx0z/immersive-dom/html/vector-path-element"
 
 type MarkerPlacement = ImmersiveNodesMarkerGeometry.Input[0]
@@ -16,11 +16,7 @@ export type LinkPathBounds = Readonly<{
   height: number
 }>
 
-export type LinkCubicCurve = Readonly<{
-  startPoint: LinkPathPoint
-  controlPoints: readonly [LinkPathPoint, LinkPathPoint]
-  endPoint: LinkPathPoint
-}>
+export type LinkCubicCurve = ImmersiveNodesRoutingCubicTrim.Input[0][number]
 
 export type LinkRoute =
   | Readonly<{

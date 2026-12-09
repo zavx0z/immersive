@@ -49,6 +49,7 @@ const basePackageDirectories = Object.freeze({
   "@zavx0z/immersive-nodes-marker-arrow": "nodes/marker/arrow",
   "@zavx0z/immersive-nodes-marker-geometry": "nodes/marker/geometry",
   "@zavx0z/immersive-nodes-marker-slot": "nodes/marker/slot",
+  "@zavx0z/immersive-nodes-routing-cubic-trim": "nodes/routing/cubic/trim",
   "@zavx0z/immersive-nodes-frame": "nodes/frame",
   "@zavx0z/immersive-nodes-node": "nodes/node",
   "@zavx0z/immersive-headless": "headless",
@@ -175,8 +176,10 @@ const baseAllowedInternalDependencies: Readonly<Record<StorybookPackageName, rea
     "@zavx0z/immersive-nodes-frame": ["@zavx0z/immersive-jsx-compiler-session", "@zavx0z/immersive-nodes-layout", "@zavx0z/immersive-template"],
     "@zavx0z/immersive-nodes-marker-arrow": ["@zavx0z/immersive-jsx-compiler-session", "@zavx0z/immersive-nodes-marker-geometry", "@zavx0z/immersive-nodes-marker-slot"],
     "@zavx0z/immersive-nodes-marker-geometry": [],
+    "@zavx0z/immersive-nodes-routing-cubic-trim": [],
     "@zavx0z/immersive-nodes-marker-slot": ["@zavx0z/immersive-component", "@zavx0z/immersive-dom", "@zavx0z/immersive-jsx-compiler-session", "@zavx0z/immersive-nodes-marker-geometry"],
     "@zavx0z/immersive-nodes": [
+      "@zavx0z/immersive-nodes-routing-cubic-trim",
       "@zavx0z/immersive-nodes-marker-arrow",
       "@zavx0z/immersive-nodes-marker-slot",
       "@zavx0z/immersive-nodes-marker-geometry",

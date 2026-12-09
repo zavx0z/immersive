@@ -471,6 +471,7 @@
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
         "@zavx0z/immersive-nodes-node-parameter": "workspace:*",
         "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
+        "@zavx0z/immersive-nodes-routing-cubic-trim": "workspace:*",
         "@zavx0z/immersive-space": "workspace:*",
         "@zavx0z/immersive-tech-json-metadata": "workspace:*",
       },
@@ -1257,6 +1258,10 @@
         "@zavx0z/immersive-ui-component-field-reference": "workspace:*",
         "@zavx0z/immersive-ui-component-field-select": "workspace:*",
       },
+    },
+    "nodes/routing/cubic/trim": {
+      "name": "@zavx0z/immersive-nodes-routing-cubic-trim",
+      "version": "0.0.0",
     },
     "nodes/socket": {
       "name": "@zavx0z/immersive-nodes-socket",
@@ -3755,6 +3760,8 @@
     "@zavx0z/immersive-nodes-projection-parameter": ["@zavx0z/immersive-nodes-projection-parameter@workspace:nodes/projection/parameter"],
 
     "@zavx0z/immersive-nodes-projection-parameter-presentation": ["@zavx0z/immersive-nodes-projection-parameter-presentation@workspace:nodes/projection/parameter/presentation"],
+
+    "@zavx0z/immersive-nodes-routing-cubic-trim": ["@zavx0z/immersive-nodes-routing-cubic-trim@workspace:nodes/routing/cubic/trim"],
 
     "@zavx0z/immersive-nodes-socket": ["@zavx0z/immersive-nodes-socket@workspace:nodes/socket"],
 

@@ -1,5 +1,5 @@
 import {expect, test} from "bun:test"
-import {trimCubicCurves} from "../shared/routing/trim-curves.ts"
+import trimCubicCurves from "@zavx0z/immersive-nodes-routing-cubic-trim"
 
 test("[LINK-ARC-TRIM] парабола x=t,y=t²: аналитическая длина до t=1/2", () => {
   const curve = {startPoint: {x: 0, y: 0}, controlPoints: [{x: 1 / 3, y: 0}, {x: 2 / 3, y: 1 / 3}] as const, endPoint: {x: 1, y: 1}}

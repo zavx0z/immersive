@@ -147,6 +147,7 @@
     "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
     "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
     "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
+    "@zavx0z/immersive-nodes-routing-cubic-trim": "workspace:*",
     "@zavx0z/immersive-nodes-frame": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",

@@ -1,0 +1,22 @@
+{
+  "name": "@zavx0z/immersive-nodes-routing-cubic-trim",
+  "label": "Обрезка кубического маршрута",
+  "version": "0.0.0",
+  "description": "Обрезает кубическую цепочку на заданную длину с обоих концов",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec ./tests",
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  }
+}
