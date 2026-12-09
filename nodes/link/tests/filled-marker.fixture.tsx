@@ -1,4 +1,8 @@
-/** Минимальное воспроизведение generic fill для маркера, без приватного рисования. */
+/**
+Воспроизводит заполнение замкнутого контура маркера.
+
+@returns Декоративный путь с заполнением и нулевой толщиной линии.
+*/
 export function FilledMarkerFixture() {
   return <vector-path
     data-filled-marker-reproduction=""

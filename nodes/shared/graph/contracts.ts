@@ -1,6 +1,6 @@
 import type {FunctionComponent} from "@zavx0z/immersive-component/authoring"
 import type {ImmersiveNodesFrame} from "@zavx0z/immersive-nodes-frame"
-import type {LinkDefinition} from "@zavx0z/immersive-nodes/link/types"
+import type {ImmersiveNodesLink} from "@zavx0z/immersive-nodes-link"
 
 /** Геометрия в CSS-пикселях графа до масштаба и пространственной проекции. */
 export type GraphRect = Readonly<{x: number; y: number; width: number; height: number}>
@@ -31,7 +31,8 @@ export type GraphNode = Readonly<{
 }>
 
 export type GraphFrame = Omit<ImmersiveNodesFrame.Input, "selected" | "onActivate" | "style">
-export type GraphLink = Omit<LinkDefinition, "selected">
+/** Данные связи до наложения состояния выбора представлением графа. */
+export type GraphLink = Omit<ImmersiveNodesLink.Input, "selected" | "store" | "onActivate" | "style">
 
 /** Один согласованный результат адаптации данных и числовой раскладки. */
 export type GraphScene = Readonly<{

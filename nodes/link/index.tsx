@@ -13,16 +13,24 @@ import {
 } from "@zavx0z/immersive-component/authoring"
 import projectLinkRoute from "@zavx0z/immersive-nodes-routing-link-path"
 import socketPreset from "@zavx0z/immersive-nodes-model-socket-preset"
-import type {LinkProps} from "./contract/input.ts"
-import type {LinkDefinition} from "./types/link.ts"
+import type {ImmersiveNodesLink as Contract} from "./contract"
 
+export type {ImmersiveNodesLink} from "./contract"
+
+/** Координаты, направление, стиль и состояние для одного конца связи. */
 type MarkerContext = ImmersiveNodesMarkerSlot.Input["context"]
 
+/** Цвет связи без типа сокета и явного цвета. */
 const DEFAULT_LINK_COLOR = "#9e9e9e"
 
-export type {LinkProps} from "./contract/input.ts"
+/**
+Отображает маршрут и оба его конца в существующем документе графа.
 
-export function Link(props: LinkProps) {
+@param props - Прямые поля связи, необязательный внешний Store, стиль и обработчик активации.
+@returns JSX-представление пути и маркеров из текущего снимка.
+@throws TypeError при пустом идентификаторе, пустой подписи или недопустимом маршруте. RangeError при превышении лимита сегментов.
+*/
+export default function Link(props: Contract.Input): Contract.Output {
   const direct = useMemo(() => Object.freeze({
     id: props.id,
     title: props.title,
@@ -70,6 +78,12 @@ export function Link(props: LinkProps) {
   const endpoints = projectLinkRoute.projectLinkEndpoints(definition.route)
   const Start = definition.startMarker === undefined ? definition.startArrow ? Arrow : null : definition.startMarker
   const End = definition.endMarker === undefined ? definition.endArrow ? Arrow : null : definition.endMarker
+  /**
+  Подготавливает состояние маркера на одном конце текущего маршрута.
+
+  @param side - Начало или конец пути.
+  @returns Положение, направление, стиль и состояние для размещения маркера.
+  */
   const context = (side: "start" | "end"): MarkerContext => ({
     ...endpoints[side], ownerId: definition.id, side, color,
     strokeWidth: definition.strokeWidth ?? 2.2,
@@ -147,6 +161,12 @@ export function Link(props: LinkProps) {
   </>
 }
 
+/**
+Рисует переданный заполненный контур без повторного расчёта формы или направления.
+
+@param props - Владелец и конец связи, готовый контур, оформление и состояния.
+@returns Декоративный путь с отключённой обработкой указателя.
+*/
 function LinkArrow(props: Readonly<{
   id: string
   side: string
@@ -187,7 +207,13 @@ function LinkArrow(props: Readonly<{
   />
 }
 
-function validateLinkProps(props: LinkDefinition): void {
+/**
+Проверяет идентичность связи и маршрутизируемость текущего снимка.
+
+@param props - Снимок прямых полей либо внешнего Store.
+@throws TypeError при пустом идентификаторе, пустой подписи или некорректном маршруте. RangeError при превышении лимита сегментов.
+*/
+function validateLinkProps(props: ReturnType<NonNullable<Contract.Input["store"]>["getSnapshot"]>): void {
   if (props.id.trim().length === 0) throw new TypeError("Link id must be non-empty")
   if (props.title.trim().length === 0) throw new TypeError(`Link ${props.id} title must be non-empty`)
   projectLinkRoute(props.route)

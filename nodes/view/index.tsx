@@ -8,7 +8,7 @@ import {observeElementLayout, readElementLayoutRect} from "@zavx0z/immersive-dom
 import {GraphControls} from "../shared/graph/control/index.tsx"
 import {GridPoint} from "../shared/graph/grid-point/index.tsx"
 import Frame from "@zavx0z/immersive-nodes-frame"
-import {Link} from "@zavx0z/immersive-nodes/link"
+import Link from "@zavx0z/immersive-nodes-link"
 import projectLinkRoute from "@zavx0z/immersive-nodes-routing-link-path"
 import {MemoGraphNodeContent} from "../shared/graph/node/index.tsx"
 import {clamp, finite, positive, fitGraph, intersects, IDENTITY_TRANSFORM} from "../shared/graph/navigation.ts"

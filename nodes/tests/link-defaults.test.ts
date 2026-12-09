@@ -5,15 +5,14 @@ import {createDomRoot as createRoot} from "@zavx0z/immersive-dom"
 import {createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
-import type {LinkProps} from "@zavx0z/immersive-nodes/link"
-import type {LinkDefinition} from "@zavx0z/immersive-nodes/link/types"
+import type {ImmersiveNodesLink} from "@zavx0z/immersive-nodes-link"
 import SOCKET_KINDS from "@zavx0z/immersive-nodes-model-socket-kinds"
 import socketPreset from "@zavx0z/immersive-nodes-model-socket-preset"
 
 const root = resolve(import.meta.dir, "../..")
 Bun.plugin(createJsxBunPlugin({cwd: root, persistent: true, sourceRoots: [resolve(root, "nodes/projection/parameter"), resolve(root, "nodes"), resolve(root, "ui")]}))
-const {Link} = await import("@zavx0z/immersive-nodes/link")
-const route: LinkDefinition["route"] = {kind: "orthogonal", points: [{x: 20, y: 20}, {x: 180, y: 20}]}
+const {default: Link} = await import("@zavx0z/immersive-nodes-link")
+const route: ImmersiveNodesLink.Input["route"] = {kind: "orthogonal", points: [{x: 20, y: 20}, {x: 180, y: 20}]}
 
 function host() {
   const document = createDocument()
@@ -31,7 +30,7 @@ function host() {
 test("[LINK-DEFAULT] нейтральный цвет без kind, явный тип и color имеют определённый приоритет", () => {
   const h = host()
   try {
-    const cases: readonly Readonly<{props: Partial<LinkProps>; color: string; kind?: string}>[] = [
+    const cases: readonly Readonly<{props: Partial<ImmersiveNodesLink.Input>; color: string; kind?: string}>[] = [
       {props: {}, color: "#9e9e9e"},
       ...SOCKET_KINDS.map(kind => ({props: {kind}, kind, color: socketPreset(kind).color})),
       {props: {color: "#123456"}, color: "#123456"},
@@ -40,7 +39,7 @@ test("[LINK-DEFAULT] нейтральный цвет без kind, явный т�
     ]
     let first: Element | undefined
     for (const entry of cases) {
-      h.component.render(Link as unknown as DOMComponentConstructor<LinkProps>, {id: "link", title: "Связь", route, ...entry.props})
+      h.component.render(Link as unknown as DOMComponentConstructor<ImmersiveNodesLink.Input>, {id: "link", title: "Связь", route, ...entry.props})
       const element = h.owner.querySelector('[data-link-id="link"]')!
       first ??= element
       expect(element).toBe(first)

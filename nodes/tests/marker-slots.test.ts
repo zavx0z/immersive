@@ -5,12 +5,12 @@ import {createDomRoot as createRoot} from "@zavx0z/immersive-dom"
 import {createDocumentRenderer} from "@zavx0z/immersive-renderer-html"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
-import type {LinkProps} from "@zavx0z/immersive-nodes/link"
+import type {ImmersiveNodesLink} from "@zavx0z/immersive-nodes-link"
 import type {ImmersiveNodesRoutingLinkPath} from "@zavx0z/immersive-nodes-routing-link-path"
 
 const rootPath = resolve(import.meta.dir, "../..")
 Bun.plugin(createJsxBunPlugin({cwd: rootPath, persistent: true, sourceRoots: [resolve(rootPath, "nodes/projection/parameter"), resolve(rootPath, "nodes"), resolve(rootPath, "ui")]}))
-const {Link} = await import("@zavx0z/immersive-nodes/link")
+const {default: Link} = await import("@zavx0z/immersive-nodes-link")
 const {default: projectLinkRoute} = await import("@zavx0z/immersive-nodes-routing-link-path")
 const {default: Arrow} = await import("@zavx0z/immersive-nodes-marker-arrow")
 const {FilledMarker} = await import("./marker-slots.fixture.tsx")
@@ -23,7 +23,7 @@ test("[MARKER-SLOTS] смешанные компоненты, исходные �
   document.append(owner)
   const root = createRoot(owner)
   const renderer = createDocumentRenderer({document, root: owner, viewport: {width: 400, height: 200}})
-  const render = (extra: Partial<LinkProps>) => root.render(Link as unknown as DOMComponentConstructor<LinkProps>, {id: "edge", title: "Связь", route: route(20), ...extra})
+  const render = (extra: Partial<ImmersiveNodesLink.Input>) => root.render(Link as unknown as DOMComponentConstructor<ImmersiveNodesLink.Input>, {id: "edge", title: "Связь", route: route(20), ...extra})
   try {
     render({startMarker: Arrow, endMarker: FilledMarker})
     const link = owner.querySelector("[data-link-id]")!

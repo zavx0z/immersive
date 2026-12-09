@@ -9,7 +9,6 @@ const packageRoot = resolve(root, "nodes")
 const publicOwners = Object.freeze({
   "./view": ["./view/index.tsx", "GraphView"],
   "./editor": ["./editor/index.tsx", "GraphEditor"],
-  "./link": ["./link/index.tsx", "Link"],
 } as const)
 
 test("[NODES-001] каждый public TSX является compilable natural owner", async () => {
@@ -19,6 +18,9 @@ test("[NODES-001] каждый public TSX является compilable natural ow
     .filter(([, target]) => target.endsWith(".tsx"))
     .map(([subpath]) => subpath)).toEqual(Object.keys(publicOwners))
   expect(packageJson.exports["./view/tree"]).toBe("./view/tree.ts")
+  for (const former of ["./link", "./link/contract/input", "./link/types"]) {
+    expect(packageJson.exports[former]).toBeUndefined()
+  }
   expect(packageJson.exports["./frame"]).toBeUndefined()
   expect(packageJson.exports["./marker/arrow"]).toBeUndefined()
   expect(packageJson.exports["./marker/arrow/contract/input"]).toBeUndefined()
@@ -28,6 +30,7 @@ test("[NODES-001] каждый public TSX является compilable natural ow
     return {path: resolve(packageRoot, target), owner, declaration: `export function ${owner}(`}
   })
   for (const [directory, specifier, owner] of [
+    ["link", "@zavx0z/immersive-nodes-link", "Link"],
     ["frame", "@zavx0z/immersive-nodes-frame", "Frame"],
     ["marker/arrow", "@zavx0z/immersive-nodes-marker-arrow", "Arrow"],
   ] as const) {

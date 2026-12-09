@@ -49,24 +49,6 @@
       "browser": "./dist/editor/contract/input.js",
       "default": "./dist/editor/contract/input.js"
     },
-    "./link": {
-      "source": "./link/index.tsx",
-      "types": "./dist/link/index.d.ts",
-      "browser": "./dist/link/index.js",
-      "default": "./dist/link/index.js"
-    },
-    "./link/contract/input": {
-      "source": "./link/contract/input.ts",
-      "types": "./dist/link/contract/input.d.ts",
-      "browser": "./dist/link/contract/input.js",
-      "default": "./dist/link/contract/input.js"
-    },
-    "./link/types": {
-      "source": "./link/types/link.ts",
-      "types": "./dist/link/types/link.d.ts",
-      "browser": "./dist/link/types/link.js",
-      "default": "./dist/link/types/link.js"
-    },
     "./spatial/tree": {
       "source": "./spatial/tree/index.ts",
       "types": "./dist/spatial/tree/index.d.ts",
@@ -135,16 +117,16 @@
     "@zavx0z/immersive-nodes-projection-parameter-presentation": "workspace:*",
     "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
     "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
-    "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*"
-  },
-  "dependencies": {
+    "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
     "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
     "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
+    "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*"
+  },
+  "dependencies": {
     "@zavx0z/immersive-nodes-routing-link-path": "workspace:*",
     "@zavx0z/immersive-nodes-frame": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
-    "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
     "@zavx0z/immersive-tech-json-metadata": "workspace:*",
     "@zavx0z/immersive-nodes-projection-parameter": "workspace:*",
@@ -154,6 +136,7 @@
     "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
     "@zavx0z/immersive-nodes-layout-prism-tree": "workspace:*",
     "@zavx0z/immersive-space": "workspace:*",
-    "@zavx0z/immersive-engine": "workspace:*"
+    "@zavx0z/immersive-engine": "workspace:*",
+    "@zavx0z/immersive-nodes-link": "workspace:*"
   }
 }

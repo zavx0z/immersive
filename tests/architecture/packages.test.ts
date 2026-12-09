@@ -37,6 +37,7 @@ const basePackages = Object.freeze([
   ["nodes/marker/slot", "@zavx0z/immersive-nodes-marker-slot", "Размещает переданный маркер на конце готового маршрута"],
   ["nodes/routing/link/path", "@zavx0z/immersive-nodes-routing-link-path", "Проецирует маршрут связи и сохраняет касательные её концов"],
   ["nodes/routing/cubic/trim", "@zavx0z/immersive-nodes-routing-cubic-trim", "Обрезает кубическую цепочку на заданную длину с обоих концов"],
+  ["nodes/link", "@zavx0z/immersive-nodes-link", "Показывает маршрут связи и её маркеры по текущему снимку"],
   ["nodes/frame", "@zavx0z/immersive-nodes-frame", "Показывает рамку группы по готовой геометрии Layout"],
   ["nodes/tree", "@zavx0z/immersive-nodes-tree", "Живая модель NodeTree, хранилища параметров, снимки и сохранение"],
   ["nodes/model/parameter/store", "@zavx0z/immersive-nodes-model-parameter-store", "Хранит значение параметра, выпускает снимки и уведомляет подписчиков после изменения"],

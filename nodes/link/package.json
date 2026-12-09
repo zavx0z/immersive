@@ -1,0 +1,41 @@
+{
+  "name": "@zavx0z/immersive-nodes-link",
+  "label": "Связь",
+  "version": "0.0.0",
+  "description": "Показывает маршрут связи и её маркеры по текущему снимку",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.tsx",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel --preload @zavx0z/immersive-headless/preload ./spec ./tests/store.test.tsx && BUN_OPTIONS=--conditions=source bun test --parallel ./tests/filled-marker.spec.ts",
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-component": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+    "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
+    "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
+    "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
+    "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
+    "@zavx0z/immersive-nodes-routing-link-path": "workspace:*",
+    "@zavx0z/immersive-template": "workspace:*"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-dom": "workspace:*",
+    "@zavx0z/immersive-headless": "workspace:*",
+    "@zavx0z/immersive-jsx": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
+    "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+    "@zavx0z/immersive-renderer-html": "workspace:*"
+  }
+}

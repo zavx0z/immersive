@@ -5,7 +5,7 @@
 [геометрия маркера](geometry/README.md), а передачей контекста и размещением компонента — [слот маркера](slot/README.md).
 
 ```tsx
-import {Link} from "@zavx0z/immersive-nodes/link"
+import Link from "@zavx0z/immersive-nodes-link"
 import Arrow from "@zavx0z/immersive-nodes-marker-arrow"
 import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
 
