@@ -458,6 +458,7 @@
         "@zavx0z/immersive-nodes-frame": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-layout-prism-tree": "workspace:*",
+        "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-key": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",
         "@zavx0z/immersive-nodes-model-socket-preset": "workspace:*",
@@ -648,6 +649,10 @@
         "@zavx0z/immersive-nodes-layout-algorithm-compound": "workspace:*",
         "@zavx0z/immersive-nodes-layout-algorithm-compound-error": "workspace:*",
       },
+    },
+    "nodes/marker/geometry": {
+      "name": "@zavx0z/immersive-nodes-marker-geometry",
+      "version": "0.0.0",
     },
     "nodes/model/parameter/store": {
       "name": "@zavx0z/immersive-nodes-model-parameter-store",
@@ -3621,6 +3626,8 @@
     "@zavx0z/immersive-nodes-layout-algorithm-compound-error": ["@zavx0z/immersive-nodes-layout-algorithm-compound-error@workspace:nodes/layout/algorithm/compound/error"],
 
     "@zavx0z/immersive-nodes-layout-prism-tree": ["@zavx0z/immersive-nodes-layout-prism-tree@workspace:nodes/layout/prism-tree"],
+
+    "@zavx0z/immersive-nodes-marker-geometry": ["@zavx0z/immersive-nodes-marker-geometry@workspace:nodes/marker/geometry"],
 
     "@zavx0z/immersive-nodes-model-parameter-store": ["@zavx0z/immersive-nodes-model-parameter-store@workspace:nodes/model/parameter/store"],
 

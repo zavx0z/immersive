@@ -7,7 +7,7 @@ Link вычисляет endpoint и единичное направление и
 
 @packageDocumentation
 */
-import {arrowGeometry} from "../../shared/marker/geometry.ts"
+import arrowGeometry from "@zavx0z/immersive-nodes-marker-geometry"
 import type {ArrowProps} from "./contract/input.ts"
 
 export type {ArrowProps} from "./contract/input.ts"

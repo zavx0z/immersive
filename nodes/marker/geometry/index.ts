@@ -1,10 +1,17 @@
-import type {MarkerPlacement} from "./contracts.ts"
+/**
+Геометрия открытого и заполненного наконечника по готовой оси маршрута.
+Строит кончик, две боковые точки и путь в CSS-пикселях.
 
-type Point = Readonly<{x: number; y: number}>
-export type ArrowSize = Readonly<{length: number; width: number; offset: number}>
+@packageDocumentation
+*/
+import type {ImmersiveNodesMarkerGeometry as Contract} from "./contract"
 
-/** Общая геометрия Arrow и совместимого advanced API; не измеряет DOM и не меняет маршрут. */
-export function arrowGeometry(placement: MarkerPlacement, size: ArrowSize, filled: boolean) {
+export type {ImmersiveNodesMarkerGeometry} from "./contract"
+
+type Point = Contract.Output["tip"]
+
+/** Применяет размер маркера к готовой привязке конца маршрута. */
+export default function arrowGeometry(placement: Contract.Input[0], size: Contract.Input[1], filled: Contract.Input[2]): Contract.Output {
   if (!Number.isFinite(size.length + size.width + size.offset) || size.length <= 0 || size.width <= 0 || size.offset < 0) throw new TypeError("Недопустимый размер маркера")
   const {x: dx, y: dy} = placement.direction
   const endpoint = placement.position

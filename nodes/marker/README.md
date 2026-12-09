@@ -1,8 +1,8 @@
 # Маркеры
 
-Маркеры — компоненты концов готового пути. Физическая категория `markers` содержит
-`arrow/index.tsx`; новый пакет, вложенная категория под Link и дубли start/end
-не создаются. Arrow имеет варианты `open` и `filled`.
+Маркеры — компоненты концов готового пути. В `marker/arrow/index.tsx` находится
+Arrow с вариантами `open` и `filled`. Общим расчётом точек и пути владеет
+[геометрия маркера](geometry/README.md).
 
 ```tsx
 import {Link} from "@zavx0z/immersive-nodes/link"
