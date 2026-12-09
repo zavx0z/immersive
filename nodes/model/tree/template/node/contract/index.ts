@@ -1,5 +1,10 @@
-import type {Node, NodeJsonValue, ParameterReference} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveTechJsonValueOwn} from "@zavx0z/immersive-tech-json-value-own"
 import type {ImmersiveNodesModelTreeTemplateInstance} from "@zavx0z/immersive-nodes-model-tree-template-instance"
+
+type NodeJsonValue = ImmersiveTechJsonValueOwn.Input[0]
+type Node<P extends ParameterReference, N extends NodeJsonValue, S extends NodeJsonValue> = Tree.Input<P, NodeJsonValue, N, S>[0]["nodes"][number]
+type ParameterReference = NonNullable<Tree.Input[0]["nodes"][number]["parameters"]>[number]
 
 /** Привязка шаблона к готовой ноде с заимствованными параметрами. */
 export declare namespace ImmersiveNodesModelTreeTemplateNode {

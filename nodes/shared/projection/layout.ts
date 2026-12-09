@@ -1,8 +1,10 @@
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
-import type {NodeTreeSnapshot} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import {nodeTreeLayoutBrand, type NodeTreeLayout, type NodeTreeStore} from "../node-tree/contracts.ts"
 import {createNodeGeometryIndex} from "./geometry.ts"
 import {registerNodeTreeLayout} from "./layout-state.ts"
+
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 
 export class StaleNodeTreeLayoutError extends Error {
   constructor() {

@@ -728,7 +728,6 @@
       "version": "0.0.0",
       "dependencies": {
         "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
-        "@zavx0z/immersive-nodes-tree": "workspace:*",
       },
     },
     "nodes/model/tree/document/shape": {

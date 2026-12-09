@@ -8,7 +8,7 @@ import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
 import type {GraphViewProps, GraphMeasuredLayout, GraphMeasurement} from "@zavx0z/immersive-nodes/view"
 import type {NodeTreeStore} from "@zavx0z/immersive-nodes/view/tree"
-import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 
@@ -86,7 +86,7 @@ test("[GRAPH-MEASURED-001] реальные размеры, async поколен
 })
 
 test("[GRAPH-MEASURED-MODEL] редактор измеряет настоящие параметры и Socket anchors до размещения", () => {
-  const tree = createNodeTree({nodes: [
+  const tree = NodeTree.create({nodes: [
     {id: "source", parameters: [new Parameter<number>("value", 1)], sockets: [{id: "out", direction: "output", side: "right", parameterId: "value"}]},
     {id: "target", parameters: [new Parameter<number>("value", 0)], sockets: [{id: "in", direction: "input", side: "left", parameterId: "value"}]},
   ], links: [{id: "edge", from: {nodeId: "source", socketId: "out"}, to: {nodeId: "target", socketId: "in"}}]})

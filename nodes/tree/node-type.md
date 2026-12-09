@@ -27,7 +27,7 @@ NodeType не выполняет вычисления графа. Семанти
 
 ## Существующая основа
 
-В [node-tree.ts](./model/node-tree/src/index.ts) уже есть:
+В [NodeTree](./index.ts) уже есть:
 
 ```ts
 type NodeTemplate = Readonly<{
@@ -273,5 +273,5 @@ Defaults применяются только к новым Parameters. No-op с�
   прошлые registry остаются предложениями.
 - [Актуальное исследование](codex://threads/01a07cdb-80f5-73a1-a300-98d3756b4688):
   inventory, ограничения и согласованный порядок срезов.
-- [Parameter](../model/parameter/store/index.ts), [NodeTree](./model/node-tree/src/index.ts), [foundation](./shared/foundation.ts),
+- [Parameter](../model/parameter/store/index.ts), [NodeTree](./index.ts), [foundation](./src/foundation.ts),
   [сериализация](../model/tree/document/serialize/index.ts), [восстановление](../model/tree/document/hydrate/index.ts), [Nodes projection](../node-tree/src/node-tree.tsx).

@@ -5,10 +5,9 @@ import NodeTreeRevisionConflictError from "@zavx0z/immersive-nodes-model-tree-er
 import StaleNodeTreeProjectionError from "@zavx0z/immersive-nodes-model-tree-error-stale-projection"
 import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate"
 import serializeNodeTreeDocument from "@zavx0z/immersive-nodes-model-tree-document-serialize"
-import {
-  createNodeTree,
-  type NodeTreeChange,
-} from "@zavx0z/immersive-nodes-tree"
+import NodeTree, {type ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+
+type NodeTreeChange = Parameters<Parameters<Tree.Output["subscribe"]>[0]>[0]
 
 const packageRoot = resolve(import.meta.dir, "..")
 
@@ -108,7 +107,7 @@ test("[NODETREE-004] NodeTree остаётся headless и предметно-н
 function createFixture() {
   const sourceValue = new Parameter<number, {label: string}>("value", 1, {label: "Source"})
   const targetValue = new Parameter<number, {label: string}>("value", 0, {label: "Target"})
-  const tree = createNodeTree({
+  const tree = NodeTree.create({
     frames: [{id: "frame"}],
     nodes: [
       {
@@ -168,3 +167,16 @@ async function dependencyOwners(start: string): Promise<string[]> {
   }
   return [...owners]
 }
+
+test("Обычный конструктор и строгое создание сохраняют разные правила", () => {
+  const definition = {nodes: [], scopes: [{id: "root", kind: "graph" as const}]}
+  expect(() => new NodeTree(definition)).toThrow("Use NodeTree.create()")
+  const tree = NodeTree.create(definition)
+  try {
+    expect(tree).toBeInstanceOf(NodeTree)
+    expect(tree.document().formatVersion).toBe(2)
+    expect(() => new NodeTree(definition)).toThrow("Use NodeTree.create()")
+  } finally {
+    tree.dispose()
+  }
+})

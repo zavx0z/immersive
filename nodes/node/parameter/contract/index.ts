@@ -1,11 +1,4 @@
-import type {
-  NodeJsonValue,
-  NodeTreeNodeSnapshot,
-  NodeTreeSnapshot,
-  ParameterReference,
-  ParameterSnapshot,
-  Socket,
-} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes-model-tree-external-store"
 type ParameterStore = ReturnType<ImmersiveNodesModelTreeExternalStore.Output<NodeTreeSnapshot, ParameterSnapshot>["parameter"]>
 import type {ImmersiveNodesProjectionParameter} from "@zavx0z/immersive-nodes-projection-parameter"
@@ -16,6 +9,11 @@ import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
 import type {ImmersiveNodesLayout} from "@zavx0z/immersive-nodes-layout/contract"
 type NodeRect = ImmersiveNodesLayout.Output["bounds"]
 import type {NodeAction} from "./types"
+
+type NodeTreeNodeSnapshot = NodeTreeSnapshot["nodes"][number]
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
+type ParameterSnapshot = NodeTreeSnapshot["nodes"][number]["parameters"][number]
+type Socket = NonNullable<Tree.Input[0]["nodes"][number]["sockets"]>[number]
 
 /** Собственные данные представления и общий протокол ноды. */
 export declare namespace ImmersiveNodesNodeParameter {
@@ -104,7 +102,7 @@ export declare namespace ImmersiveNodesNodeParameter {
     readonly collapsed?: boolean | undefined
     readonly embedded?: boolean | undefined
     readonly actions?: readonly NodeAction[] | undefined
-    readonly parameters?: NodeTreeNodeSnapshot<ParameterReference, NodeJsonValue, NodeJsonValue>["parameters"] | undefined
+    readonly parameters?: NodeTreeNodeSnapshot["parameters"] | undefined
     readonly sockets?: readonly Socket[] | undefined
     readonly parameterStore?: ((parameterId: string) => ParameterStore) | undefined
     readonly connectedSocketKeys?: ReadonlySet<string> | undefined

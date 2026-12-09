@@ -1,7 +1,7 @@
 import {createDomRoot as createRoot} from "@zavx0z/immersive-dom"
 import {useState, useSyncExternalStore} from "@zavx0z/immersive-component/authoring"
 import type {Document} from "@zavx0z/immersive-dom"
-import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 import ParameterNode from "@zavx0z/immersive-nodes-node-parameter"
@@ -38,7 +38,7 @@ export function InteractiveContent() {
 
 export function createNodeFixture(document: Document, route: string, looseSockets = false) {
   const value = new Parameter<number, {label: string}>("value", 2.5, {label: "Число"})
-  const tree = createNodeTree({nodes: [{id: "example", parameters: [value], sockets: [
+  const tree = NodeTree.create({nodes: [{id: "example", parameters: [value], sockets: [
     {id: "in", direction: "input", parameterId: "value", side: "left"},
     {id: "out", direction: "output", parameterId: "value", side: "right"},
     ...(looseSockets ? [

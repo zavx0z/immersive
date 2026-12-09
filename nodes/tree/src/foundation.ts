@@ -1,94 +1,27 @@
-import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
 import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import requireIdentifier from "@zavx0z/immersive-nodes-model-tree-identifier"
-import {
-  FoundationNodeTree,
-  NodeTree,
-  type Frame,
-  type GraphScope,
-  type Link,
-  type Node,
-  type NodeGroup,
-  type NodeInstanceReference,
-  type NodeJsonValue,
-  type NodeTemplate,
-  type NodeTreeDefinition,
-  type NodeTreeEntityAddress,
-  type NodeTreeTopLevelEntityKind,
-  type NodeTreeTopologyDelta,
-  type NodeValueType,
-  type ParameterReference,
-  type Socket,
-} from "../model/node-tree/src/index.ts"
-import {
-  cancelNodeTreePolicy,
-  stageNodeTreePolicy,
-  type InternalNodeTreePolicy,
-} from "../model/node-tree/src/policy.ts"
+import type NodeTree from "../index"
+import type {InternalNodeTreePolicy} from "./policy"
+import type {
+  Frame,
+  GraphScope,
+  Link,
+  Node,
+  NodeGroup,
+  NodeInstanceReference,
+  NodeTemplate,
+  NodeTreeDefinition,
+  NodeTreeEntityAddress,
+  NodeTreeTopLevelEntityKind,
+  NodeTreeTopologyDelta,
+  NodeValueType,
+  ParameterReference,
+  Socket,
+} from "../contract/model"
 
-export type NodeTreeCyclePolicy = "allow" | "acyclic"
+type FoundationNodeTreeOptions = NonNullable<Parameters<typeof NodeTree.create>[1]>
 
-export type FoundationNodeTreeOptions = Readonly<{
-  cyclePolicy?: NodeTreeCyclePolicy
-  compatibleSocketTypes?(source: NodeValueType, target: NodeValueType): boolean
-  validateParameterValue?(valueType: NodeValueType, value: NodeJsonValue): boolean
-}>
-
-/**
- * Creates the one canonical NodeTree with strict general-purpose foundation
- * validation retained for every later reconcile.
- */
-export function createNodeTree<
-  TParameter extends ParameterReference = ParameterReference,
-  TFrameMetadata extends NodeJsonValue = NodeJsonValue,
-  TNodeMetadata extends NodeJsonValue = NodeJsonValue,
-  TSocketMetadata extends NodeJsonValue = NodeJsonValue,
-  TLinkMetadata extends NodeJsonValue = NodeJsonValue,
->(
-  definition: NodeTreeDefinition<
-    TParameter,
-    TFrameMetadata,
-    TNodeMetadata,
-    TSocketMetadata,
-    TLinkMetadata
-  >,
-  options: FoundationNodeTreeOptions = {},
-): NodeTree<TParameter, TFrameMetadata, TNodeMetadata, TSocketMetadata, TLinkMetadata> {
-  const cyclePolicy = options.cyclePolicy ?? "allow"
-  if (cyclePolicy !== "allow" && cyclePolicy !== "acyclic") {
-    throw new TypeError(`Unknown NodeTree cycle policy: ${cyclePolicy}`)
-  }
-  const policy = Object.freeze({
-    cyclePolicy,
-    ...(options.compatibleSocketTypes === undefined ? {} : {
-      compatibleSocketTypes: options.compatibleSocketTypes,
-    }),
-    ...(options.validateParameterValue === undefined ? {} : {
-      validateParameterValue: options.validateParameterValue,
-    }),
-  }) satisfies FoundationNodeTreeOptions
-  const validation = Object.freeze({
-    validate(candidate: NodeTreeDefinition): void {
-      validateFoundationDefinition(candidate, policy)
-    },
-    delta: diffNodeTreeDefinitions,
-    same: sameFoundationDefinitions,
-    ...createFoundationAppendPolicy(),
-    ...(policy.validateParameterValue === undefined ? {} : {
-      validateParameterValue: policy.validateParameterValue,
-    }),
-  }) satisfies InternalNodeTreePolicy
-  stageNodeTreePolicy(definition, validation)
-  try {
-    const tree = new FoundationNodeTree(definition, validation)
-    validation.reconciled?.(tree.definition())
-    return tree
-  } finally {
-    cancelNodeTreePolicy(definition)
-  }
-}
-
-function createFoundationAppendPolicy(): Pick<InternalNodeTreePolicy, "append" | "reconciled"> {
+export function createFoundationAppendPolicy(): Pick<InternalNodeTreePolicy, "append" | "reconciled"> {
   type Indexes = {
     nodeIds: Set<string>
     parameters: Set<ParameterReference>
@@ -146,7 +79,7 @@ function createFoundationAppendPolicy(): Pick<InternalNodeTreePolicy, "append" |
   })
 }
 
-function sameFoundationDefinitions(left: NodeTreeDefinition, right: NodeTreeDefinition): boolean {
+export function sameFoundationDefinitions(left: NodeTreeDefinition, right: NodeTreeDefinition): boolean {
   if (stableFingerprint(left.scopes ?? []) !== stableFingerprint(right.scopes ?? []) ||
     stableFingerprint(left.groups ?? []) !== stableFingerprint(right.groups ?? []) ||
     stableFingerprint(left.templates ?? []) !== stableFingerprint(right.templates ?? [])) return false
@@ -188,7 +121,7 @@ function sameValueType(left: NodeValueType | undefined, right: NodeValueType | u
   return left.id === right.id && left.version === right.version
 }
 
-/** Derives one deterministic address-level delta from two immutable definitions. */
+/** Вычисляет адресные изменения между двумя определениями дерева. */
 export function diffNodeTreeDefinitions(
   previous: NodeTreeDefinition,
   next: NodeTreeDefinition,
@@ -372,7 +305,7 @@ function stableFingerprint(value: unknown): string {
   return output.join("")
 }
 
-/** Validates reusable hierarchy/type/instance policy without creating a store. */
+/** Проверяет иерархию, типы и экземпляры без создания дерева. */
 export function validateFoundationDefinition(
   definition: NodeTreeDefinition,
   options: FoundationNodeTreeOptions = {},

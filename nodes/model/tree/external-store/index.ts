@@ -6,15 +6,20 @@
 
 @packageDocumentation
 */
-import type {
-  NodeJsonValue,
-  NodeTree,
-  NodeTreeParameterSnapshot,
-  NodeTreeSnapshot,
-  NodeTreeTopologyDelta,
-  ParameterReference,
-} from "@zavx0z/immersive-nodes-tree"
+import type {default as NodeTree, ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelTreeExternalStore as Contract} from "./contract"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
+type NodeTreeParameterSnapshot<P extends ParameterReference> = ReturnType<Tree.Output<P>["getSnapshot"]>["nodes"][number]["parameters"][number]
+type NodeTreeSnapshot<
+  P extends ParameterReference,
+  F extends NodeJsonValue,
+  N extends NodeJsonValue,
+  S extends NodeJsonValue,
+  L extends NodeJsonValue,
+> = ReturnType<Tree.Output<P, F, N, S, L>["getSnapshot"]>
+type NodeTreeTopologyDelta = Extract<Parameters<Parameters<Tree.Output["subscribeDelta"]>[0]>[0], {kind: "topology"}>
+type ParameterReference = NonNullable<Tree.Input[0]["nodes"][number]["parameters"]>[number]
 
 export type {ImmersiveNodesModelTreeExternalStore} from "./contract"
 

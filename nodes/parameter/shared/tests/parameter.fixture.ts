@@ -1,5 +1,7 @@
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
 
 export const PARAMETER_EXAMPLES = Object.freeze({
   text: {label: "Текст", api: "TextParameter", valueType: "string", value: "Пример", presentation: {placeholder: "Введите текст"}},

@@ -1,9 +1,11 @@
-import type Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
-import type {NodeJsonObject, NodeJsonValue, NodeTreeDocument} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesModelTreeDocumentHydrate as Contract} from "../contract"
+
+type NodeJsonValue = Contract.Input[0]
+type NodeJsonObject = Extract<NodeJsonValue, Readonly<Record<string, NodeJsonValue>>>
 
 export const NODE_TREE_DOCUMENT_FORMAT_VERSION = 2 as const
 
-type PortableNodeTreeDocument = NodeTreeDocument<Parameter<NodeJsonValue, NodeJsonValue>>
+type PortableNodeTreeDocument = ReturnType<Contract.Output["document"]>
 
 /** Validates one exact v1/v2 document without normalizing malformed entities. */
 export function requirePortableNodeTreeDocument(value: NodeJsonValue): PortableNodeTreeDocument {

@@ -4,12 +4,12 @@ import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate
 import serializeNodeTreeDocument from "@zavx0z/immersive-nodes-model-tree-document-serialize"
 import instantiateNodeTemplate from "@zavx0z/immersive-nodes-model-tree-template-node"
 import instantiateGraphTemplate from "@zavx0z/immersive-nodes-model-tree-template-scope"
-import {
-  createNodeTree,
-  type NodeTemplate,
-  type NodeTreeChange,
-  type NodeValueType,
-} from "@zavx0z/immersive-nodes-tree"
+import NodeTree, {type ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesModelParameterValueType} from "@zavx0z/immersive-nodes-model-parameter-value-type"
+
+type NodeValueType = ImmersiveNodesModelParameterValueType.Output
+type NodeTemplate = Tree.Output["templates"][number]
+type NodeTreeChange = Parameters<Parameters<Tree.Output["subscribe"]>[0]>[0]
 
 const numberType: NodeValueType = {id: "float", version: 1}
 const numberTemplate: NodeTemplate = {id: "example/number-source", version: 1, kind: "node"}
@@ -44,7 +44,7 @@ test("[NODETREE-TEMPLATE-001] template materialization preserves the supplied St
   expect(Object.isFrozen(node)).toBe(true)
   expect(Object.isFrozen(node.parameters)).toBe(true)
   expect(Object.isFrozen(node.sockets?.[0])).toBe(true)
-  const tree = createNodeTree({templates: [numberTemplate], nodes: [node]})
+  const tree = NodeTree.create({templates: [numberTemplate], nodes: [node]})
   try {
     expect(tree.parameter("source", "value")).toBe(value)
     expect(tree.templates).toEqual([numberTemplate])
@@ -60,7 +60,7 @@ test("[NODETREE-TEMPLATE-001] template materialization preserves the supplied St
 test("[NODETREE-TEMPLATE-002] independently supplied Stores stay independent under the same Template", () => {
   const first = sourceFixture("source-a", 2)
   const second = sourceFixture("source-b")
-  const tree = createNodeTree({templates: [numberTemplate], nodes: [first.node, second.node]})
+  const tree = NodeTree.create({templates: [numberTemplate], nodes: [first.node, second.node]})
   let secondNotifications = 0
   const unsubscribe = second.value.subscribe(() => secondNotifications += 1)
   try {
@@ -81,9 +81,9 @@ test("[NODETREE-TEMPLATE-002] independently supplied Stores stay independent und
 test("[NODETREE-TEMPLATE-003] unknown and simultaneous versions fail before a tree is published", () => {
   const {node} = sourceFixture("source")
   const nextVersion: NodeTemplate = {...numberTemplate, version: 2}
-  expect(() => createNodeTree({templates: [nextVersion], nodes: [node]}))
+  expect(() => NodeTree.create({templates: [nextVersion], nodes: [node]}))
     .toThrow("Unknown Template")
-  expect(() => createNodeTree({templates: [numberTemplate, nextVersion], nodes: [node]}))
+  expect(() => NodeTree.create({templates: [numberTemplate, nextVersion], nodes: [node]}))
     .toThrow("Duplicate Template id")
   expect(() => instantiateNodeTemplate({...numberTemplate, kind: "graph"}, {
     id: "instance:wrong-kind",
@@ -117,7 +117,7 @@ test("[NODETREE-TEMPLATE-004] value validation remains active on later writes an
 test("[NODETREE-TEMPLATE-005] bound Socket and Link type compatibility are separate model checks", () => {
   const {node} = sourceFixture("source")
   const incompatibleType: NodeValueType = {id: "integer", version: 1}
-  expect(() => createNodeTree({
+  expect(() => NodeTree.create({
     templates: [numberTemplate],
     nodes: [{...node, sockets: [{...node.sockets![0]!, valueType: incompatibleType}]}],
   })).toThrow("Parameter and Socket value types must match")
@@ -131,8 +131,8 @@ test("[NODETREE-TEMPLATE-005] bound Socket and Link type compatibility are separ
     nodes: [node, target],
     links: [{id: "connection", from: {nodeId: "source", socketId: "out"}, to: {nodeId: "target", socketId: "in"}}],
   }
-  expect(() => createNodeTree(definition)).toThrow("Incompatible Socket value types")
-  const tree = createNodeTree(definition, {
+  expect(() => NodeTree.create(definition)).toThrow("Incompatible Socket value types")
+  const tree = NodeTree.create(definition, {
     compatibleSocketTypes: (source, destination) =>
       source.id === "float" && destination.id === "integer" &&
       source.version === 1 && destination.version === 1,
@@ -151,7 +151,7 @@ test("[NODETREE-TEMPLATE-006] v2 round trip preserves template, subgraph, group,
     id: "nested",
     parentScopeId: "root",
   })
-  const tree = createNodeTree({
+  const tree = NodeTree.create({
     templates: [numberTemplate, graphTemplate],
     scopes: [{id: "root", kind: "graph"}, subgraph],
     groups: [{id: "logical-group", scopeId: "nested"}],
@@ -184,7 +184,7 @@ test("[NODETREE-TEMPLATE-006] v2 round trip preserves template, subgraph, group,
 test("[NODETREE-TEMPLATE-007] topology reconciliation retains surviving Stores and their subscriptions", () => {
   const first = sourceFixture("source-a", 2)
   const second = sourceFixture("source-b")
-  const tree = createNodeTree({templates: [numberTemplate], nodes: [first.node]})
+  const tree = NodeTree.create({templates: [numberTemplate], nodes: [first.node]})
   const changes: NodeTreeChange[] = []
   tree.subscribe(change => changes.push(change))
   try {
@@ -210,7 +210,7 @@ test("[NODETREE-TEMPLATE-007] topology reconciliation retains surviving Stores a
 test("[NODETREE-TEMPLATE-008] Store replacement and stale revisions leave the existing tree untouched", () => {
   const original = sourceFixture("source", 2)
   const replacement = sourceFixture("source", 99)
-  const tree = createNodeTree({templates: [numberTemplate], nodes: [original.node]})
+  const tree = NodeTree.create({templates: [numberTemplate], nodes: [original.node]})
   const changes: NodeTreeChange[] = []
   tree.subscribe(change => changes.push(change))
   try {

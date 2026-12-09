@@ -1,12 +1,13 @@
 import socketKey from "@zavx0z/immersive-nodes-model-socket-key"
 import {expect, test} from "bun:test"
-import type {
-  NodeJsonValue,
-  ParameterSnapshot,
-  Socket,
-} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import "./compiler.ts"
 import type {ImmersiveNodesGeometryNodeProject} from "@zavx0z/immersive-nodes-geometry-node-project"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
+type ParameterSnapshot = ReturnType<Tree.Output["getSnapshot"]>["nodes"][number]["parameters"][number]
+type Socket = NonNullable<Tree.Input[0]["nodes"][number]["sockets"]>[number]
+
 type ProjectedNodeSnapshot = ImmersiveNodesGeometryNodeProject.Input[0]
 
 

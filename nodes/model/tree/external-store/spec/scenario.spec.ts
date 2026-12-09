@@ -1,12 +1,12 @@
 /** При добавлении узла подписчик получает обновление с прежними частями снимка. */
 import {afterAll, describe, expect, test} from "bun:test"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
-import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 
 describe.each([
   {name: "Одиночное добавление узла", props: {nodeId: "added"}},
 ])("$name", ({props}) => {
-  const tree = createNodeTree({frames: [{id: "frame"}], nodes: [{id: "source", frameId: "frame"}]})
+  const tree = NodeTree.create({frames: [{id: "frame"}], nodes: [{id: "source", frameId: "frame"}]})
   afterAll(() => tree.dispose())
   const store = createNodeTreeExternalStore(tree)
 

@@ -10,10 +10,7 @@ import {TextParameter, NumberParameter, SliderParameter, CheckboxParameter, Swit
 import resolveProjectedParameterPresentation from "@zavx0z/immersive-nodes-projection-parameter-presentation"
 
 
-import type {
-  NodeJsonValue,
-  Socket as CoreSocket,
-} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import {
   useMemo,
   useSyncExternalStore,
@@ -29,6 +26,10 @@ import type {ImmersiveNodesProjectionParameter as Contract} from "./contract"
 import type {ImmersiveNodesSocket} from "@zavx0z/immersive-nodes-socket"
 type ParameterEndpoint = Readonly<Pick<ImmersiveNodesSocket.Input, "id" | "kind" | "direction" | "side" | "label" | "title" | "shape" | "connected" | "disabled">>
 import Socket from "@zavx0z/immersive-nodes-socket"
+
+type NodeJsonValue = Contract.Input["snapshot"]["value"]
+type CoreSocket = NonNullable<Tree.Input[0]["nodes"][number]["sockets"]>[number]
+
 export type {ImmersiveNodesProjectionParameter} from "./contract"
 
 

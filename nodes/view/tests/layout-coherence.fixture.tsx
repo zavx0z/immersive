@@ -4,13 +4,17 @@ import {useMemo, useSyncExternalStore} from "@zavx0z/immersive-component/authori
 import type {Document, Element} from "@zavx0z/immersive-dom"
 import {layoutFixed} from "@zavx0z/immersive-nodes-layout/fixed"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
-import {createNodeTree, type NodeJsonValue, type NodeTreeSnapshot} from "@zavx0z/immersive-nodes-tree"
+import NodeTree, {type ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 import {GraphEditor} from "@zavx0z/immersive-nodes/editor"
 import planProjectedNodeGeometry from "@zavx0z/immersive-nodes-geometry-node-project"
 import {nodeSocketLayoutPortId, socketKey, type NodeTreeLayout, type NodeTreeSelection, type NodeTreeTransform} from "@zavx0z/immersive-nodes/view/tree"
 import type {ImmersiveNodesProjectionParameter} from "@zavx0z/immersive-nodes-projection-parameter"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
+
 type ParameterInput = Parameters<NonNullable<ImmersiveNodesProjectionParameter.Input["onInput"]>>[0]
 
 export function textParameter(value: string) {
@@ -23,7 +27,7 @@ export function createLayoutGraph(linked = true) {
   const sourceAmount = new Parameter<NodeJsonValue, NodeJsonValue>("amount", 1, {label: "Число"}, {id: "float", version: 1})
   const targetAmount = new Parameter<NodeJsonValue, NodeJsonValue>("amount", 0, {label: "Число"}, {id: "float", version: 1})
   const valueType = {id: "float", version: 1}
-  const tree = createNodeTree({
+  const tree = NodeTree.create({
     nodes: [
       {
         id: "source",

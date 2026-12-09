@@ -1,5 +1,5 @@
 import {useMemo, useRef, useSyncExternalStore} from "@zavx0z/immersive-component/authoring"
-import type {NodeTreeSnapshot} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
 import {metadataBoolean, metadataString} from "@zavx0z/immersive-tech-json-metadata"
 import socketKey from "@zavx0z/immersive-nodes-model-socket-key"
@@ -9,6 +9,8 @@ import {createActions, linkKind} from "./view.ts"
 import {ModelNode, type ModelNodeData} from "../model-node/index.tsx"
 import type {NodeTreeProps, NodeTreeLayout, NodePresentationState} from "./contracts.ts"
 import type {GraphInput, GraphMeasurement, GraphMeasuredLayout, GraphLayoutComputer} from "../graph/contracts.ts"
+
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 
 export type MeasuredNodeTreeComputer = (snapshot: NodeTreeSnapshot, presentation: NodePresentationState, nodes: readonly GraphMeasurement[]) => LayoutResult | Promise<LayoutResult>
 type Props = Omit<NodeTreeProps, "layout"> & Readonly<{compute: MeasuredNodeTreeComputer}>

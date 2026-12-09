@@ -6,7 +6,7 @@
 import type {ImmersiveNodesGeometryNodeProject as Contract} from "./contract"
 export type {ImmersiveNodesGeometryNodeProject} from "./contract"
 
-import type {Socket as CoreSocket} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesGeometryNodePlan} from "@zavx0z/immersive-nodes-geometry-node-plan"
 type NodeGeometryRowInput = ImmersiveNodesGeometryNodePlan.Input["rows"][number]
 type ProjectedNodeSnapshot = Contract.Input[0]
@@ -21,6 +21,9 @@ import planNodeGeometry from "@zavx0z/immersive-nodes-geometry-node-plan"
 import nodeMetrics from "@zavx0z/immersive-nodes-geometry-node-metrics"
 const {NODE_MINIMUM_WIDTH} = nodeMetrics
 import socketMetrics from "@zavx0z/immersive-nodes-model-socket-metrics"
+
+type CoreSocket = NonNullable<Tree.Input[0]["nodes"][number]["sockets"]>[number]
+
 const {NODE_ROW_HEIGHT} = socketMetrics
 
 export default function planProjectedNodeGeometry(

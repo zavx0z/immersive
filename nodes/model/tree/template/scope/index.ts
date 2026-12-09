@@ -4,11 +4,12 @@
 
 @packageDocumentation
 */
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
 import instanceReference from "@zavx0z/immersive-nodes-model-tree-template-instance"
-import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
+import ownNodeJsonValue, {type ImmersiveTechJsonValueOwn} from "@zavx0z/immersive-tech-json-value-own"
 import requireIdentifier from "@zavx0z/immersive-nodes-model-tree-identifier"
 import type {ImmersiveNodesModelTreeTemplateScope as Contract} from "./contract"
+
+type NodeJsonValue = ImmersiveTechJsonValueOwn.Input[0]
 
 export type {ImmersiveNodesModelTreeTemplateScope} from "./contract"
 

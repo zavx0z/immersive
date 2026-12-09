@@ -5,8 +5,9 @@
 @packageDocumentation
 */
 import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate"
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelTreeDocumentSerialize as Contract} from "./contract"
+
+type NodeJsonValue = Parameters<typeof hydrateNodeTree>[0]
 
 export type {ImmersiveNodesModelTreeDocumentSerialize} from "./contract"
 

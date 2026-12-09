@@ -6,13 +6,16 @@ type NodeChildren = ImmersiveNodesNode.Output | readonly ImmersiveNodesNode.Outp
 import type {ImmersiveNodesGeometryNodeProject} from "@zavx0z/immersive-nodes-geometry-node-project"
 type NodeKind = NonNullable<NonNullable<ImmersiveNodesGeometryNodeProject.Input[4]>["kind"]>
 type NodeShape = NonNullable<NonNullable<ImmersiveNodesGeometryNodeProject.Input[4]>["shape"]>
-import type {NodeTreeSnapshot, ParameterSnapshot} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes-model-tree-external-store"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
 import type {ImmersiveNodesProjectionParameter} from "@zavx0z/immersive-nodes-projection-parameter"
 type ParameterInput = Parameters<NonNullable<ImmersiveNodesProjectionParameter.Input["onInput"]>>[0]
 import type {NodeGeometryIndex, NodeRect, NodeTreeTransform, NodeTreeViewport} from "../projection/geometry.ts"
 import type {LinkRoute} from "@zavx0z/immersive-nodes/routing/link-path"
+
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
+type ParameterSnapshot = NodeTreeSnapshot["nodes"][number]["parameters"][number]
 
 export type NodeTreeStore = ImmersiveNodesModelTreeExternalStore.Output<NodeTreeSnapshot, ParameterSnapshot>
 export const nodeTreeLayoutBrand: unique symbol = Symbol("NodeTreeLayout")

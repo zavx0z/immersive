@@ -1,4 +1,6 @@
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
 
 /** Проверка формы документа редактора. */
 export declare namespace ImmersiveNodesModelTreeDocumentShape {

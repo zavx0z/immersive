@@ -7,9 +7,14 @@
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createValidatedParameter from "@zavx0z/immersive-nodes-model-parameter-validated"
 import applyJsonPatch from "@zavx0z/immersive-tech-json-patch"
-import {createNodeTree, type NodeJsonValue, type Ordered} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelTreeDocumentHydrate as Contract} from "./contract"
 import {NODE_TREE_DOCUMENT_FORMAT_VERSION, requirePortableNodeTreeDocument} from "./src/document.ts"
+
+type NodeJsonValue = Contract.Input[0]
+type Ordered<T> = Pick<ReturnType<Contract.Output["document"]>["nodes"], "order"> & Readonly<{
+  byId: Readonly<Record<string, T>>
+}>
 
 export type {ImmersiveNodesModelTreeDocumentHydrate} from "./contract"
 
@@ -64,7 +69,7 @@ function hydrateNodeTree(
     ...(node.metadata === undefined ? {} : {metadata: node.metadata}),
   }))
   const links = entries(document.links, "Link").map(([id, link]) => ({id, ...link}))
-  return createNodeTree({
+  return NodeTree.create({
     ...(scopes === undefined ? {} : {scopes}),
     ...(groups === undefined ? {} : {groups}),
     ...(templates === undefined ? {} : {templates}),

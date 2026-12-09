@@ -4,8 +4,10 @@
 
 @packageDocumentation
 */
-import type {NodeJsonObject, NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelTreeDocumentShape as Contract} from "./contract"
+
+type NodeJsonValue = Contract.Input[0]
+type NodeJsonObject = Extract<NodeJsonValue, Readonly<Record<string, NodeJsonValue>>>
 
 export type {ImmersiveNodesModelTreeDocumentShape} from "./contract"
 

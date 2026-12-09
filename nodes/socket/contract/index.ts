@@ -1,7 +1,9 @@
-import type {Socket as CoreSocket} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesModelSocketKinds} from "@zavx0z/immersive-nodes-model-socket-kinds"
 import type {ImmersiveNodesModelSocketShapes} from "@zavx0z/immersive-nodes-model-socket-shapes"
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
+
+type CoreSocket = NonNullable<Tree.Input[0]["nodes"][number]["sockets"]>[number]
 
 /** Адресуемый Socket сохраняет состояние и взаимодействие в Document приложения. */
 export declare namespace ImmersiveNodesSocket {

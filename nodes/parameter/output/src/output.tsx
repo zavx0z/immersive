@@ -5,8 +5,11 @@
 @packageDocumentation
 */
 
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesParameterOutput as Contract} from "../contract"
 import parameterMetrics from "@zavx0z/immersive-nodes-geometry-parameter"
+
+type NodeJsonValue = Contract.Input["value"]
+
 const {PARAMETER_OUTPUT_HEIGHT} = parameterMetrics
 
 export function ParameterOutput(props: Readonly<{

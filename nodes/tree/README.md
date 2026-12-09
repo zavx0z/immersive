@@ -10,12 +10,19 @@
 
 ## Модель и значения
 
+Базовый конструктор `new NodeTree(definition)` создаёт дерево без расширенных
+правил. `NodeTree.create(definition, options?)` проверяет типы, шаблоны, области,
+группы и связи при создании и последующих изменениях. Обе операции возвращают
+экземпляр одного базового класса. Публичный [контракт](./contract/index.ts)
+описывает аргумент конструктора и операции экземпляра. [Сценарий](./spec/scenario.spec.ts)
+показывает смену снимка после изменения параметра.
+
 ```typescript
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
-import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 
 const value = new Parameter("value", 1)
-const tree = createNodeTree({
+const tree = NodeTree.create({
   nodes: [{id: "source", parameters: [value]}],
 })
 const unsubscribe = tree.subscribe(change => console.log(change))

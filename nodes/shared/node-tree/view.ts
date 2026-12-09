@@ -1,4 +1,4 @@
-import type {Link as CoreLink, NodeTreeSnapshot} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
 import {metadata, metadataBoolean, metadataNumber, metadataString} from "@zavx0z/immersive-tech-json-metadata"
 import socketKey from "@zavx0z/immersive-nodes-model-socket-key"
@@ -29,6 +29,9 @@ import type {
   VisibleFrame,
   VisibleLink,
 } from "./contracts.ts"
+
+type CoreLink = Tree.Output["links"][number]
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 
 export function sameSelection(left: NodeTreeSelection | undefined, right: NodeTreeSelection | undefined): boolean {
   return left === right || left !== null && left !== undefined && right !== null && right !== undefined &&

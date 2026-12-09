@@ -3,7 +3,7 @@ import {expect, test} from "bun:test"
 import {resolve} from "node:path"
 import {createDomRoot as createRoot} from "@zavx0z/immersive-dom"
 import {createDocument, InputEvent, MouseEvent, type Element, type HTMLInputElement} from "@zavx0z/immersive-dom"
-import type {ParameterSnapshot} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import ParameterModel from "@zavx0z/immersive-nodes-model-parameter-store"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
@@ -12,6 +12,8 @@ import type {ImmersiveNodesProjectionParameter} from "@zavx0z/immersive-nodes-pr
 type ParameterInput = Parameters<NonNullable<ImmersiveNodesProjectionParameter.Input["onInput"]>>[0]
 type ParameterProps = ImmersiveNodesProjectionParameter.Input
 import {PARAMETER_EXAMPLES, parameterFixture, type ParameterMechanism} from "./parameter.fixture.ts"
+
+type ParameterSnapshot = ReturnType<Tree.Output["getSnapshot"]>["nodes"][number]["parameters"][number]
 
 const root = resolve(import.meta.dir, "../../../..")
 Bun.plugin(createJsxBunPlugin({

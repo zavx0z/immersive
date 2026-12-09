@@ -1,8 +1,8 @@
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createValidatedParameter from "@zavx0z/immersive-nodes-model-parameter-validated"
 import equalNodeJsonValue from "@zavx0z/immersive-tech-json-value-equal"
-import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
-import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
+import ownNodeJsonValue, {type ImmersiveTechJsonValueOwn} from "@zavx0z/immersive-tech-json-value-own"
+import ownNodeValueType, {type ImmersiveNodesModelParameterValueType} from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import applyJsonPatch from "@zavx0z/immersive-tech-json-patch"
 import JsonPatchError from "@zavx0z/immersive-tech-json-patch-error"
 import JSON_PATCH_LIMITS from "@zavx0z/immersive-tech-json-patch-limits"
@@ -11,15 +11,13 @@ import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate
 import serializeNodeTreeDocument from "@zavx0z/immersive-nodes-model-tree-document-serialize"
 import instantiateNodeTemplate from "@zavx0z/immersive-nodes-model-tree-template-node"
 import instantiateGraphTemplate from "@zavx0z/immersive-nodes-model-tree-template-scope"
-import {
-  createNodeTree,
-  type NodeJsonValue,
-  type NodeTemplate,
-  type NodeTreeDefinition,
-  type NodeTreeDelta,
-  type NodeTreeSnapshot,
-  type NodeValueType,
-} from "@zavx0z/immersive-nodes-tree"
+import NodeTree, {type ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+
+type NodeJsonValue = ImmersiveTechJsonValueOwn.Input[0]
+type NodeValueType = ImmersiveNodesModelParameterValueType.Output
+type NodeTemplate = Tree.Output["templates"][number]
+type NodeTreeDelta = Parameters<Parameters<Tree.Output["subscribeDelta"]>[0]>[0]
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 
 export type StorybookAppWebPagePackageScenarioResult = Readonly<{
   input: Readonly<Record<string, unknown>>
@@ -30,7 +28,7 @@ const floatType: NodeValueType = {id: "float", version: 1}
 const nodeTemplate: NodeTemplate = {id: "example/number", version: 1, kind: "node"}
 const graphTemplate: NodeTemplate = {id: "example/subgraph", version: 1, kind: "graph"}
 
-function basicDefinition(): NodeTreeDefinition<Parameter<number>> {
+function basicDefinition(): Tree.Input<Parameter<number>>[0] {
   return {
     frames: [{id: "frame"}],
     nodes: [
@@ -50,7 +48,7 @@ function basicDefinition(): NodeTreeDefinition<Parameter<number>> {
   }
 }
 
-function nestedDefinition(): NodeTreeDefinition<Parameter<number>> {
+function nestedDefinition(): Tree.Input<Parameter<number>>[0] {
   const value = new Parameter<number>("value", 7, null, floatType)
   const node = instantiateNodeTemplate(nodeTemplate, {id: "instance:source", localId: "source"}, {
     id: "source",
@@ -101,7 +99,7 @@ function rejection(action: () => unknown): Readonly<{name: string; message: stri
 
 function topology(): StorybookAppWebPagePackageScenarioResult {
   const definition = basicDefinition()
-  const tree = createNodeTree(definition)
+  const tree = NodeTree.create(definition)
   try {
     return {
       input: {nodes: ["source", "target"], connection: "source/out → target/in"},
@@ -117,7 +115,7 @@ function topology(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function scopes(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(nestedDefinition())
+  const tree = NodeTree.create(nestedDefinition())
   try {
     return {
       input: {root: "root", subgraph: "nested", template: graphTemplate},
@@ -127,7 +125,7 @@ function scopes(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function groups(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(nestedDefinition())
+  const tree = NodeTree.create(nestedDefinition())
   try {
     return {
       input: {scope: "nested", logicalGroup: "child-group", frame: "child-frame"},
@@ -137,7 +135,7 @@ function groups(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function snapshots(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   try {
     const first = tree.getSnapshot()
     const stableBeforeWrite = tree.getSnapshot() === first
@@ -159,7 +157,7 @@ function snapshots(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function lifecycle(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   const value = tree.parameter("source", "value")
   let notifications = 0
   const unsubscribe = tree.subscribe(() => notifications += 1)
@@ -198,11 +196,11 @@ function updates(): StorybookAppWebPagePackageScenarioResult {
 function shared(): StorybookAppWebPagePackageScenarioResult {
   const sharedValue = new Parameter<number>("value", 1)
   const independent = new Parameter<number>("value", 1)
-  const aliasingRejected = rejection(() => createNodeTree({nodes: [
+  const aliasingRejected = rejection(() => NodeTree.create({nodes: [
     {id: "first", parameters: [sharedValue]},
     {id: "alias", parameters: [sharedValue]},
   ]}))
-  const tree = createNodeTree({nodes: [
+  const tree = NodeTree.create({nodes: [
     {id: "first", parameters: [sharedValue]},
     {id: "independent", parameters: [independent]},
   ]})
@@ -262,7 +260,7 @@ function valueValidation(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function reconcileIdentity(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   const value = tree.parameter("source", "value")
   try {
     const append = tree.reconcile({expectedRevision: tree.revision, definition: {...tree.definition(), nodes: [...tree.nodes, {id: "temporary"}]}})
@@ -278,7 +276,7 @@ function reconcileIdentity(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function reconcileConflict(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   const value = tree.parameter("source", "value")
   try {
     const sourceRevision = tree.revision
@@ -296,7 +294,7 @@ function reconcileConflict(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function deltas(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   const events: NodeTreeDelta[] = []
   const unsubscribe = tree.subscribeDelta(delta => events.push(delta))
   try {
@@ -315,7 +313,7 @@ function deltas(): StorybookAppWebPagePackageScenarioResult {
 }
 
 async function projectionCache(): Promise<StorybookAppWebPagePackageScenarioResult> {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   let calls = 0
   const previousRevisions: (number | null)[] = []
   const projector = {
@@ -341,7 +339,7 @@ async function projectionCache(): Promise<StorybookAppWebPagePackageScenarioResu
 }
 
 async function projectionStale(): Promise<StorybookAppWebPagePackageScenarioResult> {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   let resolveProjection: (value: number) => void = () => { throw new Error("Projection has not started") }
   let capturedRevision = -1
   const projector = {
@@ -373,7 +371,7 @@ function nodeReference(): StorybookAppWebPagePackageScenarioResult {
   const second = new Parameter<number>("value", 1)
   const a = instantiateNodeTemplate(nodeTemplate, {id: "instance:a", localId: "number"}, {id: "a", parameters: [first]})
   const b = instantiateNodeTemplate(nodeTemplate, {id: "instance:b", localId: "number"}, {id: "b", parameters: [second]})
-  const tree = createNodeTree({templates: [nodeTemplate], nodes: [a, b]})
+  const tree = NodeTree.create({templates: [nodeTemplate], nodes: [a, b]})
   try {
     first.set(5)
     return {
@@ -385,7 +383,7 @@ function nodeReference(): StorybookAppWebPagePackageScenarioResult {
 
 function graphReference(): StorybookAppWebPagePackageScenarioResult {
   const scope = instantiateGraphTemplate(graphTemplate, {id: "instance:graph", localId: "graph"}, {id: "nested", parentScopeId: "root"})
-  const tree = createNodeTree({templates: [graphTemplate], scopes: [{id: "root", kind: "graph"}, scope], nodes: []})
+  const tree = NodeTree.create({templates: [graphTemplate], scopes: [{id: "root", kind: "graph"}, scope], nodes: []})
   try {
     return {
       input: {template: graphTemplate, suppliedScope: {id: "nested", parentScopeId: "root"}},
@@ -395,7 +393,7 @@ function graphReference(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function roundtrip(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(nestedDefinition())
+  const tree = NodeTree.create(nestedDefinition())
   const serialized = serializeNodeTreeDocument(tree.document())
   const restored = hydrateNodeTree(serialized, {validateParameterValue: (type, value) => type.id === "float" && typeof value === "number"})
   try {
@@ -423,7 +421,7 @@ function roundtrip(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function invalidDocument(): StorybookAppWebPagePackageScenarioResult {
-  const tree = createNodeTree(basicDefinition())
+  const tree = NodeTree.create(basicDefinition())
   try {
     const source = JSON.parse(serializeNodeTreeDocument(tree.document())) as NodeJsonValue
     const unknownVersion = applyJsonPatch(source, [{op: "replace", path: "/formatVersion", value: 99}])
@@ -458,17 +456,17 @@ function patchAtomicError(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function linkTypes(): StorybookAppWebPagePackageScenarioResult {
-  const definition: NodeTreeDefinition = {
+  const definition: Tree.Input[0] = {
     nodes: [
       {id: "source", sockets: [{id: "out", direction: "output", valueType: floatType}]},
       {id: "target", sockets: [{id: "in", direction: "input", valueType: {id: "integer", version: 1}}]},
     ],
     links: [{id: "link", from: {nodeId: "source", socketId: "out"}, to: {nodeId: "target", socketId: "in"}}],
   }
-  const strict = rejection(() => createNodeTree(definition))
-  const tree = createNodeTree(definition, {compatibleSocketTypes: (source, target) => source.id === "float" && target.id === "integer"})
+  const strict = rejection(() => NodeTree.create(definition))
+  const tree = NodeTree.create(definition, {compatibleSocketTypes: (source, target) => source.id === "float" && target.id === "integer"})
   try {
-    const parameterMismatch = rejection(() => createNodeTree({nodes: [{
+    const parameterMismatch = rejection(() => NodeTree.create({nodes: [{
       id: "typed",
       parameters: [new Parameter<number>("value", 1, null, floatType)],
       sockets: [{id: "out", direction: "output", parameterId: "value", valueType: {id: "integer", version: 1}}],
@@ -478,16 +476,16 @@ function linkTypes(): StorybookAppWebPagePackageScenarioResult {
 }
 
 function cycles(): StorybookAppWebPagePackageScenarioResult {
-  const definition: NodeTreeDefinition = {
+  const definition: Tree.Input[0] = {
     nodes: ["a", "b"].map(id => ({id, sockets: [{id: "io", direction: "bidirectional"}]})),
     links: [
       {id: "ab", from: {nodeId: "a", socketId: "io"}, to: {nodeId: "b", socketId: "io"}},
       {id: "ba", from: {nodeId: "b", socketId: "io"}, to: {nodeId: "a", socketId: "io"}},
     ],
   }
-  const tree = createNodeTree(definition, {cyclePolicy: "allow"})
+  const tree = NodeTree.create(definition, {cyclePolicy: "allow"})
   try {
-    return {input: {graph: "a ⇄ b", socketDirection: "bidirectional"}, result: {allowLinkCount: tree.links.length, acyclic: rejection(() => createNodeTree(definition, {cyclePolicy: "acyclic"}))}}
+    return {input: {graph: "a ⇄ b", socketDirection: "bidirectional"}, result: {allowLinkCount: tree.links.length, acyclic: rejection(() => NodeTree.create(definition, {cyclePolicy: "acyclic"}))}}
   } finally { tree.dispose() }
 }
 
@@ -498,10 +496,10 @@ function references(): StorybookAppWebPagePackageScenarioResult {
   return {
     input: {invalid: ["unknown endpoint", "input → output", "duplicate node id", "unknown frame"]},
     result: {
-      endpoint: rejection(() => createNodeTree(invalidEndpoint)),
-      direction: rejection(() => createNodeTree(reversed)),
-      duplicate: rejection(() => createNodeTree({nodes: [{id: "same"}, {id: "same"}]})),
-      frame: rejection(() => createNodeTree({nodes: [{id: "source", frameId: "unknown"}]})),
+      endpoint: rejection(() => NodeTree.create(invalidEndpoint)),
+      direction: rejection(() => NodeTree.create(reversed)),
+      duplicate: rejection(() => NodeTree.create({nodes: [{id: "same"}, {id: "same"}]})),
+      frame: rejection(() => NodeTree.create({nodes: [{id: "source", frameId: "unknown"}]})),
     },
   }
 }

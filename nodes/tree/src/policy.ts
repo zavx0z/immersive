@@ -5,14 +5,14 @@ import type {
   NodeTreeTopologyDelta,
   NodeValueType,
   ParameterReference,
-} from "./index.ts"
+} from "../contract/model"
 
-export type InternalNodeAppendPlan = Readonly<{
+type InternalNodeAppendPlan = Readonly<{
   delta: NodeTreeTopologyDelta
   committed(): void
 }>
 
-/** Package-private policy passed only by the canonical createNodeTree factory. */
+/** Внутренняя политика, которую устанавливает только NodeTree.create. */
 export type InternalNodeTreePolicy = Readonly<{
   validate(definition: NodeTreeDefinition): void
   delta(

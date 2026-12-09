@@ -1,6 +1,8 @@
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {ImmersiveNodesParameter} from "@zavx0z/immersive-nodes-parameter/contract"
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
 
 /** Собственный тип значения и общие гарантии авторского параметра. */
 export declare namespace ImmersiveNodesParameterOutput {

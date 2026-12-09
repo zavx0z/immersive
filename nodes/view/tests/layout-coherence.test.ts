@@ -2,9 +2,11 @@ import {expect, setDefaultTimeout, test} from "bun:test"
 import {resolve} from "node:path"
 import {createDocument, InputEvent, MouseEvent, type Element, type HTMLInputElement} from "@zavx0z/immersive-dom"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
-import type {NodeTreeSnapshot} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import {createSpaceElementFactories} from "@zavx0z/immersive-space"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
+
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 
 const root = resolve(import.meta.dir, "../../..")
 setDefaultTimeout(60_000)

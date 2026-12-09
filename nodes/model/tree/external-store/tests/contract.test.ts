@@ -1,6 +1,6 @@
 import {expect, test} from "bun:test"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
-import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 
 test("Общие и адресные снимки используют исходное дерево", () => {
@@ -117,7 +117,7 @@ function createFixture(presentation: "labels" | "none") {
   const labelled = presentation === "labels"
   const sourceValue = new Parameter<number, {label: string} | null>("value", 1, labelled ? {label: "Source"} : null)
   const targetValue = new Parameter<number, {label: string} | null>("value", 0, labelled ? {label: "Target"} : null)
-  const tree = createNodeTree({
+  const tree = NodeTree.create({
     frames: [{id: "frame"}],
     nodes: [
       {

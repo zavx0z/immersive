@@ -1,5 +1,11 @@
-import type {GraphScope, NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveTechJsonValueOwn} from "@zavx0z/immersive-tech-json-value-own"
 import type {ImmersiveNodesModelTreeTemplateInstance} from "@zavx0z/immersive-nodes-model-tree-template-instance"
+
+type NodeJsonValue = ImmersiveTechJsonValueOwn.Input[0]
+type GraphScope<M extends NodeJsonValue> = Omit<Tree.Output["scopes"][number], "metadata"> & Readonly<{
+  metadata?: M
+}>
 
 /** Привязка шаблона графа к существующей вложенной области. */
 export declare namespace ImmersiveNodesModelTreeTemplateScope {

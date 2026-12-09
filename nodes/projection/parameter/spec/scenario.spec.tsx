@@ -4,7 +4,7 @@ import createHeadless from "@zavx0z/immersive-headless"
 import type {HTMLButtonElement, HTMLInputElement} from "@zavx0z/immersive-dom"
 import ParameterProjection from "@zavx0z/immersive-nodes-projection-parameter"
 import ParameterStore from "@zavx0z/immersive-nodes-model-parameter-store"
-import {createNodeTree} from "@zavx0z/immersive-nodes-tree"
+import NodeTree from "@zavx0z/immersive-nodes-tree"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 import Button from "@zavx0z/immersive-ui-component-button-basic"
 
@@ -13,7 +13,7 @@ describe.each([
   {name: "Отрицательное значение", props: {value: -2, next: -1}},
 ])("$name", async ({props}) => {
   const parameter = new ParameterStore<number, {label: string}>("value", props.value, {label: "Число"}, {id: "float", version: 1})
-  const tree = createNodeTree({nodes: [{id: "source", parameters: [parameter]}]})
+  const tree = NodeTree.create({nodes: [{id: "source", parameters: [parameter]}]})
   const store = createNodeTreeExternalStore(tree).parameter("source", "value")
   const headless = createHeadless({width: 400, height: 180})
   afterAll(async () => {

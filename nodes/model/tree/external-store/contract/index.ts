@@ -1,4 +1,8 @@
-import type {NodeJsonValue, NodeTree, NodeTreeTopologyDelta, ParameterReference} from "@zavx0z/immersive-nodes-tree"
+import type {default as NodeTree, ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
+type NodeTreeTopologyDelta = Extract<Parameters<Parameters<Tree.Output["subscribeDelta"]>[0]>[0], {kind: "topology"}>
+type ParameterReference = NonNullable<Tree.Input[0]["nodes"][number]["parameters"]>[number]
 
 /** Подписка на изменения снимка и синхронное чтение последней сохранённой версии. */
 type SnapshotStore<TSnapshot> = Readonly<{

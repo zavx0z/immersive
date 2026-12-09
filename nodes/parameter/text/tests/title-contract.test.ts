@@ -4,8 +4,10 @@ import {createDomRoot as createRoot} from "@zavx0z/immersive-dom"
 import {createDocument, type Element} from "@zavx0z/immersive-dom"
 import createJsxBunPlugin from "@zavx0z/immersive-jsx-compiler-bun"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
-import type {NodeJsonValue} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import ParameterModel from "@zavx0z/immersive-nodes-model-parameter-store"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
 
 const root = resolve(import.meta.dir, "../../../..")
 Bun.plugin(createJsxBunPlugin({

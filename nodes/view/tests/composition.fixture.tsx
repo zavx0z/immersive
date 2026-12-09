@@ -4,7 +4,7 @@ import {component} from "@zavx0z/immersive-component/authoring"
 import type {DOMComponentConstructor} from "@zavx0z/immersive-dom"
 import type {JSX} from "@zavx0z/immersive-jsx-compiler-session"
 import type {Document} from "@zavx0z/immersive-dom"
-import {createNodeTree, type NodeTreeSnapshot} from "@zavx0z/immersive-nodes-tree"
+import NodeTree, {type ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import Parameter from "@zavx0z/immersive-nodes-model-parameter-store"
 import createNodeTreeExternalStore from "@zavx0z/immersive-nodes-model-tree-external-store"
 import DiagramNode from "@zavx0z/immersive-nodes-node-diagram"
@@ -17,6 +17,8 @@ type NodeKind = NonNullable<NonNullable<ImmersiveNodesGeometryNodeProject.Input[
 type NodeShape = NonNullable<NonNullable<ImmersiveNodesGeometryNodeProject.Input[4]>["shape"]>
 import {layoutFixed} from "@zavx0z/immersive-nodes-layout/fixed"
 import {InteractiveContent} from "../../node/tests/composition.fixture.tsx"
+
+type NodeTreeSnapshot = ReturnType<Tree.Output["getSnapshot"]>
 
 const kinds: ReadonlyMap<string, NodeKind> = new Map([["source", "content"], ["target", "diagram"]])
 const shapes: ReadonlyMap<string, NodeShape> = new Map([["target", "oval"]])
@@ -51,7 +53,7 @@ function ApplicationNode(props: NodeViewProps) {
 
 export function mountMixedNodes(document: Document, custom = false) {
   const value = new Parameter<number, {label: string}>("amount", 1, {label: "Число"})
-  const tree = createNodeTree({nodes: [
+  const tree = NodeTree.create({nodes: [
     {id: "source", metadata: {label: "Источник", preview: {enabled: true}}, parameters: [value], sockets: [{id: "out", direction: "output", parameterId: "amount"}]},
     {id: "target", metadata: {description: "Диаграммная нода"}, sockets: [{id: "in", direction: "input"}]},
   ], links: [{id: "connection", from: {nodeId: "source", socketId: "out"}, to: {nodeId: "target", socketId: "in"}}]})

@@ -1,11 +1,5 @@
 import socketKey from "@zavx0z/immersive-nodes-model-socket-key"
-import type {
-  Link as CoreLink,
-  NodeJsonValue,
-  NodeTreeNodeSnapshot,
-  ParameterReference,
-  Socket as CoreSocket,
-} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
 import type {LayoutResult} from "@zavx0z/immersive-nodes-layout/types"
 import {
   projectLinkRoute,
@@ -15,6 +9,12 @@ import {
 export type NodePoint = Readonly<{x: number; y: number}>
 import nodeSocketLayoutPortId from "@zavx0z/immersive-nodes-geometry-node-port-id"
 import type {ImmersiveNodesLayout} from "@zavx0z/immersive-nodes-layout/contract"
+
+type NodeJsonValue = ReturnType<Tree.Output["parameter"]>["value"]
+type CoreLink = Tree.Output["links"][number]
+type NodeTreeNodeSnapshot = ReturnType<Tree.Output["getSnapshot"]>["nodes"][number]
+type CoreSocket = NonNullable<Tree.Input[0]["nodes"][number]["sockets"]>[number]
+
 type NodeRect = ImmersiveNodesLayout.Output["bounds"]
 export {default as nodeSocketLayoutPortId} from "@zavx0z/immersive-nodes-geometry-node-port-id"
 export type {NodeRect}
@@ -39,8 +39,8 @@ export const DEFAULT_NODE_TREE_TRANSFORM: NodeTreeTransform = Object.freeze({
   scale: 1,
 })
 
-type UiNodeSnapshot = NodeTreeNodeSnapshot<ParameterReference, NodeJsonValue, NodeJsonValue>
-type UiLink = CoreLink<NodeJsonValue>
+type UiNodeSnapshot = NodeTreeNodeSnapshot
+type UiLink = CoreLink
 
 export type NodeGeometryIndex = Readonly<{
   nodeRects: ReadonlyMap<string, NodeRect>

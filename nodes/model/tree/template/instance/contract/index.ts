@@ -1,4 +1,7 @@
-import type {NodeInstanceReference, NodeTemplate} from "@zavx0z/immersive-nodes-tree"
+import type {ImmersiveNodesTree as Tree} from "@zavx0z/immersive-nodes-tree"
+
+type NodeInstanceReference = NonNullable<Tree.Input[0]["nodes"][number]["instance"]>
+type NodeTemplate = Tree.Output["templates"][number]
 
 /** Общая ссылка на экземпляр шаблона ноды или графа. */
 export declare namespace ImmersiveNodesModelTreeTemplateInstance {
