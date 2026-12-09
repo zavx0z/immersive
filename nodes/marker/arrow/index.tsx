@@ -1,27 +1,36 @@
 /**
-Открытый или заполненный наконечник для marker slots Link.
+Открытый или заполненный наконечник в готовом контексте конца связи.
 
-Link вычисляет endpoint и единичное направление и передаёт context. Arrow
-применяет их к своей фигуре через общий geometry helper; length/width/offset
-задают её размеры. Рисуется обычный semantic vector-path того же Document.
+Конечную точку и направление вычисляет связь или другая вызывающая сторона.
+Передача готового контекста описана в [документации связи](/immersive/nodes/link),
+а расчёт контура — в [документации геометрии маркера](/immersive/nodes/marker/geometry).
+Наконечник выводит контур одним семантическим `vector-path`. Вход и результат
+описаны в [контракте Arrow](/immersive/nodes/marker/arrow?view=contract).
 
 @packageDocumentation
 */
 import arrowGeometry from "@zavx0z/immersive-nodes-marker-geometry"
-import type {ArrowProps} from "./contract/input.ts"
+import type {ImmersiveNodesMarkerArrow as Contract} from "./contract"
 
-export type {ArrowProps} from "./contract/input.ts"
+export type {ImmersiveNodesMarkerArrow} from "./contract"
 
 /**
-Наконечник направлен наружу от конца пути. Положительный offset отступает внутрь пути.
+Применяет открытый контур или заливку к готовой геометрии конца связи.
+Контекст задаёт положение, направление и состояние и остаётся у вызывающей стороны.
 
-@property context - Положение и состояние от Link; в собственной истории может задаваться явно.
-@property variant - Открытый либо заполненный наконечник; по умолчанию open.
-@property length - Длина в CSS-пикселях:9 для open,10 для filled.
-@property width - Полная ширина:8 для open,12 для filled.
-@property offset - Отступ кончика от endpoint внутрь маршрута, по умолчанию0.
+@param props - Контекст и необязательные размеры в локальных CSS-пикселях по {@link Contract.Input}.
+При `undefined` размеры выбираются по варианту, а отступ равен нулю.
+
+@returns Авторское представление семантического `vector-path` того же Document по {@link Contract.Output}.
+Выбранность меняет толщину открытой линии, отключение уменьшает непрозрачность,
+а скрытие убирает элемент из рисования.
+
+@throws TypeError из {@link arrowGeometry}, если длина или ширина неположительна,
+отступ отрицателен, сумма размеров не конечна либо привязка недопустима.
+Координаты и компоненты направления должны быть конечными, длина направления
+должна отличаться от единицы не более чем на `1e-6`.
 */
-export function Arrow(props: ArrowProps) {
+export default function Arrow(props: Contract.Input): Contract.Output {
   const filled = props.variant === "filled"
   const context = props.context
   const geometry = arrowGeometry(context, {

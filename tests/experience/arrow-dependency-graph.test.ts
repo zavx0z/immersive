@@ -1,8 +1,8 @@
 import {expect, test} from "bun:test"
 import {resolve} from "node:path"
-import {buildComponentDependencyGraph, type ComponentDependencyGraph} from "../../../../fixtures/dependency-graph.ts"
+import {buildComponentDependencyGraph, type ComponentDependencyGraph} from "../../fixtures/dependency-graph.ts"
 
-const root = resolve(import.meta.dir, "../../../..")
+const root = resolve(import.meta.dir, "../..")
 
 // Статический эталон включает все ветви собственного JSX и транзитивные компоненты.
 // JSX, назначенный потребителем в слот, принадлежит графу его автора.

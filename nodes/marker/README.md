@@ -1,12 +1,12 @@
 # Маркеры
 
-Маркеры — компоненты концов готового пути. В `marker/arrow/index.tsx` находится
-Arrow с вариантами `open` и `filled`. Общим расчётом точек и пути владеет
+Маркеры — компоненты концов готового пути. [Arrow](arrow/README.md) поддерживает варианты
+`open` и `filled`. Общим расчётом точек и пути владеет
 [геометрия маркера](geometry/README.md), а передачей контекста и размещением компонента — [слот маркера](slot/README.md).
 
 ```tsx
 import {Link} from "@zavx0z/immersive-nodes/link"
-import {Arrow} from "@zavx0z/immersive-nodes/marker/arrow"
+import Arrow from "@zavx0z/immersive-nodes-marker-arrow"
 import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
 
 type MarkerProps = Parameters<ImmersiveNodesMarkerSlot.Input["marker"]>[0]

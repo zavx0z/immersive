@@ -10,7 +10,6 @@ const publicOwners = Object.freeze({
   "./view": ["./view/index.tsx", "GraphView"],
   "./editor": ["./editor/index.tsx", "GraphEditor"],
   "./link": ["./link/index.tsx", "Link"],
-  "./marker/arrow": ["./marker/arrow/index.tsx", "Arrow"],
 } as const)
 
 test("[NODES-001] каждый public TSX является compilable natural owner", async () => {
@@ -21,17 +20,24 @@ test("[NODES-001] каждый public TSX является compilable natural ow
     .map(([subpath]) => subpath)).toEqual(Object.keys(publicOwners))
   expect(packageJson.exports["./view/tree"]).toBe("./view/tree.ts")
   expect(packageJson.exports["./frame"]).toBeUndefined()
+  expect(packageJson.exports["./marker/arrow"]).toBeUndefined()
+  expect(packageJson.exports["./marker/arrow/contract/input"]).toBeUndefined()
 
-  const nodesSources = Object.entries(publicOwners).map(([subpath, [target, owner]]) => {
+  const sources: {path: string, owner: string, declaration: string}[] = Object.entries(publicOwners).map(([subpath, [target, owner]]) => {
     expect(packageJson.exports[subpath]).toBe(target)
     return {path: resolve(packageRoot, target), owner, declaration: `export function ${owner}(`}
   })
-  const frameRoot = resolve(packageRoot, "frame")
-  const frameSource = resolve(frameRoot, "index.tsx")
-  const frameManifest = await readPackageJson(frameRoot)
-  expect(frameManifest.exports).toEqual({".": "./index.tsx"})
-  expect(await realpath(Bun.resolveSync("@zavx0z/immersive-nodes-frame", packageRoot))).toBe(await realpath(frameSource))
-  const sources = [...nodesSources, {path: frameSource, owner: "Frame", declaration: "export default function Frame("}]
+  for (const [directory, specifier, owner] of [
+    ["frame", "@zavx0z/immersive-nodes-frame", "Frame"],
+    ["marker/arrow", "@zavx0z/immersive-nodes-marker-arrow", "Arrow"],
+  ] as const) {
+    const ownerRoot = resolve(packageRoot, directory)
+    const ownerSource = resolve(ownerRoot, "index.tsx")
+    const manifest = await readPackageJson(ownerRoot)
+    expect(manifest.exports).toEqual({".": "./index.tsx"})
+    expect(await realpath(Bun.resolveSync(specifier, packageRoot))).toBe(await realpath(ownerSource))
+    sources.push({path: ownerSource, owner, declaration: `export default function ${owner}(`})
+  }
 
   const compiler = new JsxCompilerSession({
     cwd: root,

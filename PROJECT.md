@@ -298,6 +298,7 @@ Nodes.
 | `space` | `@zavx0z/immersive-space` | `Object`, `Asset`, `Group`, `Mesh`, `Line`, `Text`, `Light`, `Animation`, `Geometry`, `Material` |
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
+| `nodes/marker/arrow` | `@zavx0z/immersive-nodes-marker-arrow` | Рисует открытый или заполненный наконечник в контексте конца связи |
 | `nodes/marker/geometry` | `@zavx0z/immersive-nodes-marker-geometry` | Вычисляет точки и контур наконечника готового маршрута |
 | `nodes/marker/slot` | `@zavx0z/immersive-nodes-marker-slot` | Размещает переданный маркер на конце готового маршрута |
 | `nodes/frame` | `@zavx0z/immersive-nodes-frame` | Показывает рамку группы по готовой геометрии Layout |

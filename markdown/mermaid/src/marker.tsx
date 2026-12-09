@@ -1,5 +1,5 @@
 import {useContext} from "@zavx0z/immersive-component/authoring"
-import {Arrow} from "@zavx0z/immersive-nodes/marker/arrow"
+import Arrow from "@zavx0z/immersive-nodes-marker-arrow"
 import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
 import {MermaidHorizontal} from "./graph-context.ts"
 

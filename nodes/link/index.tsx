@@ -1,5 +1,3 @@
-import MarkerSlot, {type ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
-import {Arrow} from "@zavx0z/immersive-nodes/marker/arrow"
 /**
 Link отображает маршрут владельца Layout через семантический vector-path.
 Подписка на переданный Store сохраняет идентичность элемента пути; преобразование маршрута разделяется со всеми проекциями.
@@ -7,6 +5,8 @@ Link отображает маршрут владельца Layout через с
 @packageDocumentation
 */
 
+import MarkerSlot, {type ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
+import Arrow from "@zavx0z/immersive-nodes-marker-arrow"
 import {
   useMemo,
   useSyncExternalStore,

@@ -73,18 +73,6 @@
       "browser": "./dist/shared/routing/link-path.js",
       "default": "./dist/shared/routing/link-path.js"
     },
-    "./marker/arrow": {
-      "source": "./marker/arrow/index.tsx",
-      "types": "./dist/marker/arrow/index.d.ts",
-      "browser": "./dist/marker/arrow/index.js",
-      "default": "./dist/marker/arrow/index.js"
-    },
-    "./marker/arrow/contract/input": {
-      "source": "./marker/arrow/contract/input.ts",
-      "types": "./dist/marker/arrow/contract/input.d.ts",
-      "browser": "./dist/marker/arrow/contract/input.js",
-      "default": "./dist/marker/arrow/contract/input.js"
-    },
     "./spatial/tree": {
       "source": "./spatial/tree/index.ts",
       "types": "./dist/spatial/tree/index.d.ts",
@@ -94,7 +82,7 @@
   },
   "scripts": {
     "typecheck": "tsc --project tsconfig.json --pretty false",
-    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./tests ./spatial/tests ./view/tests ./marker/arrow/spec && BUN_OPTIONS=--conditions=source bun test --parallel ./spatial/tree/tests",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./tests ./spatial/tests ./view/tests && BUN_OPTIONS=--conditions=source bun test --parallel ./spatial/tree/tests",
     "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
   },
   "peerDependencies": {
@@ -156,6 +144,7 @@
     "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*"
   },
   "dependencies": {
+    "@zavx0z/immersive-nodes-marker-arrow": "workspace:*",
     "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
     "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
     "@zavx0z/immersive-nodes-frame": "workspace:*",

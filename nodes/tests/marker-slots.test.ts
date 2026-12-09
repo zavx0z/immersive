@@ -12,7 +12,7 @@ const rootPath = resolve(import.meta.dir, "../..")
 Bun.plugin(createJsxBunPlugin({cwd: rootPath, persistent: true, sourceRoots: [resolve(rootPath, "nodes/projection/parameter"), resolve(rootPath, "nodes"), resolve(rootPath, "ui")]}))
 const {Link} = await import("@zavx0z/immersive-nodes/link")
 const {projectLinkMarkers} = await import("@zavx0z/immersive-nodes/routing/link-path")
-const {Arrow} = await import("@zavx0z/immersive-nodes/marker/arrow")
+const {default: Arrow} = await import("@zavx0z/immersive-nodes-marker-arrow")
 const {FilledMarker} = await import("./marker-slots.fixture.tsx")
 
 const route = (y: number): LinkRoute => ({kind: "orthogonal", points: [{x: 20, y}, {x: 180, y}]})
