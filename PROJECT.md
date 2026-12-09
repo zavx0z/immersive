@@ -301,6 +301,10 @@ Nodes.
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |
 | `nodes/model/parameter/store` | `@zavx0z/immersive-nodes-model-parameter-store` | Значение Parameter, его снимки и подписки |
 | `nodes/model/tree/external-store` | `@zavx0z/immersive-nodes-model-tree-external-store` | Снимки и подписки заимствованного NodeTree |
+| `nodes/model/tree/template/node` | `@zavx0z/immersive-nodes-model-tree-template-node` | Привязывает шаблон к готовой ноде и сохраняет переданные параметры |
+| `nodes/model/tree/template/scope` | `@zavx0z/immersive-nodes-model-tree-template-scope` | Привязывает шаблон графа к готовой вложенной области |
+| `nodes/model/tree/template/instance` | `@zavx0z/immersive-nodes-model-tree-template-instance` | Проверяет идентичность экземпляра шаблона и создаёт неизменяемую ссылку |
+| `nodes/model/tree/identifier` | `@zavx0z/immersive-nodes-model-tree-identifier` | Проверяет непустой идентификатор сущности дерева и сохраняет контекст ошибки |
 | `nodes/layout` | `@zavx0z/immersive-nodes-layout` | Алгоритмы расположения нод и Worker |
 | `nodes/layout/algorithm/compound` | `@zavx0z/immersive-nodes-layout-algorithm-compound` | Числовая упаковка измеренных карточек и вложенных контейнеров |
 | `nodes/layout/algorithm/compound/error` | `@zavx0z/immersive-nodes-layout-algorithm-compound-error` | Причина отказа упаковки и исходное свидетельство нарушения |

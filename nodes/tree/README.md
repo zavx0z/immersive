@@ -62,8 +62,8 @@ Store сохраняет переданную identity Parameter. Значени
 ## Шаблоны и NodeType
 
 Существующий `NodeTemplate` содержит `id`, `version`, `kind`, `metadata`.
-`instantiateNodeTemplate()` добавляет reference уже собранной ноде и сохраняет
-переданные Parameter Stores. `instantiateGraphTemplate()` добавляет reference
+[Шаблон ноды](../model/tree/template/node/README.md) добавляет reference уже собранной ноде и сохраняет
+переданные Parameter Stores. [Шаблон графа](../model/tree/template/scope/README.md) добавляет reference
 Scope и не создаёт тело подграфа. Поэтому шаблон нельзя выдавать за декларацию
 состава NodeType или фабрику значений из defaults.
 

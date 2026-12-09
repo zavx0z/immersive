@@ -39,6 +39,10 @@ const basePackages = Object.freeze([
   ["nodes/model/tree/document/hydrate", "@zavx0z/immersive-nodes-model-tree-document-hydrate", "Восстанавливает живое дерево из переносимого документа"],
   ["nodes/model/tree/document/serialize", "@zavx0z/immersive-nodes-model-tree-document-serialize", "Записывает канонический переносимый документ дерева"],
   ["nodes/model/tree/document/shape", "@zavx0z/immersive-nodes-model-tree-document-shape", "Определяет требуемую версию по форме документа дерева"],
+  ["nodes/model/tree/template/node", "@zavx0z/immersive-nodes-model-tree-template-node", "Привязывает шаблон к готовой ноде и сохраняет переданные параметры"],
+  ["nodes/model/tree/template/scope", "@zavx0z/immersive-nodes-model-tree-template-scope", "Привязывает шаблон графа к готовой вложенной области"],
+  ["nodes/model/tree/template/instance", "@zavx0z/immersive-nodes-model-tree-template-instance", "Проверяет идентичность экземпляра шаблона и создаёт неизменяемую ссылку"],
+  ["nodes/model/tree/identifier", "@zavx0z/immersive-nodes-model-tree-identifier", "Проверяет непустой идентификатор сущности дерева и сохраняет контекст ошибки"],
   ["nodes/model/tree/error/revision-conflict", "@zavx0z/immersive-nodes-model-tree-error-revision-conflict", "Сообщает о несовпадении ожидаемой и текущей ревизий дерева"],
   ["nodes/model/tree/error/stale-projection", "@zavx0z/immersive-nodes-model-tree-error-stale-projection", "Сообщает о завершении проекции устаревшей ревизии дерева"],
   ["nodes/layout", "@zavx0z/immersive-nodes-layout", "Алгоритмы расположения нод и Worker"],
@@ -129,7 +133,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/model/parameter/store", "nodes/model/parameter/validated", "nodes/model/tree/external-store", "nodes/model/tree/document/hydrate", "nodes/model/tree/document/serialize", "nodes/model/tree/document/shape", "nodes/model/tree/error/revision-conflict", "nodes/model/tree/error/stale-projection", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "tech/json/pointer/token", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/model/parameter/store", "nodes/model/parameter/validated", "nodes/model/tree/external-store", "nodes/model/tree/document/hydrate", "nodes/model/tree/document/serialize", "nodes/model/tree/document/shape", "nodes/model/tree/template/node", "nodes/model/tree/template/scope", "nodes/model/tree/template/instance", "nodes/model/tree/identifier", "nodes/model/tree/error/revision-conflict", "nodes/model/tree/error/stale-projection", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "tech/json/pointer/token", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

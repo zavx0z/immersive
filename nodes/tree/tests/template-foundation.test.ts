@@ -2,10 +2,10 @@ import {expect, test} from "bun:test"
 import createValidatedParameter from "@zavx0z/immersive-nodes-model-parameter-validated"
 import hydrateNodeTree from "@zavx0z/immersive-nodes-model-tree-document-hydrate"
 import serializeNodeTreeDocument from "@zavx0z/immersive-nodes-model-tree-document-serialize"
+import instantiateNodeTemplate from "@zavx0z/immersive-nodes-model-tree-template-node"
+import instantiateGraphTemplate from "@zavx0z/immersive-nodes-model-tree-template-scope"
 import {
   createNodeTree,
-  instantiateGraphTemplate,
-  instantiateNodeTemplate,
   type NodeTemplate,
   type NodeTreeChange,
   type NodeValueType,

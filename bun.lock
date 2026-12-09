@@ -30,6 +30,8 @@
         "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-document-shape": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-template-node": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-template-scope": "workspace:*",
         "@zavx0z/immersive-nodes-node": "workspace:*",
         "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
         "@zavx0z/immersive-nodes-parameter": "workspace:*",
@@ -754,6 +756,42 @@
         "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
       },
     },
+    "nodes/model/tree/identifier": {
+      "name": "@zavx0z/immersive-nodes-model-tree-identifier",
+      "version": "0.0.0",
+    },
+    "nodes/model/tree/template/instance": {
+      "name": "@zavx0z/immersive-nodes-model-tree-template-instance",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+      },
+    },
+    "nodes/model/tree/template/node": {
+      "name": "@zavx0z/immersive-nodes-model-tree-template-node",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-template-instance": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+        "@zavx0z/immersive-tech-json-value-own": "workspace:*",
+      },
+      "devDependencies": {
+        "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+      },
+    },
+    "nodes/model/tree/template/scope": {
+      "name": "@zavx0z/immersive-nodes-model-tree-template-scope",
+      "version": "0.0.0",
+      "dependencies": {
+        "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-template-instance": "workspace:*",
+        "@zavx0z/immersive-nodes-tree": "workspace:*",
+        "@zavx0z/immersive-tech-json-value-own": "workspace:*",
+      },
+    },
     "nodes/node": {
       "name": "@zavx0z/immersive-nodes-node",
       "version": "0.0.0",
@@ -1201,6 +1239,7 @@
         "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-error-revision-conflict": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-error-stale-projection": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*",
         "@zavx0z/immersive-tech-json-value-equal": "workspace:*",
         "@zavx0z/immersive-tech-json-value-own": "workspace:*",
       },
@@ -1208,6 +1247,8 @@
         "@zavx0z/immersive-nodes-model-parameter-validated": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
         "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-template-node": "workspace:*",
+        "@zavx0z/immersive-nodes-model-tree-template-scope": "workspace:*",
         "@zavx0z/immersive-tech-json-patch": "workspace:*",
         "@zavx0z/immersive-tech-json-patch-error": "workspace:*",
         "@zavx0z/immersive-tech-json-patch-limits": "workspace:*",
@@ -3598,6 +3639,14 @@
     "@zavx0z/immersive-nodes-model-tree-error-stale-projection": ["@zavx0z/immersive-nodes-model-tree-error-stale-projection@workspace:nodes/model/tree/error/stale-projection"],
 
     "@zavx0z/immersive-nodes-model-tree-external-store": ["@zavx0z/immersive-nodes-model-tree-external-store@workspace:nodes/model/tree/external-store"],
+
+    "@zavx0z/immersive-nodes-model-tree-identifier": ["@zavx0z/immersive-nodes-model-tree-identifier@workspace:nodes/model/tree/identifier"],
+
+    "@zavx0z/immersive-nodes-model-tree-template-instance": ["@zavx0z/immersive-nodes-model-tree-template-instance@workspace:nodes/model/tree/template/instance"],
+
+    "@zavx0z/immersive-nodes-model-tree-template-node": ["@zavx0z/immersive-nodes-model-tree-template-node@workspace:nodes/model/tree/template/node"],
+
+    "@zavx0z/immersive-nodes-model-tree-template-scope": ["@zavx0z/immersive-nodes-model-tree-template-scope@workspace:nodes/model/tree/template/scope"],
 
     "@zavx0z/immersive-nodes-node": ["@zavx0z/immersive-nodes-node@workspace:nodes/node"],
 

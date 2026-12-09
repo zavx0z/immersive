@@ -1,0 +1,26 @@
+{
+  "name": "@zavx0z/immersive-nodes-model-tree-template-instance",
+  "label": "Ссылка на экземпляр шаблона",
+  "version": "0.0.0",
+  "description": "Проверяет идентичность экземпляра шаблона и создаёт неизменяемую ссылку",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-nodes-tree": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*"
+  }
+}

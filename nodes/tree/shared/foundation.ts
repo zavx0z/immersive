@@ -1,5 +1,6 @@
 import ownNodeJsonValue from "@zavx0z/immersive-tech-json-value-own"
 import ownNodeValueType from "@zavx0z/immersive-nodes-model-parameter-value-type"
+import requireIdentifier from "@zavx0z/immersive-nodes-model-tree-identifier"
 import {
   FoundationNodeTree,
   NodeTree,
@@ -32,91 +33,6 @@ export type FoundationNodeTreeOptions = Readonly<{
   compatibleSocketTypes?(source: NodeValueType, target: NodeValueType): boolean
   validateParameterValue?(valueType: NodeValueType, value: NodeJsonValue): boolean
 }>
-
-export type TemplateInstanceIdentity = Readonly<{
-  id: string
-  localId: string
-}>
-
-/** Materializes one immutable Node instance without cloning any Parameter Store. */
-export function instantiateNodeTemplate<
-  TParameter extends ParameterReference,
-  TNodeMetadata extends NodeJsonValue,
-  TSocketMetadata extends NodeJsonValue,
->(
-  template: NodeTemplate,
-  identity: TemplateInstanceIdentity,
-  node: Omit<Node<TParameter, TNodeMetadata, TSocketMetadata>, "instance">,
-): Node<TParameter, TNodeMetadata, TSocketMetadata> {
-  if (template.kind !== "node") throw new Error(`Cannot instantiate graph Template as Node: ${template.id}`)
-  requireIdentifier(node.id, "Node")
-  const parameters = node.parameters === undefined
-    ? undefined
-    : Object.freeze([...node.parameters])
-  const sockets = node.sockets === undefined
-    ? undefined
-    : Object.freeze(node.sockets.map((socket) => Object.freeze({
-        id: socket.id,
-        direction: socket.direction,
-        ...(socket.parameterId === undefined ? {} : {parameterId: socket.parameterId}),
-        ...(socket.side === undefined ? {} : {side: socket.side}),
-        ...(socket.valueType === undefined ? {} : {
-          valueType: ownNodeValueType(socket.valueType, `Socket type: ${node.id}/${socket.id}`),
-        }),
-        ...(socket.metadata === undefined ? {} : {
-          metadata: ownNodeJsonValue(socket.metadata, `Socket metadata: ${node.id}/${socket.id}`),
-        }),
-      })))
-  return Object.freeze({
-    id: node.id,
-    ...(node.frameId === undefined ? {} : {frameId: node.frameId}),
-    ...(node.scopeId === undefined ? {} : {scopeId: node.scopeId}),
-    ...(node.groupId === undefined ? {} : {groupId: node.groupId}),
-    ...(parameters === undefined ? {} : {parameters}),
-    ...(sockets === undefined ? {} : {sockets}),
-    ...(node.metadata === undefined ? {} : {
-      metadata: ownNodeJsonValue(node.metadata, `Node metadata: ${node.id}`),
-    }),
-    instance: instanceReference(template, identity),
-  })
-}
-
-/** Materializes one immutable nested Graph Scope instance. */
-export function instantiateGraphTemplate<TMetadata extends NodeJsonValue>(
-  template: NodeTemplate,
-  identity: TemplateInstanceIdentity,
-  scope: Omit<GraphScope<TMetadata>, "instance" | "kind">,
-): GraphScope<TMetadata> {
-  if (template.kind !== "graph") throw new Error(`Cannot instantiate node Template as Graph Scope: ${template.id}`)
-  requireIdentifier(scope.id, "Graph Scope")
-  return Object.freeze({
-    id: scope.id,
-    kind: "subgraph",
-    ...(scope.parentScopeId === undefined ? {} : {parentScopeId: scope.parentScopeId}),
-    instance: instanceReference(template, identity),
-    ...(scope.metadata === undefined ? {} : {
-      metadata: ownNodeJsonValue(scope.metadata, `Graph Scope metadata: ${scope.id}`),
-    }),
-  })
-}
-
-function instanceReference(
-  template: NodeTemplate,
-  identity: TemplateInstanceIdentity,
-): NodeInstanceReference {
-  requireIdentifier(template.id, "Template")
-  requireIdentifier(identity.id, "Template instance")
-  requireIdentifier(identity.localId, "Template local identity")
-  if (!Number.isSafeInteger(template.version) || template.version < 1) {
-    throw new TypeError(`Template version must be a positive safe integer: ${template.id}`)
-  }
-  return Object.freeze({
-    id: identity.id,
-    templateId: template.id,
-    templateVersion: template.version,
-    localId: identity.localId,
-  })
-}
 
 /**
  * Creates the one canonical NodeTree with strict general-purpose foundation
@@ -713,8 +629,4 @@ function validateParentMap<T>(
 
 function templateKey(id: string, version: number): string {
   return JSON.stringify([id, version])
-}
-
-function requireIdentifier(value: string, label: string): void {
-  if (typeof value !== "string" || value.trim().length === 0) throw new Error(`${label} id must be non-empty`)
 }

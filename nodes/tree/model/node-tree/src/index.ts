@@ -11,6 +11,7 @@ import ownNodeJsonValue, {type ImmersiveTechJsonValueOwn} from "@zavx0z/immersiv
 import ownNodeValueType, {type ImmersiveNodesModelParameterValueType} from "@zavx0z/immersive-nodes-model-parameter-value-type"
 import type {ImmersiveNodesModelParameterStore} from "@zavx0z/immersive-nodes-model-parameter-store"
 import NodeTreeRevisionConflictError from "@zavx0z/immersive-nodes-model-tree-error-revision-conflict"
+import requireIdentifier from "@zavx0z/immersive-nodes-model-tree-identifier"
 import StaleNodeTreeProjectionError from "@zavx0z/immersive-nodes-model-tree-error-stale-projection"
 import type {
   NodeTreeProjectionRequest,
@@ -1627,10 +1628,6 @@ function requireParameterReference(value: ParameterReference, nodeId: string): v
     throw new TypeError(`Invalid Parameter on Node: ${nodeId}`)
   }
   requireIdentifier(value.id, `Parameter on ${nodeId}`)
-}
-
-function requireIdentifier(value: string, label: string): void {
-  if (typeof value !== "string" || value.trim().length === 0) throw new Error(`${label} id must be non-empty`)
 }
 
 function parameterKey(nodeId: string, parameterId: string): string {

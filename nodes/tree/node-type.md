@@ -45,7 +45,7 @@ type NodeInstanceReference = Readonly<{
 }>
 ```
 
-`instantiateNodeTemplate()` получает уже собранную Node и сохраняет переданные
+[Шаблон ноды](../model/tree/template/node/README.md) получает уже собранную Node и сохраняет переданные
 Parameter Store. Независимые значения из декларации он не создаёт.
 `hydrateNodeTree()` восстанавливает развёрнутый документ без каталога типов.
 При добавлении в NodeTree один Parameter Store может принадлежать только одной
@@ -143,7 +143,7 @@ type NodeType = Readonly<{
 
 type NodeTypeInstantiation = Readonly<{
   id: string
-  instance: TemplateInstanceIdentity
+  instance: ImmersiveNodesModelTreeTemplateInstance.Input[1]
   initialValues?: Readonly<Record<string, NodeJsonValue>>
   frameId?: string
   scopeId?: string

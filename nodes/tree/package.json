@@ -24,6 +24,7 @@
     "@zavx0z/immersive-tech-json-value-equal": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*",
     "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-error-revision-conflict": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-error-stale-projection": "workspace:*"
   },
@@ -32,6 +33,8 @@
     "@zavx0z/immersive-tech-json-patch": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-template-node": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-template-scope": "workspace:*",
     "@zavx0z/immersive-tech-json-pointer-token": "workspace:*",
     "@zavx0z/immersive-tech-json-patch-error": "workspace:*",
     "@zavx0z/immersive-tech-json-patch-limits": "workspace:*"

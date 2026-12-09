@@ -1,0 +1,32 @@
+{
+  "name": "@zavx0z/immersive-nodes-model-tree-template-node",
+  "label": "Экземпляр шаблона ноды",
+  "version": "0.0.0",
+  "description": "Привязывает шаблон к готовой ноде и сохраняет переданные параметры",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-nodes-tree": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-identifier": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-template-instance": "workspace:*",
+    "@zavx0z/immersive-tech-json-value-own": "workspace:*",
+    "@zavx0z/immersive-nodes-model-parameter-value-type": "workspace:*"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-nodes-model-parameter-store": "workspace:*"
+  }
+}

@@ -258,6 +258,18 @@
       "browser": "./dist/nodes/model/tree/document/shape/index.js",
       "default": "./dist/nodes/model/tree/document/shape/index.js"
     },
+    "./nodes/model/tree/template/node": {
+      "source": "./nodes/model/tree/template/node/index.ts",
+      "types": "./dist/nodes/model/tree/template/node/index.d.ts",
+      "browser": "./dist/nodes/model/tree/template/node/index.js",
+      "default": "./dist/nodes/model/tree/template/node/index.js"
+    },
+    "./nodes/model/tree/template/scope": {
+      "source": "./nodes/model/tree/template/scope/index.ts",
+      "types": "./dist/nodes/model/tree/template/scope/index.d.ts",
+      "browser": "./dist/nodes/model/tree/template/scope/index.js",
+      "default": "./dist/nodes/model/tree/template/scope/index.js"
+    },
     "./nodes/model/tree/external-store": {
       "source": "./nodes/model/tree/external-store/index.ts",
       "types": "./dist/nodes/model/tree/external-store/index.d.ts",
@@ -812,6 +824,8 @@
     "@zavx0z/immersive-nodes-model-tree-document-hydrate": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-document-serialize": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-document-shape": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-template-node": "workspace:*",
+    "@zavx0z/immersive-nodes-model-tree-template-scope": "workspace:*",
     "@zavx0z/immersive-tech-json-pointer-token": "workspace:*",
     "@zavx0z/immersive-tech-svg-encode": "workspace:*",
     "@zavx0z/immersive-ui-theme-icon": "workspace:*",
