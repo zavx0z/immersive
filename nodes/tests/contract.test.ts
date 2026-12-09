@@ -1,4 +1,5 @@
 import {expect, test} from "bun:test"
+import {realpath} from "node:fs/promises"
 import {dirname, resolve} from "node:path"
 import JsxCompilerSession from "@zavx0z/immersive-jsx-compiler-session"
 
@@ -8,7 +9,6 @@ const packageRoot = resolve(root, "nodes")
 const publicOwners = Object.freeze({
   "./view": ["./view/index.tsx", "GraphView"],
   "./editor": ["./editor/index.tsx", "GraphEditor"],
-  "./frame": ["./frame/index.tsx", "Frame"],
   "./link": ["./link/index.tsx", "Link"],
   "./marker/arrow": ["./marker/arrow/index.tsx", "Arrow"],
 } as const)
@@ -20,19 +20,30 @@ test("[NODES-001] каждый public TSX является compilable natural ow
     .filter(([, target]) => target.endsWith(".tsx"))
     .map(([subpath]) => subpath)).toEqual(Object.keys(publicOwners))
   expect(packageJson.exports["./view/tree"]).toBe("./view/tree.ts")
+  expect(packageJson.exports["./frame"]).toBeUndefined()
+
+  const nodesSources = Object.entries(publicOwners).map(([subpath, [target, owner]]) => {
+    expect(packageJson.exports[subpath]).toBe(target)
+    return {path: resolve(packageRoot, target), owner, declaration: `export function ${owner}(`}
+  })
+  const frameRoot = resolve(packageRoot, "frame")
+  const frameSource = resolve(frameRoot, "index.tsx")
+  const frameManifest = await readPackageJson(frameRoot)
+  expect(frameManifest.exports).toEqual({".": "./index.tsx"})
+  expect(await realpath(Bun.resolveSync("@zavx0z/immersive-nodes-frame", packageRoot))).toBe(await realpath(frameSource))
+  const sources = [...nodesSources, {path: frameSource, owner: "Frame", declaration: "export default function Frame("}]
 
   const compiler = new JsxCompilerSession({
     cwd: root,
     sourceRoots: [packageRoot, resolve(root, "ui")],
   })
   try {
-    for (const [subpath, [target, owner]] of Object.entries(publicOwners)) {
-      expect(packageJson.exports[subpath]).toBe(target)
-      const source = await Bun.file(resolve(packageRoot, target)).text()
-      expect(source).toContain(`export function ${owner}(`)
+    for (const {path, owner, declaration} of sources) {
+      const source = await Bun.file(path).text()
+      expect(source).toContain(declaration)
       expect(source).not.toContain(`export {${owner}} from`)
       expect(source).not.toContain(`export { ${owner} } from`)
-      const compiled = await compiler.compileFile(resolve(packageRoot, target))
+      const compiled = await compiler.compileFile(path)
       expect(compiled.code).toContain('from "@zavx0z/immersive-dom"')
       expect(compiled.code).not.toMatch(/from ["']@zavx0z\/immersive-component(?:\/[^"']*)?["']/u)
     }
