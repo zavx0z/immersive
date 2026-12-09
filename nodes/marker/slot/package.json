@@ -1,0 +1,32 @@
+{
+  "name": "@zavx0z/immersive-nodes-marker-slot",
+  "label": "Слот маркера",
+  "version": "0.0.0",
+  "description": "Размещает переданный маркер на конце готового маршрута",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.tsx",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel --preload @zavx0z/immersive-headless/preload ./spec ./tests",
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  },
+  "dependencies": {
+    "@zavx0z/immersive-component": "workspace:*",
+    "@zavx0z/immersive-dom": "workspace:*",
+    "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
+    "@zavx0z/immersive-nodes-marker-geometry": "workspace:*"
+  },
+  "devDependencies": {
+    "@zavx0z/immersive-headless": "workspace:*",
+    "@zavx0z/immersive-jsx": "workspace:*"
+  }
+}

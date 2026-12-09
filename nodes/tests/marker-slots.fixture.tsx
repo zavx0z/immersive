@@ -1,5 +1,7 @@
 import {Arrow} from "@zavx0z/immersive-nodes/marker/arrow"
-import type {MarkerProps} from "@zavx0z/immersive-nodes/marker"
+import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
+
+type MarkerProps = Parameters<ImmersiveNodesMarkerSlot.Input["marker"]>[0]
 
 export function FilledMarker(props: MarkerProps) {
   return <Arrow

@@ -73,12 +73,6 @@
       "browser": "./dist/shared/routing/link-path.js",
       "default": "./dist/shared/routing/link-path.js"
     },
-    "./marker": {
-      "source": "./marker/index.ts",
-      "types": "./dist/marker/index.d.ts",
-      "browser": "./dist/marker/index.js",
-      "default": "./dist/marker/index.js"
-    },
     "./marker/arrow": {
       "source": "./marker/arrow/index.tsx",
       "types": "./dist/marker/arrow/index.d.ts",
@@ -163,6 +157,7 @@
   },
   "dependencies": {
     "@zavx0z/immersive-nodes-marker-geometry": "workspace:*",
+    "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
     "@zavx0z/immersive-nodes-frame": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",
     "@zavx0z/immersive-nodes-model-socket-kinds": "workspace:*",

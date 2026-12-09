@@ -1,7 +1,9 @@
 import {useContext} from "@zavx0z/immersive-component/authoring"
 import {Arrow} from "@zavx0z/immersive-nodes/marker/arrow"
-import type {MarkerProps} from "@zavx0z/immersive-nodes/marker"
+import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
 import {MermaidHorizontal} from "./graph-context.ts"
+
+type MarkerProps = Parameters<ImmersiveNodesMarkerSlot.Input["marker"]>[0]
 
 /**
 Настраивает {@link Arrow} по направлению диаграммы из {@link MermaidHorizontal}.

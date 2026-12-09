@@ -1,4 +1,6 @@
-import type {MarkerContext} from "../../../shared/marker/contracts.ts"
+import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
+
+type MarkerContext = ImmersiveNodesMarkerSlot.Input["context"]
 
 /**
 Входные данные наконечника, размещаемого в marker slot связи.

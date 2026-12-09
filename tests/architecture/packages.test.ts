@@ -33,6 +33,7 @@ const basePackages = Object.freeze([
   ["space", "@zavx0z/immersive-space", "Объекты сцены, ресурсы, группы, сетки, линии, текст, свет, анимация, геометрия и материалы"],
   ["nodes", "@zavx0z/immersive-nodes", "Общее представление GraphView, GraphEditor, Frame и Link"],
   ["nodes/marker/geometry", "@zavx0z/immersive-nodes-marker-geometry", "Вычисляет точки и контур наконечника готового маршрута"],
+  ["nodes/marker/slot", "@zavx0z/immersive-nodes-marker-slot", "Размещает переданный маркер на конце готового маршрута"],
   ["nodes/frame", "@zavx0z/immersive-nodes-frame", "Показывает рамку группы по готовой геометрии Layout"],
   ["nodes/tree", "@zavx0z/immersive-nodes-tree", "Живая модель NodeTree, хранилища параметров, снимки и сохранение"],
   ["nodes/model/parameter/store", "@zavx0z/immersive-nodes-model-parameter-store", "Хранит значение параметра, выпускает снимки и уведомляет подписчиков после изменения"],
@@ -135,7 +136,7 @@ describe("Конечный состав пакетов", () => {
 
   test("[PKG-002] состав пакетов совпадает с принятыми владельцами без ограничения их числа", async () => {
     const actual: string[] = []
-    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/marker/geometry", "nodes/model/parameter/store", "nodes/model/parameter/validated", "nodes/model/tree/external-store", "nodes/model/tree/document/hydrate", "nodes/model/tree/document/serialize", "nodes/model/tree/document/shape", "nodes/model/tree/template/node", "nodes/model/tree/template/scope", "nodes/model/tree/template/instance", "nodes/model/tree/identifier", "nodes/model/tree/error/revision-conflict", "nodes/model/tree/error/stale-projection", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "tech/json/pointer/token", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
+    for (const pattern of ["*", "dom/html/syntax", "browser/document", "browser/document/environment", "browser/document/environment/clipboard", "markdown/*", "typedoc/*", "nodes/*", "nodes/marker/geometry", "nodes/marker/slot", "nodes/model/parameter/store", "nodes/model/parameter/validated", "nodes/model/tree/external-store", "nodes/model/tree/document/hydrate", "nodes/model/tree/document/serialize", "nodes/model/tree/document/shape", "nodes/model/tree/template/node", "nodes/model/tree/template/scope", "nodes/model/tree/template/instance", "nodes/model/tree/identifier", "nodes/model/tree/error/revision-conflict", "nodes/model/tree/error/stale-projection", "nodes/layout/prism-tree", "nodes/layout/algorithm/compound", "nodes/layout/algorithm/compound/error", "tech/json/pointer/token", "renderer/*", "jsx/*", "jsx/*/*", "ui/**"]) for await (const entry of new Bun.Glob(pattern).scan({cwd: root, onlyFiles: false})) {
       if (entry === "projects" || entry === "tests" || /(?:^|\/)(?:node_modules|spec|test|tests|fixture|fixtures)(?:\/|$)/u.test(entry)) continue
       if (await Bun.file(join(root, entry, "package.json")).exists()) actual.push(entry)
     }

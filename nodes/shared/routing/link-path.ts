@@ -1,7 +1,8 @@
-import arrowGeometry from "@zavx0z/immersive-nodes-marker-geometry"
-import type {MarkerPlacement} from "../marker/contracts.ts"
+import arrowGeometry, {type ImmersiveNodesMarkerGeometry} from "@zavx0z/immersive-nodes-marker-geometry"
 import {trimCubicCurves} from "./trim-curves.ts"
 import {VECTOR_PATH_COORDINATE_LIMIT} from "@zavx0z/immersive-dom/html/vector-path-element"
+
+type MarkerPlacement = ImmersiveNodesMarkerGeometry.Input[0]
 
 export type LinkPathPoint = Readonly<{
   x: number

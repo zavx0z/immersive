@@ -4,11 +4,13 @@
 @packageDocumentation
 */
 
-import type {MarkerComponent, MarkerContext} from "../contracts.ts"
-import {renderMarker} from "../render.ts"
+import type {ImmersiveNodesMarkerSlot as Contract} from "./contract"
+import {renderMarker} from "./src/render.ts"
+
+export type {ImmersiveNodesMarkerSlot} from "./contract"
 
 /** Сохраняет компонент маркера в безымянном слоте без DOM-контейнера. */
-export function MarkerSlot(props: Readonly<{marker: MarkerComponent; context: MarkerContext}>) {
+export default function MarkerSlot(props: Contract.Input): Contract.Output {
   const content = renderMarker(props.marker, props.context)
   return <MarkerContent>
     {content}

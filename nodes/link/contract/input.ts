@@ -1,9 +1,11 @@
 import type {ImmersiveNodesModelTreeExternalStore} from "@zavx0z/immersive-nodes-model-tree-external-store"
 import type {ImmersiveNodesModelSocketKinds} from "@zavx0z/immersive-nodes-model-socket-kinds"
 type SocketKind = ImmersiveNodesModelSocketKinds.Output[number]
-import type {MarkerComponent} from "../../shared/marker/contracts.ts"
+import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
 import type {LinkMarkerGeometry, LinkRoute} from "../../shared/routing/link-path.ts"
 import type {LinkDefinition, LinkEndpoint} from "../types/link.ts"
+
+type MarkerComponent = ImmersiveNodesMarkerSlot.Input["marker"]
 
 type LinkStore = Pick<ImmersiveNodesModelTreeExternalStore.Output<LinkDefinition>, "subscribe" | "getSnapshot">
 

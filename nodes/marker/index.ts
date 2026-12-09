@@ -6,4 +6,4 @@ Link предоставляет положение, единичное напр�
 
 @packageDocumentation
 */
-export type {MarkerPlacement, MarkerContext, MarkerProps, MarkerComponent} from "../shared/marker/contracts.ts"
+export {}

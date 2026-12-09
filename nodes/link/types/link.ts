@@ -1,7 +1,9 @@
 import type {ImmersiveNodesModelSocketKinds} from "@zavx0z/immersive-nodes-model-socket-kinds"
 type SocketKind = ImmersiveNodesModelSocketKinds.Output[number]
-import type {MarkerComponent} from "../../shared/marker/contracts.ts"
+import type {ImmersiveNodesMarkerSlot} from "@zavx0z/immersive-nodes-marker-slot"
 import type {LinkMarkerGeometry, LinkRoute} from "../../shared/routing/link-path.ts"
+
+type MarkerComponent = ImmersiveNodesMarkerSlot.Input["marker"]
 
 /** Точный адрес сокета на одном конце связи. */
 export type LinkEndpoint = Readonly<{

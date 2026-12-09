@@ -299,6 +299,7 @@ Nodes.
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
 | `nodes/marker/geometry` | `@zavx0z/immersive-nodes-marker-geometry` | Вычисляет точки и контур наконечника готового маршрута |
+| `nodes/marker/slot` | `@zavx0z/immersive-nodes-marker-slot` | Размещает переданный маркер на конце готового маршрута |
 | `nodes/frame` | `@zavx0z/immersive-nodes-frame` | Показывает рамку группы по готовой геометрии Layout |
 | `nodes/tree` | `@zavx0z/immersive-nodes-tree` | Живая модель `NodeTree`, хранилища Parameter, снимки и сохранение |
 | `nodes/model/parameter/store` | `@zavx0z/immersive-nodes-model-parameter-store` | Значение Parameter, его снимки и подписки |

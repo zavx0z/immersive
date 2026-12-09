@@ -24,6 +24,7 @@
     "@zavx0z/immersive-dom": "workspace:*",
     "@zavx0z/immersive-jsx-compiler-session": "workspace:*",
     "@zavx0z/immersive-nodes": "workspace:*",
+    "@zavx0z/immersive-nodes-marker-slot": "workspace:*",
     "@zavx0z/immersive-nodes-layout": "workspace:*",
     "@zavx0z/immersive-nodes-node-diagram": "workspace:*",
     "@zavx0z/immersive-nodes-geometry-node-project": "workspace:*",
