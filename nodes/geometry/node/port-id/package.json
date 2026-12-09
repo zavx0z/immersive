@@ -18,7 +18,7 @@
     "@zavx0z/immersive-nodes-model-socket-key": "workspace:*"
   },
   "scripts": {
-    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec",
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec ./tests/port-id.test.ts",
     "typecheck": "tsc --project tsconfig.json --pretty false",
     "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
   }

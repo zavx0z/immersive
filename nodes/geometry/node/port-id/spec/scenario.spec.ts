@@ -1,4 +1,4 @@
-/** Порт Layout различает границы любых идентификаторов и отвергает пустой адрес. */
+/** Адрес порта Layout сохраняет границы идентификаторов ноды и сокета. */
 import {describe, expect, test} from "bun:test"
 import portId from "@zavx0z/immersive-nodes-geometry-node-port-id"
 
@@ -10,7 +10,5 @@ describe.each([
   const result = portId(props.nodeId, props.socketId)
   test("Однозначный адрес порта", () => {
     expect(JSON.parse(result), "Идентификаторы сохраняются без потерь").toEqual([props.nodeId, props.socketId])
-    expect(portId("node/part", "out"), "Разделитель внутри идентификатора не смешивает адреса").not.toBe(portId("node", "part/out"))
-    expect(() => portId("", props.socketId), "Пустой Node ID отклоняется").toThrow("non-empty")
   })
 })
