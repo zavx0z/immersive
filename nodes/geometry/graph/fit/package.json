@@ -1,0 +1,22 @@
+{
+  "name": "@zavx0z/immersive-nodes-geometry-graph-fit",
+  "label": "Вписывание графа",
+  "version": "0.0.0",
+  "description": "Вычисляет масштаб и смещение для вписывания графа в viewport",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./index.ts",
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "BUN_OPTIONS=--conditions=source bun test --parallel ./spec",
+    "typecheck": "tsc --project tsconfig.json --pretty false",
+    "check": "BUN_OPTIONS=--conditions=source bun run --parallel typecheck test"
+  }
+}

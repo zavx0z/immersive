@@ -459,6 +459,7 @@
       "dependencies": {
         "@zavx0z/immersive-engine": "workspace:*",
         "@zavx0z/immersive-nodes-frame": "workspace:*",
+        "@zavx0z/immersive-nodes-geometry-graph-fit": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-layout-prism-tree": "workspace:*",
         "@zavx0z/immersive-nodes-link": "workspace:*",
@@ -530,6 +531,10 @@
         "@zavx0z/immersive-jsx-compiler-bun": "workspace:*",
         "@zavx0z/immersive-ui-component-typography": "workspace:*",
       },
+    },
+    "nodes/geometry/graph/fit": {
+      "name": "@zavx0z/immersive-nodes-geometry-graph-fit",
+      "version": "0.0.0",
     },
     "nodes/geometry/node/field-height": {
       "name": "@zavx0z/immersive-nodes-geometry-node-field-height",
@@ -3673,6 +3678,8 @@
     "@zavx0z/immersive-nodes": ["@zavx0z/immersive-nodes@workspace:nodes"],
 
     "@zavx0z/immersive-nodes-frame": ["@zavx0z/immersive-nodes-frame@workspace:nodes/frame"],
+
+    "@zavx0z/immersive-nodes-geometry-graph-fit": ["@zavx0z/immersive-nodes-geometry-graph-fit@workspace:nodes/geometry/graph/fit"],
 
     "@zavx0z/immersive-nodes-geometry-node-field-height": ["@zavx0z/immersive-nodes-geometry-node-field-height@workspace:nodes/geometry/node/field-height"],
 
