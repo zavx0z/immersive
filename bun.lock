@@ -460,6 +460,7 @@
         "@zavx0z/immersive-engine": "workspace:*",
         "@zavx0z/immersive-nodes-frame": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-graph-fit": "workspace:*",
+        "@zavx0z/immersive-nodes-geometry-graph-intersection": "workspace:*",
         "@zavx0z/immersive-nodes-geometry-node-port-id": "workspace:*",
         "@zavx0z/immersive-nodes-layout-prism-tree": "workspace:*",
         "@zavx0z/immersive-nodes-link": "workspace:*",
@@ -534,6 +535,10 @@
     },
     "nodes/geometry/graph/fit": {
       "name": "@zavx0z/immersive-nodes-geometry-graph-fit",
+      "version": "0.0.0",
+    },
+    "nodes/geometry/graph/intersection": {
+      "name": "@zavx0z/immersive-nodes-geometry-graph-intersection",
       "version": "0.0.0",
     },
     "nodes/geometry/node/field-height": {
@@ -3680,6 +3685,8 @@
     "@zavx0z/immersive-nodes-frame": ["@zavx0z/immersive-nodes-frame@workspace:nodes/frame"],
 
     "@zavx0z/immersive-nodes-geometry-graph-fit": ["@zavx0z/immersive-nodes-geometry-graph-fit@workspace:nodes/geometry/graph/fit"],
+
+    "@zavx0z/immersive-nodes-geometry-graph-intersection": ["@zavx0z/immersive-nodes-geometry-graph-intersection@workspace:nodes/geometry/graph/intersection"],
 
     "@zavx0z/immersive-nodes-geometry-node-field-height": ["@zavx0z/immersive-nodes-geometry-node-field-height@workspace:nodes/geometry/node/field-height"],
 

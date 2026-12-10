@@ -124,6 +124,7 @@
   },
   "dependencies": {
     "@zavx0z/immersive-nodes-geometry-graph-fit": "workspace:*",
+    "@zavx0z/immersive-nodes-geometry-graph-intersection": "workspace:*",
     "@zavx0z/immersive-nodes-routing-link-path": "workspace:*",
     "@zavx0z/immersive-nodes-frame": "workspace:*",
     "@zavx0z/immersive-nodes-model-tree-external-store": "workspace:*",

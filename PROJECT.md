@@ -299,6 +299,7 @@ Nodes.
 | `ui` | `@zavx0z/immersive-ui-component` | Универсальные UI-компоненты, тема и иконки |
 | `nodes` | `@zavx0z/immersive-nodes` | Композиция графа: GraphView, GraphEditor, Frame и Link |
 | `nodes/geometry/graph/fit` | `@zavx0z/immersive-nodes-geometry-graph-fit` | Вычисляет масштаб и смещение для вписывания графа в viewport |
+| `nodes/geometry/graph/intersection` | `@zavx0z/immersive-nodes-geometry-graph-intersection` | Проверяет пересечение прямоугольника графа с областью viewport |
 | `nodes/marker/arrow` | `@zavx0z/immersive-nodes-marker-arrow` | Рисует открытый или заполненный наконечник в контексте конца связи |
 | `nodes/marker/geometry` | `@zavx0z/immersive-nodes-marker-geometry` | Вычисляет точки и контур наконечника готового маршрута |
 | `nodes/marker/slot` | `@zavx0z/immersive-nodes-marker-slot` | Размещает переданный маркер на конце готового маршрута |
